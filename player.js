@@ -19,6 +19,22 @@ const Player=(()=>{
  /* ---------- programação ----------
     A grade é a mesma em todos os aparelhos: o sorteio parte do nome da rádio e do número da volta, e não do acaso.
     Uma volta passa por todas as músicas algumas vezes, sempre em outra ordem, e tem duração constante. */
+ /* a hora vem do servidor do site, para um aparelho com o relógio errado não ouvir a rádio fora de ponto. O cabeçalho Date só
+    tem segundos inteiros: cruzando algumas respostas, a margem cai para uma fração disso. Sem resposta, vale o relógio do aparelho */
+ let desvio=0,medido=0;const hora=()=>Date.now()+desvio;
+ async function acertaRelogio(){
+  medido=Date.now();let de=-Infinity,ate=Infinity;
+  try{for(let i=0;i<5;i++){
+   const ida=Date.now(),r=await fetch('site.webmanifest?hora='+ida,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(4000)}),volta=Date.now(),d=Date.parse(r.headers.get('date'));
+   if(!r.ok||!d)return;
+   de=Math.max(de,d-volta);ate=Math.min(ate,d+1000-ida);await new Promise(ok=>setTimeout(ok,230));
+  }}catch{return}
+  if(de>ate)return;
+  /* relógio certo, ou quase: fica como está */
+  const novo=Math.abs((de+ate)/2)<700?0:Math.round((de+ate)/2),mudou=Math.abs(novo-desvio);if(!mudou)return;
+  desvio=novo;anota('relógio do aparelho corrigido em',(novo/1000).toFixed(1)+'s');
+  if(mudou>2500&&estado==='tocando'&&!avulsa&&item&&(tocou||item.ad))aoPonto();
+ }
  let INICIO=Date.UTC(2026,0,1);
  const semente=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
  function embaralha(a,sorte){a=[...a];for(let i=a.length-1;i>0;i--){const j=sorte()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -48,14 +64,14 @@ const Player=(()=>{
  const vaga=(s,n)=>grade(s,Math.floor(n/tamanho(s))).itens[n%tamanho(s)];
  const comecaEm=(s,n)=>{const v=Math.floor(n/tamanho(s));return INICIO+1000*(v*total(s)+grade(s,v).comeca[n%tamanho(s)])};
  /* o que está no ar neste instante: posição na programação, item e segundo */
- function vivo(s,quando=Date.now()){
+ function vivo(s,quando=hora()){
   const t=(quando-INICIO)/1000,v=Math.floor(t/total(s)),g=grade(s,v),x=t-v*total(s);let a=0,b=g.itens.length-1;
   while(a<b){const m=a+b+1>>1;g.comeca[m]<=x?a=m:b=m-1}
   return{n:v*g.itens.length+a,item:g.itens[a],pos:x-g.comeca[a]};
  }
  /* vídeo que o YouTube recusou nesta visita fica de fora: a rádio pula para o item seguinte */
  function noArAgora(s){const v=vivo(s);let k=0;while((ruins.has(vaga(s,v.n+k).arquivo)||!k&&!v.item.ad&&v.pos>v.item.duracao-3)&&k<40)k++;return k?{n:v.n+k,item:vaga(s,v.n+k),pos:0}:v}
- const atraso=()=>{const s=st[cur];return item&&!avulsa&&s.n>=0?(Date.now()-comecaEm(s,s.n))/1000-tempo():0};
+ const atraso=()=>{const s=st[cur];return item&&!avulsa&&s.n>=0?(hora()-comecaEm(s,s.n))/1000-tempo():0};
  const tempo=()=>!item?0:ehVideo(item)?Video.tempo:som.currentTime;
 
  /* ---------- o que toca ---------- */
@@ -97,7 +113,7 @@ const Player=(()=>{
   if(document.hidden){dormindo=true;item=null;aviso();return}
   const s=st[cur];
   if(!avulsa&&s.n>=0){let n=s.prox;while(ruins.has(vaga(s,n).arquivo)&&n<s.prox+40)n++;
-   if((Date.now()-comecaEm(s,n))/1000<ATRASO){s.n=n;s.prox=n+1;entra(vaga(s,n),0);return}}
+   if((hora()-comecaEm(s,n))/1000<ATRASO){s.n=n;s.prox=n+1;entra(vaga(s,n),0);return}}
   avulsa=null;aoPonto();
  }
  function aoPonto(){const s=st[cur],v=noArAgora(s);s.n=v.n;s.prox=v.n+1;entra(v.item,v.pos>2?v.pos+(v.item.ad?0:demora):0)}
@@ -113,11 +129,11 @@ const Player=(()=>{
   else{const preso=Video.estado!==2&&agora-desde>4000&&agora-parou>3500;if(preso&&!anuncio){anuncio=true;anota('esperando o YouTube, estado',Video.estado,'em',Video.tempo.toFixed(0)+'s de',Video.duracao.toFixed(0)+'s');aviso()}return}
   parou=agora;
   const s=st[cur];if(avulsa||s.n<0)return;
-  const resta=(comecaEm(s,s.prox)-agora)/1000,falta=Video.duracao-Video.tempo;
+  const resta=(comecaEm(s,s.prox)-hora())/1000,falta=Video.duracao-Video.tempo;
   if(resta<=.3&&falta>.8){anota('fim na programação');passa();return}
   const d=atraso();
   if(d>TOLERA&&resta>6&&agora-acerto>5000){
-   acerto=agora;mudo0=true;anota('acerta o ao vivo, estava',d.toFixed(1)+'s atrás');Video.suaviza(0);Video.vai((agora-comecaEm(s,s.n))/1000+.3);return;
+   acerto=agora;mudo0=true;anota('acerta o ao vivo, estava',d.toFixed(1)+'s atrás');Video.suaviza(0);Video.vai((hora()-comecaEm(s,s.n))/1000+.3);return;
   }
   if(mudo0){mudo0=false;sobe=agora}
   const fim=resta<3&&falta>resta+1?Math.max(0,resta/3):1,volta=sobe?Math.min(1,(agora-sobe)/700):1;
@@ -172,6 +188,7 @@ const Player=(()=>{
  /* parada, a rádio segue no ar: a tela acompanha a programação */
  setInterval(()=>{if(estado==='tocando'||avulsa)return;const x=vivo(st[cur]).item;if(x!==mostrado){mostrado=x;aviso()}parada()},500);
  setInterval(segue,120);
+ acertaRelogio();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-medido>6e5)acertaRelogio()});
  return{
   temVolume,st,clique,toca,pausa,
   aoMudar(f){aviso=f},aoBarrar(f){aoBarrar=f},
@@ -184,7 +201,7 @@ const Player=(()=>{
    clearTimeout(adianta);
    /* voltou atrás antes de a outra versão entrar */
    if(codigo(item)===Video.codigo){Video.desiste();aquece();return}
-   const x=item,novo=codigo(x),s=st[cur],noPonto=()=>avulsa||s.n<0?Video.tempo:(Date.now()-comecaEm(s,s.n))/1000;
+   const x=item,novo=codigo(x),s=st[cur],noPonto=()=>avulsa||s.n<0?Video.tempo:(hora()-comecaEm(s,s.n))/1000;
    if(!Video.emenda(novo,noPonto,()=>{desde=Date.now();tocou=false;tocaCapa=usaArte(x);anota('troca de modo');vigiar();aviso()},p=>{if(item===x&&estado==='tocando')entra(x,p)}))entra(x,noPonto()+demora);
   },
   proxima(){estado==='tocando'?passa():toca()},
@@ -215,6 +232,7 @@ const Player=(()=>{
    musica(f){Player.escolhe({titulo:f.name.replace(/\.\w+$/,''),artista:'Arquivo de teste',arquivo:URL.createObjectURL(f),duracao:0})},
    comercial(f){Player.escolhe({ad:true,titulo:'Intervalo comercial',artista:'Comercial de teste',arquivo:URL.createObjectURL(f),duracao:0})},
    vivo:(k=cur,quando)=>vivo(st[k],quando),vaga:(k,n)=>vaga(st[k],n),comecaEm:(k,n)=>comecaEm(st[k],n),
+   get desvio(){return desvio},
    get resumo(){return{decks:[item&&item.arquivo],n:st[cur].n,atraso:atraso(),falta:Player.falta}}}
  };
 })();
