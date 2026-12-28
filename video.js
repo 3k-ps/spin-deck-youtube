@@ -18,8 +18,7 @@ const Video=(()=>{
   const v={p:null,el:document.createElement('div'),id:'',pronta:'',estado:-1,comecou:false,inicio:0,cru:-1,base:0,mexeu:0,passos:0,anuncio:false,viu:false},alvo=document.createElement('div'),t=setTimeout(()=>{v.el.remove();nao()},20000);
   v.el.className='vaga';v.el.append(alvo);caixa.append(v.el);if(a)v.el.classList.add('reserva');
   const diz=(...x)=>{if(v===a)ouve(...x)};
-  const x=new YT.Player(alvo,{width:'100%',height:'100%',/* no celular os controles ficam à vista: é pela tela cheia que se abre a janelinha flutuante do aparelho */
-   playerVars:{playsinline:1,controls:DUPLO?0:1,disablekb:1,rel:0,origin:location.origin},events:{
+  const x=new YT.Player(alvo,{width:'100%',height:'100%',playerVars:{playsinline:1,controls:0,disablekb:1,rel:0,origin:location.origin},events:{
    onReady(){clearTimeout(t);v.p=x;poeVolume(v);ok(v)},
    onStateChange(e){v.estado=e.data;if(v.estado===1)v.comecou=true;diz('estado',v.estado)},
    /* aviso do próprio player do YouTube, fora da documentação: 1 e 3 com o anúncio correndo, 2 em pausa, 0 e -1 no fim.
