@@ -335,9 +335,6 @@ addEventListener('keydown',e=>{
 });
 /* ---------- lab (escondido) ---------- */
 function abreLab(){if(!$('lab').open)abreJanela($('lab'))}
-/* no celular o link abre o app do YouTube no ponto da rádio: é lá que o Premium do ouvinte libera segundo plano e tela bloqueada */
-if(matchMedia('(pointer:coarse)').matches)$('verYT').textContent='Continuar no app do YouTube';
-$('verYT').addEventListener('click',()=>{const t=Player.tela,v=Player.lab.vivo(),id=Video.codigo;if(t.item&&!t.item.ad&&id)$('verYT').href='https://www.youtube.com/watch?v='+id+'&t='+Math.max(0,Math.floor(t.escolhida?t.tempo:v.item===t.item?v.pos:t.tempo))+'s'});
 $('lEnd').onclick=()=>Player.lab.fim();$('lNext').onclick=()=>Player.proxima();$('lAd').onclick=()=>Player.comercial();$('lFail').onclick=()=>Player.lab.falha();
 $('mandaReg').onclick=()=>{const b=$('mandaReg'),t=Player.lab.diario,diz=x=>{b.textContent=x;setTimeout(()=>{b.textContent='Copiar registro do player'},3000)};navigator.clipboard.writeText(navigator.userAgent+'\n'+t).then(()=>diz('Copiado, é só colar na conversa'),()=>diz('Não deu para copiar'))};
 $('lDiario').onclick=()=>navigator.clipboard.writeText(Player.lab.diario).then(()=>{$('lDiario').textContent='Copiado'},()=>{$('lTexto').hidden=false;$('lTexto').value=Player.lab.diario;$('lTexto').select()});
