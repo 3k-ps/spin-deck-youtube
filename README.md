@@ -6,8 +6,8 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 
 ## Como funciona
 
-- `faixas.js`: cinco músicas por rádio, com o código e a duração de cada vídeo. A duração alimenta a programação ao vivo, então mude as duas coisas juntas.
-- `video.js`: o player do YouTube. É um só, e apenas muda de tamanho entre Vitrola e Vídeo.
+- `faixas.js`: cinco músicas por rádio, com o código e a duração de cada vídeo. A duração alimenta a programação ao vivo, então mude as duas coisas juntas. `arte` é a versão oficial só com a capa do álbum, usada na Vitrola.
+- `video.js`: o player do YouTube, que muda de tamanho entre Vitrola e Vídeo. No computador, um segundo player parado carrega a música seguinte.
 - `player.js`: a programação pelo relógio e os comerciais.
 
 ## Regras do YouTube que a página segue

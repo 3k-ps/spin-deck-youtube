@@ -340,7 +340,7 @@ html,body{overflow-x:clip}
 /* ---------- versão com YouTube ---------- */
 #telao{position:absolute;z-index:50;background:#101114;box-shadow:0 14px 30px -10px #1c1f3a80}#telao iframe{display:block;width:100%;height:100%;border:0}
 /* no comercial o vídeo está parado: sai de cena e a capa do anunciante aparece no lugar dele */
-.intervalo #telao{visibility:hidden}
+.intervalo #telao{visibility:hidden}#telao .vaga{position:absolute;inset:0}#telao .reserva{visibility:hidden}.intervalo #telao .vaga{visibility:hidden}
 #noYT{text-align:center;font-size:14px;margin-top:4px;min-height:30px}#noYT a{display:inline-block;padding:5px 12px}#noYT a[hidden]{display:none}
 /* a capa do disco é a vaga do vídeo: reta e com pelo menos 200 px */
 .pista{touch-action:pan-y}.stage{min-height:212px}.pista .stage,.video .stage{translate:none;visibility:visible;transition:none}
@@ -443,13 +443,13 @@ dialog{position:fixed;inset:0;z-index:31}
  <label>Testar outra música nesta rádio<input type="file" id="upM" accept="audio/*"></label>
  <label>Testar outro comercial nesta rádio<input type="file" id="upC" accept="audio/*"></label>
 </dialog>
-<script src="estacoes.js"></script>
-<script src="recados.js"></script>
-<script src="faixas.js"></script>
-<script src="cenas.js"></script><script src="capas.js"></script><script src="radialistas.js"></script>
-<script src="video.js"></script>
-<script src="player.js"></script>
-<script src="tela.js"></script>
-<script src="chat.js"></script>
+<script src="estacoes.js?v=3"></script>
+<script src="recados.js?v=3"></script>
+<script src="faixas.js?v=3"></script>
+<script src="cenas.js?v=3"></script><script src="capas.js?v=3"></script><script src="radialistas.js?v=3"></script>
+<script src="video.js?v=3"></script>
+<script src="player.js?v=3"></script>
+<script src="tela.js?v=3"></script>
+<script src="chat.js?v=3"></script>
 </body>
 </html>

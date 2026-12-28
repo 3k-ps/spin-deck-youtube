@@ -9,7 +9,7 @@ const Player=(()=>{
   comerciais:e.comerciais.map(([arquivo,artista,duracao])=>({ad:true,arquivo,titulo:'Intervalo comercial',artista,duracao}))}));
  /* o iPhone não deixa a página mudar o volume */
  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),temVolume=!iOS;
- let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
+ let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
  const ruins=new Set(),som=new Audio();som.preload='auto';som.playsInline=true;
  const ehVideo=x=>x.arquivo.startsWith('yt:');
  /* na vitrola toca a versão oficial com a capa do álbum, quando a música tem uma; no modo vídeo, o clipe */
@@ -68,9 +68,16 @@ const Player=(()=>{
   }
   vigiar();
  }
- /* adianta o que vem depois: a música que segue o comercial fica engatilhada, e o comercial que segue a música é baixado antes */
+ /* adianta o que vem depois: a música seguinte fica engatilhada, e o comercial é baixado antes */
  function engatilha(s){const x=estado==='tocando'?avulsa?null:vaga(st[cur],st[cur].prox):vivo(st[cur]).item;if(x&&!x.ad&&!document.hidden&&!ruins.has(x.arquivo))Video.deixaPronta(codigo(x),Math.min(s,dura(x)-5))}
- function aquece(){const s=st[cur],x=!avulsa&&s.n>=0&&vaga(s,s.prox);if(x&&x.ad&&!x.baixado){x.baixado=true;fetch(x.arquivo).then(r=>r.blob()).catch(()=>{x.baixado=false})}}
+ function aquece(){
+  clearTimeout(adianta);const agora=item;
+  adianta=setTimeout(()=>{
+   const s=st[cur];if(item!==agora||estado!=='tocando'||avulsa||s.n<0||document.hidden)return;
+   const x=vaga(s,s.prox);if(!x.ad){if(!ruins.has(x.arquivo))Video.deixaPronta(codigo(x),0,true);return}
+   if(!x.baixado){x.baixado=true;fetch(x.arquivo).then(r=>r.blob()).catch(()=>{x.baixado=false})}
+  },8000);
+ }
  function parada(){if(estado!=='tocando'&&!avulsa&&!item&&Video.pronto){const v=vivo(st[cur]);if(!v.item.ad)engatilha(v.pos)}}
  function barrado(){estado='parado';clearTimeout(vigia);aviso();aoBarrar()}
  let aoBarrar=()=>{};
@@ -145,7 +152,7 @@ const Player=(()=>{
   /* troca entre a capa e o clipe, de onde a música estava */
   capa(sim){
    if(sim===comCapa)return;const t=tempo();comCapa=sim;if(!item||!ehVideo(item)){if(estado==='tocando')engatilha(0);return}
-   if(!item.arte)return;
+   if(!item.arte){if(estado==='tocando')aquece();return}
    if(estado==='tocando')entra(item,t<dura(item)-5?t:0);else if(!avulsa)item=null;
   },
   proxima(){estado==='tocando'?passa():toca()},
