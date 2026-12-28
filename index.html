@@ -346,9 +346,9 @@ html,body{overflow-x:clip}
 .pista{touch-action:pan-y}.stage{min-height:212px}.pista .stage,.video .stage{translate:none;visibility:visible;transition:none}
 #cover,.playing #cover{left:-1%;bottom:3%;width:max(200px,43%);height:max(200px,43cqw);aspect-ratio:auto;transform:none;border-radius:0;transition:none}
 .palco{--lado:51px;padding-inline:var(--lado)}
-.video .deck{display:none}.video .stage{margin:14px calc(var(--lado)*-1) 0;aspect-ratio:16/9;min-height:200px}.video .palco{padding-bottom:0}
-.video #cover,.video.playing #cover{left:0;bottom:0;width:100%;height:100%;box-shadow:none}.video #telao{box-shadow:none}.video #cover{background:#17181c}
-@media(max-width:387px){.video .stage{aspect-ratio:auto;height:200px}}
+.video .deck{display:none}.video .stage{--borda:26px;margin:14px calc(var(--borda) - var(--lado)) 0;aspect-ratio:16/9;min-height:200px}.video .palco{padding-bottom:var(--fim,14px)}#espera{max-width:44ch;margin:12px auto 0;padding:10px 14px;border-radius:14px;background:#fff4dc;color:#5c4310;font-size:14px;line-height:1.45;text-align:center}
+.video #cover,.video.playing #cover{left:50%;bottom:0;translate:-50% 0;width:auto;height:100%;min-width:200px;max-width:100%;aspect-ratio:var(--forma,16/9);box-shadow:none}.video #telao{box-shadow:none}.video #cover{background:none}.video.intervalo #cover{background:#17181c}
+@media(max-width:414px){.video .stage{--borda:14px;aspect-ratio:auto;height:200px}}
 #cover #art svg,#cover #adart svg{display:block;width:100%;height:100%}.video #cover #art svg,.video #cover #adart svg{width:auto;aspect-ratio:1;margin:auto}
 #veu{position:fixed;inset:0;z-index:30;background:#31345066;backdrop-filter:blur(8px)}#veu[hidden]{display:none}
 .janela{overflow:hidden}
@@ -403,7 +403,7 @@ dialog{position:fixed;inset:0;z-index:31}
   <h2 id="title" aria-live="polite"></h2><p id="sub"></p>
   <div id="voto" role="group" aria-label="Avaliar esta música"><button data-voto="nao" aria-label="Não gostei" aria-pressed="false"></button><button data-voto="sim" aria-label="Gostei" aria-pressed="false"></button></div>
   <div id="time"><span id="now">0:00</span><u><s id="bar"></s></u><span id="total">0:00</span></div>
-  <p id="inext"></p><p id="noYT"><a id="verYT" target="_blank" rel="noopener">Ver no YouTube</a></p><p id="note" role="status"></p>
+  <p id="inext"></p><p id="noYT"><a id="verYT" target="_blank" rel="noopener">Ver no YouTube</a></p><p id="espera" role="status" hidden><b>O YouTube está passando um anúncio ou carregando.</b> Se aparecer o botão Pular no vídeo, toque nele. Depois a rádio volta sozinha ao ponto ao vivo.</p><p id="note" role="status"></p>
  </div>
  <div class="card info"><div class="itopo"><svg viewBox="0 0 112 72" aria-label="Fita cassete"><rect x="1" y="1" width="110" height="70" rx="9" fill="#cfd5e655" stroke="#9aa1b8"/><rect x="10" y="8" width="92" height="44" rx="5" fill="#fff9"/><rect x="24" y="19" width="64" height="24" rx="12" fill="#555a6a33"/><g class="reel" transform="translate(37 31)"><circle r="9" fill="#fff" stroke="#333" stroke-width="3" stroke-dasharray="3 2"/></g><g class="reel" transform="translate(75 31)"><circle r="9" fill="#fff" stroke="#333" stroke-width="3" stroke-dasharray="3 2"/></g><path d="M25 71l7-13h48l7 13" fill="#bac0d455" stroke="#9aa1b8"/></svg><div><h3><span id="iname"></span> <span class="dot" id="ifreq"></span></h3><p id="islogan"></p></div></div>
   <p id="idesc"></p><button class="link" id="verFicha" aria-haspopup="dialog">Ver ficha completa</button>
@@ -438,18 +438,18 @@ dialog{position:fixed;inset:0;z-index:31}
 <div id="ligar" role="status" hidden>Toque na tela para ligar a rádio</div>
 <!-- Lab de Teste: fora da vista do ouvinte. Abre com #lab no endereço ou Shift+L. -->
 <dialog id="lab" aria-labelledby="ltitle"><div class="dhead"><h2 id="ltitle">Lab de Teste</h2><button data-close aria-label="Fechar">✕</button></div>
- <p id="lmsg"></p>
- <div class="row"><button class="pill" id="lEnd">Ir para o fim da faixa</button><button class="pill" id="lNext">Próxima faixa</button><button class="pill" id="lAd">Ouvir comercial agora</button><button class="pill" id="lFail">Simular falha na próxima</button></div>
+ <p id="lmsg"></p><textarea id="lTexto" rows="6" style="width:100%" readonly hidden></textarea>
+ <div class="row"><button class="pill" id="lEnd">Ir para o fim da faixa</button><button class="pill" id="lNext">Próxima faixa</button><button class="pill" id="lAd">Ouvir comercial agora</button><button class="pill" id="lFail">Simular falha na próxima</button><button class="pill" id="lDiario">Copiar registro do player</button></div>
  <label>Testar outra música nesta rádio<input type="file" id="upM" accept="audio/*"></label>
  <label>Testar outro comercial nesta rádio<input type="file" id="upC" accept="audio/*"></label>
 </dialog>
-<script src="estacoes.js?v=3"></script>
-<script src="recados.js?v=3"></script>
-<script src="faixas.js?v=3"></script>
-<script src="cenas.js?v=3"></script><script src="capas.js?v=3"></script><script src="radialistas.js?v=3"></script>
-<script src="video.js?v=3"></script>
-<script src="player.js?v=3"></script>
-<script src="tela.js?v=3"></script>
-<script src="chat.js?v=3"></script>
+<script src="estacoes.js?v=4"></script>
+<script src="recados.js?v=4"></script>
+<script src="faixas.js?v=4"></script>
+<script src="cenas.js?v=4"></script><script src="capas.js?v=4"></script><script src="radialistas.js?v=4"></script>
+<script src="video.js?v=4"></script>
+<script src="player.js?v=4"></script>
+<script src="tela.js?v=4"></script>
+<script src="chat.js?v=4"></script>
 </body>
 </html>

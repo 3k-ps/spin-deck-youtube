@@ -158,7 +158,7 @@ function pinta(msg=''){
  itens.forEach((x,i)=>{const g=x.querySelector('.go'),ar=on&&i%N===cur,t=!ar?'Ouvir':desk.matches?'No ar':'Continuar ouvindo';if(g.textContent!==t){g.textContent=t;g.disabled=t==='No ar';g.classList.toggle('volta',t==='Continuar ouvindo')}});
  if($('play').on!==on){$('play').on=on;$('play').innerHTML=on?PAUSA:PLAY;$('play').setAttribute('aria-label',on?'Pausar':'Tocar')}
  if(on)$('ligar').hidden=true;
- $('note').textContent=msg;document.body.classList.toggle('intervalo',ad);$('verYT').hidden=ad;if(!ad)$('verYT').href=t.link;
+ $('note').textContent=msg;$('espera').hidden=!t.anuncio;document.body.style.setProperty('--forma',t.forma||'16/9');document.body.classList.toggle('intervalo',ad);$('verYT').hidden=ad;if(!ad)$('verYT').href=t.link;
  const chave=cur+'|'+t.item.arquivo;
  if(chave!==visto){visto=chave;
   if(discoRadio!==cur&&discoRadio>=0)trocaDisco();else if(!viraDisco)poeDisco();
@@ -336,6 +336,7 @@ addEventListener('keydown',e=>{
 /* ---------- lab (escondido) ---------- */
 function abreLab(){if(!$('lab').open)abreJanela($('lab'))}
 $('lEnd').onclick=()=>Player.lab.fim();$('lNext').onclick=()=>Player.proxima();$('lAd').onclick=()=>Player.comercial();$('lFail').onclick=()=>Player.lab.falha();
+$('lDiario').onclick=()=>navigator.clipboard.writeText(Player.lab.diario).then(()=>{$('lDiario').textContent='Copiado'},()=>{$('lTexto').hidden=false;$('lTexto').value=Player.lab.diario;$('lTexto').select()});
 $('upM').onchange=e=>e.target.files[0]&&Player.lab.musica(e.target.files[0]);$('upC').onchange=e=>e.target.files[0]&&Player.lab.comercial(e.target.files[0]);
 const peloEndereco=()=>{if(location.hash==='#lab')abreLab()};addEventListener('hashchange',peloEndereco);
 /* ---------- animação viva ---------- */
