@@ -15,7 +15,7 @@ const Video=(()=>{
  });
  /* cada vaga é um player: `id` é o que toca nela, `pronta` é o que está engatilhado */
  const cria=()=>api().then(()=>new Promise((ok,nao)=>{
-  const v={p:null,el:document.createElement('div'),id:'',pronta:'',estado:-1,comecou:false,inicio:0,antes:-1,passos:0},alvo=document.createElement('div'),t=setTimeout(()=>{v.el.remove();nao()},20000);
+  const v={p:null,el:document.createElement('div'),id:'',pronta:'',estado:-1,comecou:false,inicio:0,antes:-1,base:0,mexeu:0},alvo=document.createElement('div'),t=setTimeout(()=>{v.el.remove();nao()},20000);
   v.el.className='vaga';v.el.append(alvo);caixa.append(v.el);if(a)v.el.classList.add('reserva');
   const diz=(...x)=>{if(v===a)ouve(...x)};
   const x=new YT.Player(alvo,{width:'100%',height:'100%',playerVars:{playsinline:1,controls:0,disablekb:1,rel:0,origin:location.origin},events:{
@@ -26,7 +26,7 @@ const Video=(()=>{
  }));
  const poeVolume=v=>{if(!v||!v.p)return;v.p.setVolume(Math.round(vol*100*(v===a?baixa:1)));mudo?v.p.mute():v.p.unMute()};
  const perto=(v,novo,s,d)=>!!v&&v.pronta===novo&&Math.abs(v.inicio-s)<d;
- const zera=v=>{v.antes=-1;v.passos=0;if(baixa<1){baixa=1;poeVolume(v)}};
+ const zera=v=>{v.antes=-1;if(baixa<1){baixa=1;poeVolume(v)}};
  function carrega(v,novo,s){zera(v);v.pronta='';v.id=novo;v.comecou=false;v.estado=-1;v.inicio=s;v.p.loadVideoById({videoId:novo,startSeconds:s})}
  function engatilha(v,novo,s){if(perto(v,novo,s,15))return;v.id='';v.pronta=novo;v.comecou=false;v.estado=-1;v.inicio=s;v.p.cueVideoById({videoId:novo,startSeconds:s})}
  function solta(v){zera(v);v.id=v.pronta;v.pronta='';v.comecou=false;v.estado=-1;v.p.playVideo()}
@@ -60,12 +60,12 @@ const Video=(()=>{
    abrindoB||=cria().then(v=>{b=v;engatilha(b,novo,s)},()=>{});
   },
   /* passa para outra versão da mesma música sem buraco: a atual segue tocando enquanto a reserva prepara a nova, engatilhada
-     um pouco à frente; quando a atual chega nesse ponto, as duas trocam de lugar. Devolve false se não há reserva */
-  emenda(novo,trocou,falhou){
+     um pouco à frente; quando a rádio chega nesse ponto, as duas trocam de lugar. `ponto` diz onde a rádio está. Devolve false se não há reserva */
+  emenda(novo,ponto,trocou,falhou){
    if(!DUPLO||!a||a.estado!==1)return false;
    const n=++vez,limite=Date.now()+12000;let s=0;
    const passo=()=>{
-    if(n!==vez)return;const t=a.p.getCurrentTime()||0;
+    if(n!==vez)return;const t=ponto();
     if(b&&!s){s=t+1.6;b.pronta='';engatilha(b,novo,s)}
     else if(b&&b.pronta!==novo||Date.now()>limite)return falhou(t);
     else if(b&&b.estado===5&&t>=s-.25){troca();solta(a);trocou();return}
@@ -80,10 +80,13 @@ const Video=(()=>{
   volume(v,m){vol=v;mudo=m;poeVolume(a);poeVolume(b)},
   /* baixa o som aos poucos no fim da música, de 1 a 0 */
   suaviza(f){if(a&&f!==baixa){baixa=f;poeVolume(a)}},
-  /* a música está mesmo andando? Durante um anúncio o relógio do vídeo fica parado. Chamar a cada meio segundo */
+  /* a música está mesmo andando? Durante um anúncio o relógio do vídeo fica parado. Chamar várias vezes por segundo */
   anda(){
    if(!a||a.estado!==1){if(a)a.antes=-1;return false}
-   const t=a.p.getCurrentTime()||0,foi=a.antes>=0&&t-a.antes>.2&&t-a.antes<3&&t>=a.inicio-2;a.antes=t;a.passos=foi?a.passos+1:0;return a.passos>1;
+   const t=a.p.getCurrentTime()||0,ja=Date.now();
+   if(a.antes<0||Math.abs(t-a.antes)>2){a.antes=a.base=t;a.mexeu=0;return false}
+   if(t>a.antes){a.antes=t;a.mexeu=ja}
+   return t-a.base>.2&&ja-a.mexeu<900&&t>=a.inicio-2;
   },
   get codigo(){return a?a.id||a.pronta:''},
   get tempo(){return!a?0:a.comecou?a.p.getCurrentTime()||0:a.inicio},get duracao(){return a&&a.comecou?a.p.getDuration()||0:0},
