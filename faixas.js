@@ -2,6 +2,7 @@
 /* Cinco músicas por rádio, tocadas pelo player do YouTube, cada uma em duas versões oficiais:
    `arquivo` é o vídeo (código depois de yt:), com `clipe` segundos; `arte` é a versão só com a capa do álbum: código e segundos.
    `duracao` é o tempo da música na programação ao vivo: a menor das duas, para as duas versões trocarem de música juntas.
+   Sem `arte`, a vitrola usa o próprio vídeo: a gravadora de AmarElo não deixa a versão com a capa tocar fora do YouTube.
    `forma` é o formato do vídeo, quando não é 16/9: o player assume essa forma e não sobram faixas pretas nos lados. */
 const FAIXAS=[
  {"radio": "boleto", "titulo": "Tadow", "artista": "Masego e FKJ", "duracao": 215, "arquivo": "yt:szQdvAzGNwE", "clipe": 227, "arte": ["M3Zdco_aOsU", 215], "link": "https://www.youtube.com/watch?v=szQdvAzGNwE", "canal": "Masego"},
@@ -24,7 +25,7 @@ const FAIXAS=[
  {"radio": "marginal", "titulo": "One More Time", "artista": "Daft Punk", "duracao": 321, "arquivo": "yt:FGBhQbmPwH8", "clipe": 321.4, "arte": ["fa5IWHDbftI", 321], "link": "https://www.youtube.com/watch?v=FGBhQbmPwH8", "canal": "Daft Punk", "forma": "4/3"},
  {"radio": "marginal", "titulo": "Hear Me Now", "artista": "Alok, Bruno Martini e Zeeba", "duracao": 193, "arquivo": "yt:JVpTp8IHdEg", "clipe": 264.5, "arte": ["HNkfAjBjqdI", 193], "link": "https://www.youtube.com/watch?v=JVpTp8IHdEg", "canal": "Spinnin' Records"},
  {"radio": "marginal", "titulo": "Take On Me", "artista": "a-ha", "duracao": 229, "arquivo": "yt:djV11Xbc914", "clipe": 244, "arte": ["jtsHy6KMtsA", 229], "link": "https://www.youtube.com/watch?v=djV11Xbc914", "canal": "a-ha", "forma": "4/3"},
- {"radio": "corre", "titulo": "AmarElo", "artista": "Emicida, Majur e Pabllo Vittar", "duracao": 322, "arquivo": "yt:PTDgP3BDPIU", "clipe": 533.8, "arte": ["AOA_L4F2hu8", 322], "link": "https://www.youtube.com/watch?v=PTDgP3BDPIU", "canal": "Emicida"},
+ {"radio": "corre", "titulo": "AmarElo", "artista": "Emicida, Majur e Pabllo Vittar", "duracao": 533.8, "arquivo": "yt:PTDgP3BDPIU", "clipe": 533.8, "link": "https://www.youtube.com/watch?v=PTDgP3BDPIU", "canal": "Emicida"},
  {"radio": "corre", "titulo": "Que Nem o Meu Cachorro", "artista": "Black Alien", "duracao": 212, "arquivo": "yt:zSIxvdYxYRY", "clipe": 212, "arte": ["5ylZdbHg93A", 212], "link": "https://www.youtube.com/watch?v=zSIxvdYxYRY", "canal": "Black Alien"},
  {"radio": "corre", "titulo": "Vida Loka, Pt. 2", "artista": "Racionais MC's", "duracao": 351, "arquivo": "yt:Qv9ayypY1dQ", "clipe": 423, "arte": ["ZDE_kuSAzxk", 351], "link": "https://www.youtube.com/watch?v=Qv9ayypY1dQ", "canal": "Racionais TV"},
  {"radio": "corre", "titulo": "Qual É?", "artista": "Marcelo D2", "duracao": 224, "arquivo": "yt:DxNKJSxub1o", "clipe": 253, "arte": ["68_9GOi45WE", 224], "link": "https://www.youtube.com/watch?v=DxNKJSxub1o", "canal": "MarceloD2VEVO"},
