@@ -6,7 +6,7 @@
    de lugar quando ela entra. Só o que está à vista toca. No celular é um só, porque o aparelho pode exigir um toque em cada player. */
 const Video=(()=>{
  const DUPLO=matchMedia('(pointer:fine)').matches;
- let caixa=null,a=null,b=null,abrindo=null,abrindoB=null,quer=null,vol=.7,mudo=false,baixa=1,ouve=()=>{};
+ let caixa=null,a=null,b=null,abrindo=null,abrindoB=null,quer=null,vez=0,vol=.7,mudo=false,baixa=1,ouve=()=>{};
  const api=()=>new Promise((ok,nao)=>{
   if(window.YT&&YT.Player)return ok();
   const s=document.createElement('script'),t=setTimeout(nao,15000);
@@ -38,6 +38,7 @@ const Video=(()=>{
   aoOuvir(f){ouve=f},
   prepara(onde){caixa=onde;return abrindo||=cria().then(v=>{a=v;if(quer){const q=quer;quer=null;this[q[2]?'deixaPronta':'abre'](q[0],q[1])}else ouve('pronto')},()=>{abrindo=null;ouve('fora')})},
   abre(novo,s=0){
+   vez++;
    if(!a){quer=[novo,s];return}
    /* a mesma música só muda de ponto: abrir de novo traria outro anúncio do YouTube */
    if(novo===a.id&&a.comecou&&a.estado!==0){if(Math.abs(a.p.getCurrentTime()-s)>2)a.p.seekTo(s,true);a.p.playVideo();return}
@@ -51,13 +52,30 @@ const Video=(()=>{
   /* deixa a música engatilhada, sem tocar: o player já busca os dados dela, e o play sai mais rápido.
      Se há música no ar, quem prepara a próxima é o player de reserva */
   deixaPronta(novo,s=0,noAr=false){
+   vez++;
    if(!a){quer=[novo,s,true];return}
    if(!noAr){if(!perto(b,novo,s,15))engatilha(a,novo,s);return}
    if(!DUPLO)return;
    if(b)return engatilha(b,novo,s);
    abrindoB||=cria().then(v=>{b=v;engatilha(b,novo,s)},()=>{});
   },
-  pausa(){quer=null;if(a&&a.id&&a.estado!==0)a.p.pauseVideo()},
+  /* passa para outra versão da mesma música sem buraco: a atual segue tocando enquanto a reserva prepara a nova, engatilhada
+     um pouco à frente; quando a atual chega nesse ponto, as duas trocam de lugar. Devolve false se não há reserva */
+  emenda(novo,trocou,falhou){
+   if(!DUPLO||!a||a.estado!==1)return false;
+   const n=++vez,limite=Date.now()+12000;let s=0;
+   const passo=()=>{
+    if(n!==vez)return;const t=a.p.getCurrentTime()||0;
+    if(b&&!s){s=t+1.6;b.pronta='';engatilha(b,novo,s)}
+    else if(b&&b.pronta!==novo||Date.now()>limite)return falhou(t);
+    else if(b&&b.estado===5&&t>=s-.25){troca();solta(a);trocou();return}
+    setTimeout(passo,60);
+   };
+   if(!b)abrindoB||=cria().then(v=>{b=v},()=>{});
+   passo();return true;
+  },
+  desiste(){vez++},
+  pausa(){vez++;quer=null;if(a&&a.id&&a.estado!==0)a.p.pauseVideo()},
   vai(s){if(a)a.p.seekTo(s,true)},
   volume(v,m){vol=v;mudo=m;poeVolume(a);poeVolume(b)},
   /* baixa o som aos poucos no fim da música, de 1 a 0 */

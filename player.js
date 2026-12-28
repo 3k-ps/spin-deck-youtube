@@ -9,7 +9,7 @@ const Player=(()=>{
   comerciais:e.comerciais.map(([arquivo,artista,duracao])=>({ad:true,arquivo,titulo:'Intervalo comercial',artista,duracao}))}));
  /* o iPhone não deixa a página mudar o volume */
  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),temVolume=!iOS;
- let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,desde=0,tocou=false,acerto=0,anuncio=false,tocaCapa=false,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
+ let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,desde=0,tocou=false,demora=.6,anuncio=false,tocaCapa=false,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
  const ruins=new Set(),som=new Audio();som.preload='auto';som.playsInline=true;
  const ehVideo=x=>x.arquivo.startsWith('yt:');
  /* na vitrola toca a versão oficial com a capa do álbum, quando a música tem uma; no modo vídeo, o clipe */
@@ -100,15 +100,17 @@ const Player=(()=>{
    if((Date.now()-comecaEm(s,n))/1000<ATRASO){s.n=n;s.prox=n+1;entra(vaga(s,n),0);return}}
   avulsa=null;aoPonto();
  }
- function aoPonto(){const s=st[cur],v=noArAgora(s);s.n=v.n;s.prox=v.n+1;entra(v.item,v.pos>2?v.pos:0)}
+ function aoPonto(){const s=st[cur],v=noArAgora(s);s.n=v.n;s.prox=v.n+1;entra(v.item,v.pos>2?v.pos+(v.item.ad?0:demora):0)}
  /* ---------- ao vivo ----------
-    O relógio manda. Um anúncio do YouTube ou uma internet lenta atrasa a música; quando ela começa a andar, pula para o ponto
-    em que a rádio está, e a música termina na hora da programação. Durante o anúncio nada é mexido: ele precisa correr inteiro
-    ou ser pulado por quem ouve. */
+    O relógio manda. Um anúncio do YouTube ou uma internet lenta atrasa a música. Ela não pula para a frente no meio, porque
+    isso se nota: toca de onde abriu e termina na hora da programação, com o som baixando. A seguinte já entra no ponto certo.
+    Durante o anúncio nada é mexido: ele precisa correr inteiro ou ser pulado por quem ouve. */
  function segue(){
   if(estado!=='tocando'||!item||!ehVideo(item)||document.hidden)return;
   const agora=Date.now(),anda=Video.anda();
-  if(anda){if(!tocou){tocou=true;clearTimeout(vigia);aquece();anota('começou',((agora-desde)/1000).toFixed(1)+'s depois, em',Video.tempo.toFixed(0)+'s')}
+  if(anda){if(!tocou){tocou=true;clearTimeout(vigia);aquece();const d=(agora-desde)/1000;if(d<5)demora=demora*.6+Math.max(.2,d-1)*.4;anota('começou',d.toFixed(1)+'s depois, em',Video.tempo.toFixed(0)+'s,',atraso().toFixed(1)+'s atrás do ao vivo')
+   /* sobrou quase nada desta música depois do anúncio: vai logo para a próxima */
+   const s=st[cur];if(!avulsa&&s.n>=0&&d>5&&(comecaEm(s,s.prox)-agora)/1000<8){passa();return}}
    if(anuncio){anuncio=false;aviso()}}
   else{const preso=Video.estado!==2&&agora-desde>4000&&agora-parou>3500;if(preso&&!anuncio){anuncio=true;anota('esperando o YouTube, estado',Video.estado,'em',Video.tempo.toFixed(0)+'s de',Video.duracao.toFixed(0)+'s');aviso()}return}
   parou=agora;
@@ -116,8 +118,6 @@ const Player=(()=>{
   const resta=(comecaEm(s,s.prox)-agora)/1000,falta=Video.duracao-Video.tempo;
   if(resta<=.3&&falta>.8){anota('fim na programação');passa();return}
   Video.suaviza(resta<3&&falta>resta+1?Math.max(0,Math.round(resta/3*10)/10):1);
-  const d=atraso();
-  if(d>ATRASO&&resta>6&&agora-acerto>6000){acerto=agora;anota('acerta o ao vivo, estava',d.toFixed(1)+'s atrás');Video.vai((agora-comecaEm(s,s.n))/1000)}
  }
  let parou=0;
  som.addEventListener('ended',()=>{if(estado==='tocando'&&item&&!ehVideo(item))passa()});
@@ -176,7 +176,12 @@ const Player=(()=>{
    if(sim===comCapa)return;const t=tempo();comCapa=sim;if(!item||!ehVideo(item)){if(estado==='tocando')engatilha(0);return}
    /* com um anúncio na tela, só o tamanho muda: trocar de vídeo traria outro anúncio */
    if(estado==='tocando'&&!tocou)return;
-   if(estado==='tocando')entra(item,t);else if(!avulsa)item=null;
+   if(estado!=='tocando'){if(!avulsa)item=null;return}
+   clearTimeout(adianta);
+   /* voltou atrás antes de a outra versão entrar */
+   if(codigo(item)===Video.codigo){Video.desiste();aquece();return}
+   const x=item,novo=codigo(x);
+   if(!Video.emenda(novo,()=>{desde=Date.now();tocou=false;tocaCapa=usaArte(x);anota('troca de modo');vigiar();aviso()},p=>{if(item===x&&estado==='tocando')entra(x,p)}))entra(x,t+demora);
   },
   proxima(){estado==='tocando'?passa():toca()},
   /* toca uma faixa escolhida na lista, do começo, no lugar da programação */
