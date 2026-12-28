@@ -158,7 +158,7 @@ function pinta(msg=''){
  itens.forEach((x,i)=>{const g=x.querySelector('.go'),ar=on&&i%N===cur,t=!ar?'Ouvir':desk.matches?'No ar':'Continuar ouvindo';if(g.textContent!==t){g.textContent=t;g.disabled=t==='No ar';g.classList.toggle('volta',t==='Continuar ouvindo')}});
  if($('play').on!==on){$('play').on=on;$('play').innerHTML=on?PAUSA:PLAY;$('play').setAttribute('aria-label',on?'Pausar':'Tocar')}
  if(on)$('ligar').hidden=true;
- $('note').textContent=msg;document.body.classList.toggle('intervalo',ad);$('verYT').hidden=ad;if(!ad)$('verYT').href=t.item.link;
+ $('note').textContent=msg;document.body.classList.toggle('intervalo',ad);$('verYT').hidden=ad;if(!ad)$('verYT').href=t.link;
  const chave=cur+'|'+t.item.arquivo;
  if(chave!==visto){visto=chave;
   if(discoRadio!==cur&&discoRadio>=0)trocaDisco();else if(!viraDisco)poeDisco();
@@ -185,11 +185,11 @@ botoesVoto.forEach(b=>{b.innerHTML=MAO;b.onclick=()=>{
 }});
 function poeVoto(item){$('voto').classList.toggle('ad',!!item.ad);botoesVoto.forEach(b=>{b.disabled=!!item.ad;b.setAttribute('aria-pressed',!item.ad&&votos.get(item.arquivo)===b.dataset.voto)})}
 /* ---------- vitrola ou vídeo ----------
-   O player do YouTube é um só. Na vitrola ele fica pequeno, no lugar da capa do disco; no modo vídeo, a capa cresce até a largura do card. */
+   O player do YouTube é um só. Na vitrola ele fica pequeno, no lugar da capa do disco, com a versão que mostra a capa do álbum quando existe; no modo vídeo, a capa cresce até a largura do card. */
 let video=false;
 function modoVideo(sim){
  if(sim===video)return;video=sim;document.body.classList.toggle('video',sim);
- $('mVideo').setAttribute('aria-pressed',sim);$('mAudio').setAttribute('aria-pressed',!sim);
+ $('mVideo').setAttribute('aria-pressed',sim);$('mAudio').setAttribute('aria-pressed',!sim);Player.capa(!sim);
 }
 $('mVideo').onclick=()=>modoVideo(true);$('mAudio').onclick=()=>modoVideo(false);
 /* com o dedo: arrastar para a esquerda traz o vídeo, e para a direita traz a vitrola de volta, na ordem dos botões */

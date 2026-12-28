@@ -1,6 +1,7 @@
 'use strict';
 /* Cinco músicas por rádio, tocadas pelo player do YouTube. `arquivo` leva o código do vídeo depois de yt:.
-   A duração é a do vídeo e alimenta a programação ao vivo: ao trocar um vídeo, atualize as duas coisas. */
+   A duração é a do vídeo e alimenta a programação ao vivo: ao trocar um vídeo, atualize as duas coisas.
+   `arte`, quando existe, é a versão oficial só com a capa do álbum, usada na vitrola: código do vídeo e duração. */
 const FAIXAS=[
  {"radio": "boleto", "titulo": "Feather", "artista": "Nujabes, Cise Starr e Akin", "duracao": 175.1, "arquivo": "yt:hQ5x8pHoIPA", "link": "https://www.youtube.com/watch?v=hQ5x8pHoIPA", "canal": "Nujabes"},
  {"radio": "boleto", "titulo": "Slow Dancing in the Dark", "artista": "Joji", "duracao": 217.2, "arquivo": "yt:K3Qzzggn--s", "link": "https://www.youtube.com/watch?v=K3Qzzggn--s", "canal": "88rising"},
@@ -12,11 +13,11 @@ const FAIXAS=[
  {"radio": "gratiluz", "titulo": "Riptide", "artista": "Vance Joy", "duracao": 204.1, "arquivo": "yt:uJ_1HMAGb4k", "link": "https://www.youtube.com/watch?v=uJ_1HMAGb4k", "canal": "Mushroom"},
  {"radio": "gratiluz", "titulo": "I'm Yours", "artista": "Jason Mraz", "duracao": 221.8, "arquivo": "yt:EkHTsc9PU2A", "link": "https://www.youtube.com/watch?v=EkHTsc9PU2A", "canal": "Jason Mraz"},
  {"radio": "gratiluz", "titulo": "Meu Abrigo", "artista": "Melim", "duracao": 219.9, "arquivo": "yt:9ni75h8q56A", "link": "https://www.youtube.com/watch?v=9ni75h8q56A", "canal": "Melim"},
- {"radio": "tetano", "titulo": "Só os Loucos Sabem", "artista": "Charlie Brown Jr.", "duracao": 205.8, "arquivo": "yt:JRJj4z-prvM", "link": "https://www.youtube.com/watch?v=JRJj4z-prvM", "canal": "charliebrownjrVEVO"},
- {"radio": "tetano", "titulo": "Smells Like Teen Spirit", "artista": "Nirvana", "duracao": 278.4, "arquivo": "yt:hTWKbfoikeg", "link": "https://www.youtube.com/watch?v=hTWKbfoikeg", "canal": "NirvanaVEVO"},
- {"radio": "tetano", "titulo": "Everlong", "artista": "Foo Fighters", "duracao": 291.0, "arquivo": "yt:eBG7P-K-r1Y", "link": "https://www.youtube.com/watch?v=eBG7P-K-r1Y", "canal": "foofightersVEVO"},
- {"radio": "tetano", "titulo": "Me Adora", "artista": "Pitty", "duracao": 273.4, "arquivo": "yt:66PrK9b_WD8", "link": "https://www.youtube.com/watch?v=66PrK9b_WD8", "canal": "Pitty"},
- {"radio": "tetano", "titulo": "Do I Wanna Know?", "artista": "Arctic Monkeys", "duracao": 265.7, "arquivo": "yt:bpOSxM0rNPM", "link": "https://www.youtube.com/watch?v=bpOSxM0rNPM", "canal": "Official Arctic Monkeys"},
+ {"radio": "tetano", "titulo": "Só os Loucos Sabem", "artista": "Charlie Brown Jr.", "duracao": 205.8, "arquivo": "yt:JRJj4z-prvM", "arte": ["xfyeyZ-u_dU", 210.5], "link": "https://www.youtube.com/watch?v=JRJj4z-prvM", "canal": "charliebrownjrVEVO"},
+ {"radio": "tetano", "titulo": "Smells Like Teen Spirit", "artista": "Nirvana", "duracao": 278.4, "arquivo": "yt:hTWKbfoikeg", "arte": ["7TDeBi34OtE", 302], "link": "https://www.youtube.com/watch?v=hTWKbfoikeg", "canal": "NirvanaVEVO"},
+ {"radio": "tetano", "titulo": "Everlong", "artista": "Foo Fighters", "duracao": 291.0, "arquivo": "yt:eBG7P-K-r1Y", "arte": ["AxuTd9rwEHQ", 251], "link": "https://www.youtube.com/watch?v=eBG7P-K-r1Y", "canal": "foofightersVEVO"},
+ {"radio": "tetano", "titulo": "Me Adora", "artista": "Pitty", "duracao": 273.4, "arquivo": "yt:66PrK9b_WD8", "arte": ["uJfYja5noKI", 272], "link": "https://www.youtube.com/watch?v=66PrK9b_WD8", "canal": "Pitty"},
+ {"radio": "tetano", "titulo": "Do I Wanna Know?", "artista": "Arctic Monkeys", "duracao": 265.7, "arquivo": "yt:bpOSxM0rNPM", "arte": ["pqrUQrAcfo4", 273], "link": "https://www.youtube.com/watch?v=bpOSxM0rNPM", "canal": "Official Arctic Monkeys"},
  {"radio": "marginal", "titulo": "Blinding Lights", "artista": "The Weeknd", "duracao": 262.5, "arquivo": "yt:4NRXx6U8ABQ", "link": "https://www.youtube.com/watch?v=4NRXx6U8ABQ", "canal": "TheWeekndVEVO"},
  {"radio": "marginal", "titulo": "Nightcall", "artista": "Kavinsky", "duracao": 257.0, "arquivo": "yt:MV_3Dpw-BRY", "link": "https://www.youtube.com/watch?v=MV_3Dpw-BRY", "canal": "Record Makers"},
  {"radio": "marginal", "titulo": "One More Time", "artista": "Daft Punk", "duracao": 321.4, "arquivo": "yt:FGBhQbmPwH8", "link": "https://www.youtube.com/watch?v=FGBhQbmPwH8", "canal": "Daft Punk"},
