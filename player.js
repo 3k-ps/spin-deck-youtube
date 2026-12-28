@@ -1,0 +1,160 @@
+'use strict';
+/* Player: rádio ao vivo pelo relógio, com as músicas no player do YouTube (video.js) e os comerciais em arquivos nossos.
+   Cada estação tem uma programação fixa (duas músicas, um comercial…) e o relógio diz em que ponto dela a rádio está:
+   quem abre a página ou troca de estação entra no meio do que está no ar. Avisa a tela pela função `aviso`. */
+const Player=(()=>{
+ const A_CADA=2,FOLGA=1.5,ATRASO_MAX=45,ESPERA=75000;
+ const SILENCIO='data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA';
+ const st=ESTACOES.map(e=>({id:e.id,n:-1,prox:-1,tempo:0,atual:null,todas:FAIXAS.filter(f=>f.radio===e.id),
+  comerciais:e.comerciais.map(([arquivo,artista,duracao])=>({ad:true,arquivo,titulo:'Intervalo comercial',artista,duracao}))}));
+ /* o iPhone não deixa a página mudar o volume */
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),temVolume=!iOS;
+ let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,livre=false,dormindo=false,aviso=()=>{};
+ const ruins=new Set(),som=new Audio();som.preload='auto';som.playsInline=true;
+ const ehVideo=x=>x.arquivo.startsWith('yt:');
+
+ /* ---------- programação ----------
+    A grade é a mesma em todos os aparelhos: o sorteio parte do nome da rádio e do número da volta, e não do acaso.
+    Uma volta passa por todas as músicas algumas vezes, sempre em outra ordem, e tem duração constante. */
+ const INICIO=Date.UTC(2026,0,1);
+ const semente=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
+ function embaralha(a,sorte){a=[...a];for(let i=a.length-1;i>0;i--){const j=sorte()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+ /* evita dois seguidos do mesmo artista */
+ function separa(a){const r=[];while(a.length){const u=r[r.length-1],i=Math.max(0,a.findIndex(f=>!u||f.artista!==u.artista));r.push(a.splice(i,1)[0])}return r}
+ const passada=(s,volta,p)=>separa(embaralha(s.todas,semente(s.id+'|'+volta+'|'+p)));
+ function monta(s,volta){
+  const P=A_CADA*s.comerciais.length,itens=[];let antes=passada(s,volta-1,P-1),j=0;
+  for(let p=0;p<P;p++){
+   const l=passada(s,volta,p);
+   /* a volta nova não começa pela música que acabou de tocar */
+   if(l.length>2&&l[0]===antes[antes.length-1])l.splice(l.length>>1,0,l.shift());
+   for(const f of l){itens.push(f);if(++j%A_CADA===0)itens.push(s.comerciais[(j/A_CADA-1)%s.comerciais.length])}
+   antes=l;
+  }
+  /* quanto cada item fica no ar. A folga cobre o tempo de o vídeo abrir */
+  let t=0;const comeca=itens.map((x,i)=>{const c=t;t+=x.duracao+(x.ad?.8:FOLGA);return c});
+  return{itens,comeca,total:t};
+ }
+ /* a duração da volta não muda, então dá para achar a volta certa só com uma divisão */
+ function grade(s,volta){
+  if(!s.voltas)s.voltas=new Map();
+  if(!s.voltas.has(volta)){if(s.voltas.size>2)s.voltas.delete(s.voltas.keys().next().value);s.voltas.set(volta,monta(s,volta))}
+  return s.voltas.get(volta);
+ }
+ const tamanho=s=>s.tam||(s.tam=grade(s,0).itens.length),total=s=>s.total||(s.total=grade(s,0).total);
+ const vaga=(s,n)=>grade(s,Math.floor(n/tamanho(s))).itens[n%tamanho(s)];
+ const comecaEm=(s,n)=>{const v=Math.floor(n/tamanho(s));return INICIO+1000*(v*total(s)+grade(s,v).comeca[n%tamanho(s)])};
+ /* o que está no ar neste instante: posição na programação, item e segundo */
+ function vivo(s,quando=Date.now()){
+  const t=(quando-INICIO)/1000,v=Math.floor(t/total(s)),g=grade(s,v),x=t-v*total(s);let a=0,b=g.itens.length-1;
+  while(a<b){const m=a+b+1>>1;g.comeca[m]<=x?a=m:b=m-1}
+  return{n:v*g.itens.length+a,item:g.itens[a],pos:x-g.comeca[a]};
+ }
+ /* vídeo que o YouTube recusou nesta visita fica de fora: a rádio pula para o item seguinte */
+ function noArAgora(s){const v=vivo(s);let k=0;while(ruins.has(vaga(s,v.n+k).arquivo)&&k<40)k++;return k?{n:v.n+k,item:vaga(s,v.n+k),pos:0}:v}
+ const atraso=()=>{const s=st[cur];return item&&!avulsa&&s.n>=0?(Date.now()-comecaEm(s,s.n))/1000-tempo():0};
+ const tempo=()=>!item?0:ehVideo(item)?Video.tempo:som.currentTime;
+
+ /* ---------- o que toca ---------- */
+ function vigiar(){clearTimeout(vigia);const x=item;vigia=setTimeout(()=>{if(x===item&&estado==='tocando'&&!document.hidden&&(ehVideo(x)?Video.estado!==1:som.readyState<3))falhou()},ESPERA)}
+ function entra(x,inicio){
+  item=x;st[cur].atual=x;clearTimeout(confere);
+  if(ehVideo(x)){som.pause();aviso();Video.abre(x.arquivo.slice(3),inicio)}
+  else{
+   Video.pausa();som.src=x.arquivo;som.muted=mudo;if(temVolume)som.volume=vol;
+   if(inicio)som.currentTime=inicio;som.play().catch(e=>{if(x===item&&estado==='tocando'&&e.name==='NotAllowedError')barrado()});aviso();
+  }
+  vigiar();
+ }
+ function barrado(){estado='parado';clearTimeout(vigia);aviso();aoBarrar()}
+ let aoBarrar=()=>{};
+ function falhou(){
+  if(!item)return;ruins.add(item.arquivo);
+  if(++erros>6){pausa();erros=0;ruins.clear();aviso('Os vídeos não abriram. Confira a internet e toque de novo.');return}
+  if(estado==='tocando')passa();
+ }
+ /* vai para o item seguinte; volta ao ponto certo depois de uma faixa escolhida ou quando a rádio ficou para trás */
+ function passa(){
+  if(estado!=='tocando')return;
+  /* página fora de vista: o YouTube não permite começar outro vídeo. A rádio volta quando a página voltar */
+  if(document.hidden){dormindo=true;item=null;aviso();return}
+  const s=st[cur];
+  if(!avulsa&&s.n>=0){let n=s.prox;while(ruins.has(vaga(s,n).arquivo)&&n<s.prox+40)n++;
+   if((Date.now()-comecaEm(s,n))/1000<ATRASO_MAX){s.n=n;s.prox=n+1;entra(vaga(s,n),0);return}}
+  avulsa=null;aoPonto();
+ }
+ function aoPonto(){const s=st[cur],v=noArAgora(s);s.n=v.n;s.prox=v.n+1;entra(v.item,v.pos>2?v.pos:0)}
+ som.addEventListener('ended',()=>{if(estado==='tocando'&&item&&!ehVideo(item))passa()});
+ som.addEventListener('error',()=>{if(estado==='tocando'&&item&&!ehVideo(item))falhou()});
+ som.addEventListener('playing',()=>{if(item&&!ehVideo(item)){erros=0;aviso()}});
+ Video.aoOuvir((que,x)=>{
+  if(que==='fora'){if(estado==='tocando'){pausa();aviso('O YouTube não abriu aqui. Confira a internet ou o bloqueador de anúncios e toque de novo.')}return}
+  if(que==='erro'){if(estado==='tocando'&&item&&ehVideo(item))falhou();return}
+  if(que==='barrado'){if(estado==='tocando')barrado();return}
+  clearTimeout(confere);
+  if(x===1){
+   if(item&&ehVideo(item)){erros=0;clearTimeout(vigia);if(estado!=='tocando')estado='tocando'}else if(estado==='tocando')Video.pausa();
+   aviso();
+  }else if(x===0){if(item&&ehVideo(item))passa()}
+  /* pausa feita no próprio vídeo ou pelo aparelho. No fim da música o YouTube também avisa uma pausa, por isso a espera */
+  else if(x===2&&estado==='tocando'&&item&&ehVideo(item))confere=setTimeout(()=>{if(Video.estado!==2||estado!=='tocando')return;if(document.hidden)dormindo=true;pausa()},450);
+  else aviso();
+ });
+
+ /* ---------- comandos ---------- */
+ function toca(){
+  if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=mudo?0:vol;master.connect(ctx.destination)}
+  ctx.resume();estado='tocando';erros=0;dormindo=false;
+  if(!Video.pronto)Video.prepara($('telao'));
+  /* o iPhone só libera o som dos comerciais se ele começar dentro de um toque */
+  if(!livre){livre=true;som.src=SILENCIO;som.play().catch(()=>{livre=false})}
+  avulsa?entra(avulsa,st[cur].tempo):aoPonto();
+ }
+ function pausa(){
+  if(estado!=='tocando')return;if(avulsa)st[cur].tempo=tempo();
+  estado='parado';clearTimeout(vigia);clearTimeout(confere);som.pause();Video.pausa();aviso();
+ }
+ function chiado(){
+  if(!ctx||document.hidden)return;ctx.resume();const n=ctx.currentTime,b=ctx.createBuffer(1,ctx.sampleRate*.35,ctx.sampleRate),x=b.getChannelData(0);
+  for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(500,n);f.frequency.exponentialRampToValueAtTime(5000,n+.3);g.gain.value=.25;
+  s.connect(f);f.connect(g);g.connect(master);s.start();
+ }
+ function clique(){
+  if(!ctx||document.hidden)return;if(ctx.state!=='running')return;const n=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='triangle';o.frequency.value=1900;g.gain.setValueAtTime(.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+.03);o.connect(g);g.connect(master);o.start(n);o.stop(n+.04);
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dormindo)toca()});
+ /* parada, a rádio segue no ar: a tela acompanha a programação */
+ setInterval(()=>{if(estado==='tocando'||avulsa)return;const x=vivo(st[cur]).item;if(x!==mostrado){mostrado=x;aviso()}},500);
+ return{
+  temVolume,st,clique,toca,pausa,
+  aoMudar(f){aviso=f},aoBarrar(f){aoBarrar=f},
+  proxima(){estado==='tocando'?passa():toca()},
+  /* toca uma faixa escolhida na lista, do começo, no lugar da programação */
+  escolhe(x){avulsa=x;st[cur].tempo=0;ruins.delete(x.arquivo);toca()},
+  comercial(){const l=st[cur].comerciais;this.escolhe(l[Math.random()*l.length|0])},
+  /* larga a faixa escolhida e volta para o que está no ar; se a rádio estava parada, continua parada */
+  aoVivo(){if(!avulsa)return false;avulsa=null;if(estado==='tocando')toca();else{item=null;aviso()}return true},
+  /* tenta tocar assim que a página abre; o navegador pode exigir um toque antes */
+  async abre(){const a=new Audio(SILENCIO);await a.play();if(estado!=='tocando')toca()},
+  alterna(){estado==='tocando'?pausa():toca()},
+  sintoniza(k){if(k===cur)return;avulsa=null;cur=k;item=null;st[k].n=-1;
+   if(estado==='tocando'){som.pause();chiado();toca()}else aviso()},
+  volume(v,m){vol=v;mudo=m;if(master)master.gain.setTargetAtTime(m?0:v,ctx.currentTime,.02);som.muted=m;if(temVolume)som.volume=v;Video.volume(v,m)},
+  /* o que mostrar: tocando, o que se ouve; parada, o que está no ar */
+  get tela(){const s=st[cur],on=estado==='tocando'&&!!item,v=on||avulsa?null:vivo(s),x=avulsa||(on?item:v.item),yt=ehVideo(x),d=on?(yt?Video.duracao:som.duration):0;
+   return{k:cur,item:x,tocando:estado==='tocando',carregando:estado==='tocando'&&(!on||(yt?Video.estado!==1:som.readyState<3)),escolhida:!!avulsa,
+    tempo:v?v.pos:on?tempo():s.tempo,duracao:isFinite(d)&&d>1?d:x.duracao}},
+  /* as próximas músicas da programação */
+  get proximas(){const s=st[cur],n=estado==='tocando'&&!avulsa&&s.n>=0?s.n:vivo(s).n,l=[];for(let i=n+1;l.length<4&&i<n+20;i++){const x=vaga(s,i);if(!x.ad&&!l.includes(x))l.push(x)}return l},
+  /* quantas músicas faltam até o comercial */
+  get falta(){const s=st[cur],n=estado==='tocando'&&!avulsa&&s.n>=0?s.n:vivo(s).n;let q=0;while(!vaga(s,n+1+q).ad)q++;return q},
+  lab:{fim(){const t=Player.tela;if(!item)return;const f=Math.max(0,t.duracao-6);ehVideo(item)?Video.vai(f):som.currentTime=f},
+   falha:falhou,
+   musica(f){Player.escolhe({titulo:f.name.replace(/\.\w+$/,''),artista:'Arquivo de teste',arquivo:URL.createObjectURL(f),duracao:0})},
+   comercial(f){Player.escolhe({ad:true,titulo:'Intervalo comercial',artista:'Comercial de teste',arquivo:URL.createObjectURL(f),duracao:0})},
+   vivo:(k=cur,quando)=>vivo(st[k],quando),vaga:(k,n)=>vaga(st[k],n),comecaEm:(k,n)=>comecaEm(st[k],n),
+   get resumo(){return{decks:[item&&item.arquivo],n:st[cur].n,atraso:atraso(),falta:Player.falta}}}
+ };
+})();

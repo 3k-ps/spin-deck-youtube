@@ -1,0 +1,21 @@
+{
+ "name": "Spin Deck YouTube",
+ "short_name": "Deck YouTube",
+ "start_url": "./",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#E5E6F3",
+ "theme_color": "#E5E6F3",
+ "icons": [
+  {
+   "src": "icones/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
