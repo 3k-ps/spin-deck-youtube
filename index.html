@@ -403,7 +403,7 @@ dialog{position:fixed;inset:0;z-index:31}
   <h2 id="title" aria-live="polite"></h2><p id="sub"></p>
   <div id="voto" role="group" aria-label="Avaliar esta música"><button data-voto="nao" aria-label="Não gostei" aria-pressed="false"></button><button data-voto="sim" aria-label="Gostei" aria-pressed="false"></button></div>
   <div id="time"><span id="now">0:00</span><u><s id="bar"></s></u><span id="total">0:00</span></div>
-  <p id="inext"></p><p id="noYT"><a id="verYT" target="_blank" rel="noopener">Ver no YouTube</a></p><p id="espera" role="status" hidden><b>O YouTube está passando um anúncio ou carregando.</b> Se aparecer o botão Pular no vídeo, toque nele. Depois a rádio volta sozinha ao ponto ao vivo.</p><p id="note" role="status"></p>
+  <p id="inext"></p><p id="noYT"><a id="verYT" target="_blank" rel="noopener">Ver no YouTube</a></p><p id="espera" role="status" hidden><b>O YouTube está passando um anúncio ou carregando.</b> Se aparecer o botão Pular no vídeo, toque nele. Se o vídeo estiver parado, toque no play dentro dele. Depois a rádio volta sozinha ao ponto ao vivo.</p><p id="note" role="status"></p>
  </div>
  <div class="card info"><div class="itopo"><svg viewBox="0 0 112 72" aria-label="Fita cassete"><rect x="1" y="1" width="110" height="70" rx="9" fill="#cfd5e655" stroke="#9aa1b8"/><rect x="10" y="8" width="92" height="44" rx="5" fill="#fff9"/><rect x="24" y="19" width="64" height="24" rx="12" fill="#555a6a33"/><g class="reel" transform="translate(37 31)"><circle r="9" fill="#fff" stroke="#333" stroke-width="3" stroke-dasharray="3 2"/></g><g class="reel" transform="translate(75 31)"><circle r="9" fill="#fff" stroke="#333" stroke-width="3" stroke-dasharray="3 2"/></g><path d="M25 71l7-13h48l7 13" fill="#bac0d455" stroke="#9aa1b8"/></svg><div><h3><span id="iname"></span> <span class="dot" id="ifreq"></span></h3><p id="islogan"></p></div></div>
   <p id="idesc"></p><button class="link" id="verFicha" aria-haspopup="dialog">Ver ficha completa</button>
@@ -423,7 +423,7 @@ dialog{position:fixed;inset:0;z-index:31}
  <div class="rtopo"><div class="rmarca"><div class="marca"><svg aria-hidden="true" viewBox="141 141 742 742"><use href="#iconeG"/></svg><span>Spin Deck<i></i></span></div><p>Rádios de mentira,<br>músicas de verdade.</p></div><ul id="redes"></ul></div>
  <nav class="rmenu" aria-label="Rodapé"><div class="largo"><h3>Rádios</h3><ul id="rRadios"></ul></div>
   <div><h3>Ouvir</h3><ul><li><button data-ir="musicas">Todas as músicas</button></li><li><button data-ir="ficha">Ficha da rádio</button></li><li><button data-ir="recados">Recados dos ouvintes</button></li><li><button data-ir="chat">Chat ao vivo</button></li></ul></div>
-  <div><h3>Spin Deck</h3><ul><li><button data-ir="sobre">Sobre o projeto</button></li><li><button id="openCredits">Créditos</button></li><li><button data-ir="licencas">Direitos das músicas</button></li><li><button data-ir="privacidade">Privacidade</button></li></ul></div></nav>
+  <div><h3>Spin Deck</h3><ul><li><button data-ir="sobre">Sobre o projeto</button></li><li><button id="openCredits">Créditos</button></li><li><button id="mandaReg">Copiar registro do player</button></li><li><button data-ir="licencas">Direitos das músicas</button></li><li><button data-ir="privacidade">Privacidade</button></li></ul></div></nav>
  <div class="rfim"><p>Spin Deck, 2026. Versão de teste com YouTube. Rádios, locutores, anunciantes e ouvintes são fictícios.</p><button id="aoTopo">Voltar ao topo</button></div>
 </footer>
 <div id="veu" hidden></div>
@@ -443,13 +443,13 @@ dialog{position:fixed;inset:0;z-index:31}
  <label>Testar outra música nesta rádio<input type="file" id="upM" accept="audio/*"></label>
  <label>Testar outro comercial nesta rádio<input type="file" id="upC" accept="audio/*"></label>
 </dialog>
-<script src="estacoes.js?v=9"></script>
-<script src="recados.js?v=9"></script>
-<script src="faixas.js?v=9"></script>
-<script src="cenas.js?v=9"></script><script src="capas.js?v=9"></script><script src="radialistas.js?v=9"></script>
-<script src="video.js?v=9"></script>
-<script src="player.js?v=9"></script>
-<script src="tela.js?v=9"></script>
-<script src="chat.js?v=9"></script>
+<script src="estacoes.js?v=10"></script>
+<script src="recados.js?v=10"></script>
+<script src="faixas.js?v=10"></script>
+<script src="cenas.js?v=10"></script><script src="capas.js?v=10"></script><script src="radialistas.js?v=10"></script>
+<script src="video.js?v=10"></script>
+<script src="player.js?v=10"></script>
+<script src="tela.js?v=10"></script>
+<script src="chat.js?v=10"></script>
 </body>
 </html>

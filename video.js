@@ -75,6 +75,8 @@ const Video=(()=>{
    passo();return true;
   },
   desiste(){vez++},
+  /* pede play de novo, sem recarregar nada: depois de um anúncio o player às vezes fica parado, esperando */
+  empurra(){if(a&&a.p)a.p.playVideo()},
   pausa(){vez++;quer=null;if(a&&a.id&&a.estado!==0)a.p.pauseVideo()},
   vai(s){if(a)a.p.seekTo(s,true)},
   volume(v,m){vol=v;mudo=m;poeVolume(a);poeVolume(b)},
@@ -88,6 +90,7 @@ const Video=(()=>{
    if(t>a.antes){a.antes=t;a.mexeu=ja}
    return t-a.base>.2&&ja-a.mexeu<900&&t>=a.inicio-2;
   },
+  duplo:DUPLO,
   get codigo(){return a?a.id||a.pronta:''},
   get tempo(){return!a?0:a.comecou?a.p.getCurrentTime()||0:a.inicio},get duracao(){return a&&a.comecou?a.p.getDuration()||0:0},
   get estado(){return a?a.estado:-1},get pronto(){return!!a}

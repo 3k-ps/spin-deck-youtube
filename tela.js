@@ -336,6 +336,7 @@ addEventListener('keydown',e=>{
 /* ---------- lab (escondido) ---------- */
 function abreLab(){if(!$('lab').open)abreJanela($('lab'))}
 $('lEnd').onclick=()=>Player.lab.fim();$('lNext').onclick=()=>Player.proxima();$('lAd').onclick=()=>Player.comercial();$('lFail').onclick=()=>Player.lab.falha();
+$('mandaReg').onclick=()=>{const b=$('mandaReg'),t=Player.lab.diario,diz=x=>{b.textContent=x;setTimeout(()=>{b.textContent='Copiar registro do player'},3000)};navigator.clipboard.writeText(navigator.userAgent+'\n'+t).then(()=>diz('Copiado, é só colar na conversa'),()=>diz('Não deu para copiar'))};
 $('lDiario').onclick=()=>navigator.clipboard.writeText(Player.lab.diario).then(()=>{$('lDiario').textContent='Copiado'},()=>{$('lTexto').hidden=false;$('lTexto').value=Player.lab.diario;$('lTexto').select()});
 $('upM').onchange=e=>e.target.files[0]&&Player.lab.musica(e.target.files[0]);$('upC').onchange=e=>e.target.files[0]&&Player.lab.comercial(e.target.files[0]);
 const peloEndereco=()=>{if(location.hash==='#lab')abreLab()};addEventListener('hashchange',peloEndereco);
