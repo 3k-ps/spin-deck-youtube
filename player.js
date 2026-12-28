@@ -9,7 +9,7 @@ const Player=(()=>{
   comerciais:e.comerciais.map(([arquivo,artista,duracao])=>({ad:true,arquivo,titulo:'Intervalo comercial',artista,duracao}))}));
  /* o iPhone não deixa a página mudar o volume */
  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),temVolume=!iOS;
- let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,desde=0,tocou=false,demora=.6,acerto=0,mudo0=false,sobe=0,mudouEm=0,empurrou=0,cutucadas=0,voltou=0,anuncio=false,tocaCapa=false,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
+ let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,desde=0,tocou=false,demora=.6,acerto=0,mudo0=false,sobe=0,empurrou=0,cutucadas=0,religando=0,voltou=0,anuncio=false,tocaCapa=false,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
  const ruins=new Set(),som=new Audio();som.preload='auto';som.playsInline=true;
  const ehVideo=x=>x.arquivo.startsWith('yt:');
  /* na vitrola toca a versão oficial com a capa do álbum, quando a música tem uma; no modo vídeo, o clipe */
@@ -77,7 +77,7 @@ const Player=(()=>{
  /* ---------- o que toca ---------- */
  function vigiar(){clearTimeout(vigia);const x=item;vigia=setTimeout(()=>{if(x===item&&estado==='tocando'&&!document.hidden&&(ehVideo(x)?Video.estado!==1:som.readyState<3))falhou()},ehVideo(x)?ESPERA_YT:ESPERA)}
  function entra(x,inicio){
-  item=x;st[cur].atual=x;clearTimeout(confere);desde=Date.now();tocou=false;anuncio=false;mudo0=false;sobe=0;acerto=0;mudouEm=Date.now();empurrou=0;cutucadas=0;tocaCapa=ehVideo(x)&&usaArte(x);anota('entra',x.titulo,x.artista,'em',inicio.toFixed(0)+'s');
+  item=x;st[cur].atual=x;clearTimeout(confere);desde=Date.now();tocou=false;anuncio=false;mudo0=false;sobe=0;acerto=0;empurrou=0;religando=0;cutucadas=0;tocaCapa=ehVideo(x)&&usaArte(x);anota('entra',x.titulo,x.artista,'em',inicio.toFixed(0)+'s');
   if(ehVideo(x)){som.pause();aviso();clearTimeout(adianta);Video.abre(codigo(x),inicio)}
   else{
    Video.pausa();engatilha(0);som.src=x.arquivo;som.muted=mudo;if(temVolume)som.volume=vol;
@@ -133,20 +133,24 @@ const Player=(()=>{
   if(resta<=.3&&falta>.8){anota('fim na programação');passa();return}
   const d=atraso();
   if(d>TOLERA&&resta>6&&agora-acerto>5000){
-   acerto=agora;mudo0=true;mudouEm=agora;anota('acerta o ao vivo, estava',d.toFixed(1)+'s atrás');Video.suaviza(0);Video.vai((hora()-comecaEm(s,s.n))/1000+.3);return;
+   acerto=agora;mudo0=true;anota('acerta o ao vivo, estava',d.toFixed(1)+'s atrás');Video.suaviza(0);Video.vai((hora()-comecaEm(s,s.n))/1000+.3);return;
   }
   if(mudo0){mudo0=false;sobe=agora}
   const fim=resta<3&&falta>resta+1?Math.max(0,resta/3):1,volta=sobe?Math.min(1,(agora-sobe)/700):1;
   Video.suaviza(Math.round(Math.min(fim,volta)*20)/20);
  }
  let parou=0;
- /* o player ficou parado sem ninguém pedir: antes de a música começar, depois do anúncio ou do acerto do ao vivo. Pede play de novo.
-    Com o anúncio correndo, o pedido não muda nada; recarregar é que traria outro anúncio */
+ /* o player parou sem ninguém pedir, em geral logo depois do anúncio: faz sozinho o pause e play, já no ponto ao vivo.
+    Enquanto qualquer coisa anda no player, o anúncio incluído, nada é mexido */
  function acorda(agora){
-  const e=Video.estado,quieto=agora-mudouEm;
-  if(e===1||agora-empurrou<(e===3||e===-1?4000:1200))return;
-  if(e===2&&tocou&&!mudo0)return;
-  if(quieto>(e===5||e===2?500:e===3?2500:6000)&&cutucadas<12){empurrou=agora;cutucadas++;anota('pede play de novo, estado',e);Video.empurra()}
+  if(Video.anuncio&&agora-Video.mexeu<15000)return;
+  const quieto=agora-Math.max(Video.mexeu,desde,empurrou,acerto),limite=cutucadas?Math.min(9000,2500+cutucadas*1000):Video.viuAnuncio||Video.estado===5||Video.estado===2?1200:mudo0?2500:5000;
+  if(quieto>limite&&cutucadas<12)religa();
+ }
+ function religa(){
+  const agora=Date.now(),s=st[cur];empurrou=agora;cutucadas++;religando=agora+1500;
+  const p=avulsa||s.n<0?Video.tempo:Math.min((hora()-comecaEm(s,s.n))/1000+.5,item.duracao-3);
+  anota('religa sozinho, vez',cutucadas,'estado',Video.estado,'para',p.toFixed(0)+'s');Video.religa(Math.max(0,p));
  }
  som.addEventListener('ended',()=>{if(estado==='tocando'&&item&&!ehVideo(item))passa()});
  som.addEventListener('error',()=>{if(estado==='tocando'&&item&&!ehVideo(item))falhou()});
@@ -156,8 +160,14 @@ const Player=(()=>{
   if(que==='pronto'){parada();return}
   if(que==='fora'){if(estado==='tocando'){pausa();aviso('O YouTube não abriu aqui. Confira a internet ou o bloqueador de anúncios e toque de novo.')}return}
   if(que==='erro'){if(estado==='tocando'&&item&&ehVideo(item))falhou();return}
-  if(que==='barrado'){if(estado==='tocando')barrado();return}
-  clearTimeout(confere);if(que==='estado')mudouEm=Date.now();
+  if(que==='barrado'){
+   if(estado!=='tocando')return;
+   /* depois do anúncio o aparelho pode recusar o play da música. Quem já tocou na página não precisa tocar de novo: insiste antes de pedir */
+   const ativo=navigator.userActivation?navigator.userActivation.hasBeenActive:tocou;
+   if(ativo&&cutucadas<3){if(Date.now()-empurrou>800)setTimeout(()=>{if(estado==='tocando'&&item&&ehVideo(item)&&!Video.anda()&&Date.now()-empurrou>800)religa()},400);return}
+   barrado();return}
+  if(que==='anuncio')return;
+  clearTimeout(confere);
   if(x===1){
    if(item&&ehVideo(item)){erros=0;clearTimeout(vigia);if(estado!=='tocando')estado='tocando'}else if(estado==='tocando')Video.pausa();
    /* play dado no botão do próprio YouTube, com a rádio ainda desligada */
@@ -165,7 +175,7 @@ const Player=(()=>{
    aviso();
   }else if(x===0){
    /* fim de verdade, e não o fim de um anúncio */
-   if(item&&ehVideo(item)){if(tocou&&Video.duracao-Video.tempo<8)passa();else anota('fim ignorado, em',Video.tempo.toFixed(0)+'s')}
+   if(item&&ehVideo(item)){if(Video.duracao>0&&Video.duracao-Video.tempo<8)passa();else anota('fim ignorado, em',Video.tempo.toFixed(0)+'s')}
   }
   /* pausa feita no próprio vídeo ou pelo aparelho. No fim da música o YouTube também avisa uma pausa, por isso a espera */
   else if(x===2&&estado==='tocando'&&item&&ehVideo(item))confere=setTimeout(()=>{
@@ -173,7 +183,7 @@ const Player=(()=>{
    if(document.hidden){dormindo=true;pausa();return}
    /* parou porque a pessoa saiu da página, ou antes de a música começar: não foi um pedido de pausa */
    if(Date.now()-voltou<2500){toca();return}
-   if((!tocou||mudo0)&&cutucadas<3)return;
+   if((!tocou||mudo0||Date.now()<religando)&&cutucadas<6)return;
    pausa();
   },450);
   else aviso();

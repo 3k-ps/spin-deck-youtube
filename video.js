@@ -15,18 +15,21 @@ const Video=(()=>{
  });
  /* cada vaga é um player: `id` é o que toca nela, `pronta` é o que está engatilhado */
  const cria=()=>api().then(()=>new Promise((ok,nao)=>{
-  const v={p:null,el:document.createElement('div'),id:'',pronta:'',estado:-1,comecou:false,inicio:0,antes:-1,base:0,mexeu:0},alvo=document.createElement('div'),t=setTimeout(()=>{v.el.remove();nao()},20000);
+  const v={p:null,el:document.createElement('div'),id:'',pronta:'',estado:-1,comecou:false,inicio:0,cru:-1,base:0,mexeu:0,passos:0,anuncio:false,viu:false},alvo=document.createElement('div'),t=setTimeout(()=>{v.el.remove();nao()},20000);
   v.el.className='vaga';v.el.append(alvo);caixa.append(v.el);if(a)v.el.classList.add('reserva');
   const diz=(...x)=>{if(v===a)ouve(...x)};
   const x=new YT.Player(alvo,{width:'100%',height:'100%',playerVars:{playsinline:1,controls:0,disablekb:1,rel:0,origin:location.origin},events:{
    onReady(){clearTimeout(t);v.p=x;poeVolume(v);ok(v)},
    onStateChange(e){v.estado=e.data;if(v.estado===1)v.comecou=true;diz('estado',v.estado)},
+   /* aviso do próprio player do YouTube, fora da documentação: 1 e 3 com o anúncio correndo, 2 em pausa, 0 e -1 no fim.
+      Se um dia ele sumir, a rádio ainda percebe o travamento pelo relógio do vídeo */
+   onAdStateChange(e){const x=e.data;v.anuncio=x===1||x===2||x===3;if(v.anuncio)v.viu=true;diz('anuncio',x)},
    onError(e){if(v!==a)v.pronta='';diz('erro',e.data)},
    onAutoplayBlocked(){diz('barrado')}}});
  }));
  const poeVolume=v=>{if(!v||!v.p)return;v.p.setVolume(Math.round(vol*100*(v===a?baixa:1)));mudo?v.p.mute():v.p.unMute()};
  const perto=(v,novo,s,d)=>!!v&&v.pronta===novo&&Math.abs(v.inicio-s)<d;
- const zera=v=>{v.antes=-1;if(baixa<1){baixa=1;poeVolume(v)}};
+ const zera=v=>{v.cru=-1;v.mexeu=v.passos=0;v.anuncio=v.viu=false;if(baixa<1){baixa=1;poeVolume(v)}};
  function carrega(v,novo,s){zera(v);v.pronta='';v.id=novo;v.comecou=false;v.estado=-1;v.inicio=s;v.p.loadVideoById({videoId:novo,startSeconds:s})}
  function engatilha(v,novo,s){if(perto(v,novo,s,15))return;v.id='';v.pronta=novo;v.comecou=false;v.estado=-1;v.inicio=s;v.p.cueVideoById({videoId:novo,startSeconds:s})}
  function solta(v){zera(v);v.id=v.pronta;v.pronta='';v.comecou=false;v.estado=-1;v.p.playVideo()}
@@ -75,21 +78,32 @@ const Video=(()=>{
    passo();return true;
   },
   desiste(){vez++},
-  /* pede play de novo, sem recarregar nada: depois de um anúncio o player às vezes fica parado, esperando */
-  empurra(){if(a&&a.p)a.p.playVideo()},
+  /* o mesmo que pausar e dar play à mão: para, vai ao ponto da rádio e toca. Não recarrega o vídeo, então não traz outro anúncio.
+     Só com o play não basta: o player pode achar que já está tocando e ignorar o pedido */
+  religa(s){
+   if(!a||!a.id)return;const v=a,n=vez,id=v.id;v.p.pauseVideo();
+   setTimeout(()=>{if(n!==vez||v!==a||v.id!==id)return;if(v.comecou||v.viu)v.p.seekTo(s,true);v.p.playVideo()},250);
+  },
   pausa(){vez++;quer=null;if(a&&a.id&&a.estado!==0)a.p.pauseVideo()},
   vai(s){if(a)a.p.seekTo(s,true)},
   volume(v,m){vol=v;mudo=m;poeVolume(a);poeVolume(b)},
   /* baixa o som aos poucos no fim da música, de 1 a 0 */
   suaviza(f){if(a&&f!==baixa){baixa=f;poeVolume(a)}},
-  /* a música está mesmo andando? Durante um anúncio o relógio do vídeo fica parado. Chamar várias vezes por segundo */
+  /* a música está mesmo andando? Chamar várias vezes por segundo.
+     getCurrentTime() soma até 1 s por conta própria mesmo com o vídeo travado, por isso vale o último tempo que o player mandou */
   anda(){
-   if(!a||a.estado!==1){if(a)a.antes=-1;return false}
-   const t=a.p.getCurrentTime()||0,ja=Date.now();
-   if(a.antes<0||Math.abs(t-a.antes)>2){a.antes=a.base=t;a.mexeu=0;return false}
-   if(t>a.antes){a.antes=t;a.mexeu=ja}
-   return t-a.base>.2&&ja-a.mexeu<900&&t>=a.inicio-2;
+   if(!a)return false;
+   const info=a.p.playerInfo,t=(info&&typeof info.currentTime==='number'?info.currentTime:a.p.getCurrentTime())||0,ja=Date.now();
+   if(t!==a.cru){const d=a.cru<0?-1:t-a.cru;a.cru=t;if(d>0&&d<2){a.mexeu=ja;
+     /* andou antes de a música começar: é o relógio de um anúncio */
+     if((a.estado!==1||t<a.inicio-2)&&++a.passos>3)a.viu=true}else a.base=t}
+   if(a.estado!==1||a.anuncio){a.base=t;return false}
+   return t-a.base>.2&&ja-a.mexeu<1300&&t>=a.inicio-2;
   },
+  /* última vez que qualquer coisa andou no player, anúncio incluído */
+  get mexeu(){return a?a.mexeu:0},
+  /* o anúncio está na tela; e se já passou um neste vídeo */
+  get anuncio(){return!!a&&a.anuncio},get viuAnuncio(){return!!a&&a.viu},
   duplo:DUPLO,
   get codigo(){return a?a.id||a.pronta:''},
   get tempo(){return!a?0:a.comecou?a.p.getCurrentTime()||0:a.inicio},get duracao(){return a&&a.comecou?a.p.getDuration()||0:0},
