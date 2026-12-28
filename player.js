@@ -9,7 +9,8 @@ const Player=(()=>{
   comerciais:e.comerciais.map(([arquivo,artista,duracao])=>({ad:true,arquivo,titulo:'Intervalo comercial',artista,duracao}))}));
  /* o iPhone não deixa a página mudar o volume */
  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),temVolume=!iOS;
- let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,desde=0,tocou=false,demora=.6,acerto=0,mudo0=false,sobe=0,empurrou=0,cutucadas=0,religando=0,voltou=0,anuncio=false,tocaCapa=false,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
+ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ let ctx,master,cur=0,vol=.7,mudo=false,estado='parado',item=null,avulsa=null,mostrado=null,erros=0,vigia=0,confere=0,adianta=0,desde=0,tocou=false,demora=.6,acerto=0,mudo0=false,sobe=0,empurrou=0,cutucadas=0,religando=0,voltou=0,sumiu=0,flutua=false,anuncio=false,tocaCapa=false,livre=false,dormindo=false,comCapa=true,aviso=()=>{};
  const ruins=new Set(),som=new Audio();som.preload='auto';som.playsInline=true;
  const ehVideo=x=>x.arquivo.startsWith('yt:');
  /* na vitrola toca a versão oficial com a capa do álbum, quando a música tem uma; no modo vídeo, o clipe */
@@ -96,7 +97,7 @@ const Player=(()=>{
   },5000);
  }
  function parada(){if(estado!=='tocando'&&!avulsa&&!item&&Video.pronto){const v=vivo(st[cur]);if(!v.item.ad)engatilha(v.pos)}}
- function barrado(){estado='parado';clearTimeout(vigia);aviso();aoBarrar()}
+ function barrado(){if(document.hidden)dormindo=true;flutua=false;estado='parado';clearTimeout(vigia);aviso();aoBarrar()}
  let aoBarrar=()=>{};
  function falhou(){
   if(!item)return;
@@ -110,7 +111,7 @@ const Player=(()=>{
  function passa(){
   if(estado!=='tocando')return;
   /* página fora de vista: o YouTube não permite começar outro vídeo. A rádio volta quando a página voltar */
-  if(document.hidden){dormindo=true;item=null;aviso();return}
+  if(document.hidden&&!(flutua&&(ehVideo(item)||IOS))){dormindo=true;item=null;aviso();return}
   const s=st[cur];
   if(!avulsa&&s.n>=0){let n=s.prox;while(ruins.has(vaga(s,n).arquivo)&&n<s.prox+40)n++;
    if((hora()-comecaEm(s,n))/1000<ATRASO){s.n=n;s.prox=n+1;entra(vaga(s,n),0);return}}
@@ -121,9 +122,13 @@ const Player=(()=>{
     O relógio manda. Um anúncio do YouTube ou uma internet lenta atrasa a música. Assim que ela começa a andar, vai para o ponto
     em que a rádio está, com o som subindo do zero para o acerto não soar como um pulo. Ela termina na hora da programação.
     Durante o anúncio nada é mexido: ele precisa correr inteiro ou ser pulado por quem ouve. */
+ /* Com a janelinha flutuante aberta, a página está escondida mas o vídeo segue à vista. Não há aviso disso para a página: no celular,
+    o vídeo só continua andando com a página escondida se a janelinha estiver aberta. Fechou, o aparelho pausa e a rádio dorme.
+    No iPhone o aparelho também recusa um vídeo novo sem a janelinha, por isso só nele a rádio segue depois de um comercial. */
  function segue(){
-  if(estado!=='tocando'||!item||!ehVideo(item)||document.hidden)return;
+  if(estado!=='tocando'||!item||!ehVideo(item))return;
   const agora=Date.now(),anda=Video.anda();
+  if(document.hidden&&!flutua){if(!Video.duplo&&sumiu&&agora-sumiu>3000&&agora-Video.mexeu<1000){flutua=true;anota('janelinha flutuante')}else return}
   if(anda){if(!tocou){tocou=true;clearTimeout(vigia);aquece();const d=(agora-desde)/1000;if(d<5)demora=demora*.6+Math.max(.2,d-.35)*.4;anota('começou',d.toFixed(1)+'s depois, em',Video.tempo.toFixed(0)+'s,',atraso().toFixed(1)+'s atrás do ao vivo')}
    if(anuncio){anuncio=false;aviso()}}
   else{const preso=Video.estado!==2&&agora-desde>4000&&agora-parou>3500;if(preso&&!anuncio){anuncio=true;anota('esperando o YouTube, estado',Video.estado,'em',Video.tempo.toFixed(0)+'s de',Video.duracao.toFixed(0)+'s');aviso()}acorda(agora);return}
@@ -199,7 +204,7 @@ const Player=(()=>{
   avulsa?entra(avulsa,st[cur].tempo):aoPonto();
  }
  function pausa(){
-  if(estado!=='tocando')return;if(avulsa)st[cur].tempo=tempo();
+  flutua=false;if(estado!=='tocando')return;if(avulsa)st[cur].tempo=tempo();
   estado='parado';clearTimeout(vigia);clearTimeout(confere);som.pause();Video.pausa();aviso();
  }
  function chiado(){
@@ -212,7 +217,7 @@ const Player=(()=>{
   if(!ctx||document.hidden)return;if(ctx.state!=='running')return;const n=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
   o.type='triangle';o.frequency.value=1900;g.gain.setValueAtTime(.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+.03);o.connect(g);g.connect(master);o.start(n);o.stop(n+.04);
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)return;voltou=Date.now();if(dormindo||estado==='tocando'&&item&&ehVideo(item)&&Video.estado===2)toca()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){sumiu=Date.now();return}sumiu=0;flutua=false;voltou=Date.now();if(dormindo||estado==='tocando'&&item&&ehVideo(item)&&Video.estado===2)toca()});
  /* parada, a rádio segue no ar: a tela acompanha a programação */
  setInterval(()=>{if(estado==='tocando'||avulsa)return;const x=vivo(st[cur]).item;if(x!==mostrado){mostrado=x;aviso()}parada()},500);
  setInterval(segue,120);
