@@ -23,7 +23,7 @@ const Video=(()=>{
    onStateChange(e){v.estado=e.data;if(v.estado===1)v.comecou=true;diz('estado',v.estado)},
    /* aviso do próprio player do YouTube, fora da documentação: 1 e 3 com o anúncio correndo, 2 em pausa, 0 e -1 no fim.
       Se um dia ele sumir, a rádio ainda percebe o travamento pelo relógio do vídeo */
-   onAdStateChange(e){const x=e.data;v.anuncio=x===1||x===2||x===3;if(v.anuncio)v.viu=true;diz('anuncio',x)},
+   onAdStateChange(e){const x=e.data;v.mexeu=Date.now();v.anuncio=x===1||x===2||x===3;if(v.anuncio)v.viu=true;diz('anuncio',x)},
    onError(e){if(v!==a)v.pronta='';diz('erro',e.data)},
    onAutoplayBlocked(){diz('barrado')}}});
  }));
@@ -81,11 +81,11 @@ const Video=(()=>{
   /* o mesmo que pausar e dar play à mão: para, vai ao ponto da rádio e toca. Não recarrega o vídeo, então não traz outro anúncio.
      Só com o play não basta: o player pode achar que já está tocando e ignorar o pedido */
   religa(s){
-   if(!a||!a.id)return;const v=a,n=vez,id=v.id;v.p.pauseVideo();
+   if(!a||!a.id)return;const v=a,n=vez,id=v.id;v.inicio=Math.min(v.inicio,s);v.p.pauseVideo();
    setTimeout(()=>{if(n!==vez||v!==a||v.id!==id)return;if(v.comecou||v.viu)v.p.seekTo(s,true);v.p.playVideo()},250);
   },
   pausa(){vez++;quer=null;if(a&&a.id&&a.estado!==0)a.p.pauseVideo()},
-  vai(s){if(a)a.p.seekTo(s,true)},
+  vai(s){if(a){a.inicio=Math.min(a.inicio,s);a.p.seekTo(s,true)}},
   volume(v,m){vol=v;mudo=m;poeVolume(a);poeVolume(b)},
   /* baixa o som aos poucos no fim da música, de 1 a 0 */
   suaviza(f){if(a&&f!==baixa){baixa=f;poeVolume(a)}},
