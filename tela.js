@@ -25,7 +25,7 @@ function capaFaixa(e,item){
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>',PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z"/></svg>';
 /* ---------- cards abaixo da vitrola ---------- */
 /* cada comercial tem a própria capa de CD; um comercial de teste, sem capa, usa a genérica */
-const capaAd=(e,item)=>svg(capaCD((item&&item.arquivo)||e.comerciais[0][0])||`<path fill="${e.pal[1]}" d="M0 0h100v100H0z"/><path fill="${e.pal[0]}" d="M20 42h12l22-16v44L32 54H20z"/><path fill="none" stroke="${e.pal[0]}" stroke-width="5" stroke-linecap="round" d="M64 38c5 5 5 15 0 20M73 30c10 10 10 26 0 36"/>`);
+const capaAd=(e,item)=>svg(capaCD((item&&item.capa)||e.comerciais[0][0])||`<path fill="${e.pal[1]}" d="M0 0h100v100H0z"/><path fill="${e.pal[0]}" d="M20 42h12l22-16v44L32 54H20z"/><path fill="none" stroke="${e.pal[0]}" stroke-width="5" stroke-linecap="round" d="M64 38c5 5 5 15 0 20M73 30c10 10 10 26 0 36"/>`);
 const ICONE={
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  grade:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
@@ -158,7 +158,7 @@ function pinta(msg=''){
  itens.forEach((x,i)=>{const g=x.querySelector('.go'),ar=on&&i%N===cur,t=!ar?'Ouvir':desk.matches?'No ar':'Continuar ouvindo';if(g.textContent!==t){g.textContent=t;g.disabled=t==='No ar';g.classList.toggle('volta',t==='Continuar ouvindo')}});
  if($('play').on!==on){$('play').on=on;$('play').innerHTML=on?PAUSA:PLAY;$('play').setAttribute('aria-label',on?'Pausar':'Tocar')}
  if(on)$('ligar').hidden=true;
- $('note').textContent=msg;$('espera').hidden=!t.anuncio;document.body.style.setProperty('--forma',t.forma||'16/9');document.body.classList.toggle('intervalo',ad);$('verYT').hidden=ad;if(!ad)$('verYT').href=t.link;
+ $('note').textContent=msg;$('espera').hidden=!t.anuncio;document.body.style.setProperty('--forma',t.forma||'16/9');document.body.classList.toggle('intervalo',ad&&!t.item.arquivo.startsWith('yt:'));$('verYT').hidden=ad;if(!ad)$('verYT').href=t.link;
  const chave=cur+'|'+t.item.arquivo;
  if(chave!==visto){visto=chave;
   if(discoRadio!==cur&&discoRadio>=0)trocaDisco();else if(!viraDisco)poeDisco();
@@ -206,7 +206,7 @@ function poeTelao(){
  const topo=$('cheia').open&&!desk.matches,canto=!topo&&(aberta||visivel<(lugarVisto[0]==='c'?.72:.6));
  let k,css;
  if(topo){const y=window.visualViewport?visualViewport.offsetTop:0;k='t'+y;css=['fixed',0,`calc(${y}px + env(safe-area-inset-top,0px))`,'100%','200px']}
- else if(canto){const w=desk.matches&&(aberta||!video)?200:aberta||desk.matches?Math.min(356,L-24):200;k='c'+w+(aberta?'a':'')+L;css=['fixed',`${aberta&&!desk.matches?(L-w)/2:L-w-(desk.matches?20:12)}px`,`calc(100dvh - ${desk.matches?220:212}px - env(safe-area-inset-bottom,0px))`,w+'px','200px']}
+ else if(canto){const P=Video.duplo?200:244,w=desk.matches&&(aberta||!video)?P:aberta||desk.matches?Math.min(356,L-24):P;k='c'+w+(aberta?'a':'')+L;css=['fixed',`${aberta&&!desk.matches?(L-w)/2:L-w-(desk.matches?20:12)}px`,`calc(100dvh - ${desk.matches?220:212}px - env(safe-area-inset-bottom,0px))`,w+'px','200px']}
  else{const y=c.top+scrollY,x=c.left;k=['v',x,y,c.width,c.height].map(n=>n.toFixed?n.toFixed(1):n).join();css=['absolute',x.toFixed(1)+'px',y.toFixed(1)+'px',c.width.toFixed(1)+'px',c.height.toFixed(1)+'px']}
  document.body.classList.toggle('avisoAlto',(topo||canto||c.bottom>H-96)&&!desk.matches);
  if(k===lugarVisto)return;lugarVisto=k;['position','left','top','width','height'].forEach((p,i)=>telao.style[p]=css[i]);
@@ -347,8 +347,8 @@ const peloEndereco=()=>{if(location.hash==='#lab')abreLab()};addEventListener('h
 /* O ritmo de cada música já vem medido do próprio áudio (pasta ritmo/): 12 faixas de som, do grave ao agudo, 20 vezes por segundo.
    Assim as ondas seguem a batida em qualquer aparelho, inclusive no iPhone, onde a página não pode ler o som enquanto toca. */
 const RITMO=window.RITMO={},pedidos=new Set(),LETRAS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',VALOR=Object.fromEntries([...LETRAS].map((c,i)=>[c,i/63]));
-const chaveRitmo=item=>item.arquivo.split('/').pop().replace(/\.\w+$/,'');
-function pedeRitmo(item){if(!item||!/^(audio|comerciais)\//.test(item.arquivo))return;const k=chaveRitmo(item);if(pedidos.has(k))return;pedidos.add(k);
+const chaveRitmo=item=>(item.capa||item.arquivo).split('/').pop().replace(/\.\w+$/,'');
+function pedeRitmo(item){if(!item||!/^(audio|comerciais)\//.test(item.capa||item.arquivo))return;const k=chaveRitmo(item);if(pedidos.has(k))return;pedidos.add(k);
  const c=document.createElement('script');c.src=`ritmo/${k}.js`;c.onerror=()=>{c.remove();setTimeout(()=>pedidos.delete(k),5000)};c.onload=()=>c.remove();document.head.append(c)}
 /* a página não pode ler o som do YouTube: nas músicas, a onda é um desenho no andamento de cada rádio */
 const BPM={boleto:82,gratiluz:96,tetano:120,marginal:118,corre:90,suvaco:112,couvert:104,naftalina:150};
