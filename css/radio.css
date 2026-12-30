@@ -719,7 +719,7 @@ textarea {
     -webkit-mask: linear-gradient(#0000, #000 7%, #000 93%, #0000);
     mask: linear-gradient(#0000, #000 7%, #000 93%, #0000);
     margin: 22px 0;
-    height: clamp(410px, calc(100vh - 250px), 580px);
+    height: var(--roda, clamp(410px, calc(100vh - 250px), 1080px));
   }
 }
 #play.espera:after {

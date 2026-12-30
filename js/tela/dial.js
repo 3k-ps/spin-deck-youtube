@@ -28,7 +28,7 @@ const trilho = document.createElement('div');
 trilho.id = 'trilho';
 trilho.setAttribute('aria-hidden', 'true');
 trilho.innerHTML =
-  '<svg aria-hidden="true"><mask id="vao" maskUnits="userSpaceOnUse" x="-20" y="-50" width="400" height="900"><path fill="#fff" d="M-20-50h400v900H-20z"/>' +
+  '<svg aria-hidden="true"><mask id="vao" maskUnits="userSpaceOnUse" x="-20" y="-50" width="400" height="1400"><path fill="#fff" d="M-20-50h400v1400H-20z"/>' +
   '<circle/>'.repeat(VAGAS) +
   '</mask><g mask="url(#vao)"><path/></g></svg>';
 const vaos = [...trilho.querySelectorAll('circle')],
@@ -40,15 +40,15 @@ function poeTrilho(h) {
   const it = passo - 12;
   meio = h / 2 + SOBRA;
   raio = it / 2 + 1;
-  const X = (d) => 18 + it / 2 + 15 * d * d,
-    f = Math.min(2.68, (h / 2 + 4) / passo),
+  const X = (d) => 18 + it / 2 + curva * d * d,
+    f = Math.min(alcance + 0.08, (h / 2 + 4) / passo),
     p = [];
   for (let i = 0; i <= 40; i++) {
     const d = f * (i / 20 - 1);
     p.push(X(d).toFixed(1) + ' ' + (meio + d * passo).toFixed(1));
   }
   /* a ponta da seta faz parte da mesma linha: nasce exatamente onde o arco termina e segue a inclinação dele */
-  const g = Math.atan2(passo, 30 * f),
+  const g = Math.atan2(passo, 2 * curva * f),
     asa = 9,
     seta = (s) => {
       const x = X(f),
@@ -62,25 +62,31 @@ function poeTrilho(h) {
   trilho.firstChild.setAttribute('height', h + 2 * SOBRA);
 }
 
-let passo = 118,
+/* até que distância do centro uma rádio aparece: 2,6 mostra 5 rádios; 3,6 mostra 7. A curva se abre junto, com o mesmo desenho */
+const CINCO = 2.6,
+  SETE = 3.6;
+let alcance = CINCO,
+  curva = 15,
+  passo = 118,
   pos = 0,
   alvo = 0,
   mao = null,
   girando = 0,
   dente = 0;
 function arruma() {
+  const abre = CINCO / alcance;
   itens.forEach((e, i) => {
     const d = naRoda(i - pos),
       a = Math.abs(d);
-    e.style.transform = `translate(${Math.min(170, 15 * d * d)}px,${d * passo + Math.sign(d) * Math.min(1, a) * 4}px) rotate(${d * 10}deg) scale(${1 - a * 0.07})`;
-    e.style.opacity = Math.max(0, Math.min(1 - a * 0.2, (2.6 - a) * 1.8));
-    e.style.visibility = a > 2.58 ? 'hidden' : '';
+    e.style.transform = `translate(${Math.min(170, curva * d * d)}px,${d * passo + Math.sign(d) * Math.min(1, a) * 4}px) rotate(${d * 10 * abre}deg) scale(${1 - a * 0.07 * abre})`;
+    e.style.opacity = Math.max(0, Math.min(1 - a * 0.2 * abre, (alcance - a) * 1.8));
+    e.style.visibility = a > alcance - 0.02 ? 'hidden' : '';
     e.style.zIndex = 9 - Math.round(a);
     e.classList.toggle('sel', a < 0.4);
     const v = vaos[i];
-    v.setAttribute('cx', 18 + raio + Math.min(170, 15 * d * d));
+    v.setAttribute('cx', 18 + raio + Math.min(170, curva * d * d));
     v.setAttribute('cy', meio + d * passo + Math.sign(d) * Math.min(1, a) * 4);
-    v.setAttribute('r', Math.max(0, (raio - 2) * (1 - a * 0.07) * Math.min(1, (2.6 - a) * 4)));
+    v.setAttribute('r', Math.max(0, (raio - 2) * (1 - a * 0.07 * abre) * Math.min(1, (alcance - a) * 4)));
   });
   const n = Math.round(pos);
   if (n !== dente) {
@@ -90,14 +96,33 @@ function arruma() {
 }
 /* distância até o centro, dando a volta na roda */
 const naRoda = (n) => ((((n + VAGAS / 2) % VAGAS) + VAGAS) % VAGAS) - VAGAS / 2;
+/* computador: o spin vai do título até o fim da tela, com a página no topo ou rolada */
+function alturaDaRoda() {
+  const s = $('topo').parentNode.getBoundingClientRect().top;
+  const acima = wh.getBoundingClientRect().top - s;
+  return Math.round(Math.max(410, Math.min(1080, innerHeight - Math.max(12, s) - acima - 34)));
+}
+let altura = 0;
 const mede = () => {
+  const pc = computador.matches;
+  if (pc) wh.style.setProperty('--roda', alturaDaRoda() + 'px');
   const h = wh.clientHeight;
   if (!h) return;
-  passo = Math.max(66, Math.min(116, h / 5.15));
+  altura = h;
+  alcance = pc && innerHeight >= 900 && VAGAS > 7 ? SETE : CINCO;
+  curva = 15 * (CINCO / alcance) ** 2;
+  passo = Math.max(66, Math.min(pc ? 150 : 116, h / (2 * alcance - 0.05)));
   wh.style.setProperty('--item', passo - 12 + 'px');
   poeTrilho(h);
 };
 addEventListener('resize', mede);
+addEventListener(
+  'scroll',
+  () => {
+    if (computador.matches && alturaDaRoda() !== altura) mede();
+  },
+  { passive: true },
+);
 let giroEm = 0;
 function gira(t) {
   if (!$('tuner').open && !computador.matches) {
