@@ -13,11 +13,6 @@ export const ANUNCIANTES = [
     chamada: 'O aplicativo que promete. E só.',
     intro:
       'Bateu fome de madrugada? Peça no Já Vai. O pedido sai quentinho do restaurante, conhece a cidade, faz amizades e chega com saudade de casa.',
-    passos: [
-      ['Escolha o prato', 'A foto é de outro restaurante, mas a intenção é a mesma.'],
-      ['Acompanhe no mapa', 'A motinho anda, para, atravessa um rio. É só o desenho.'],
-      ['Desça para buscar', 'O portão é o ponto de encontro oficial de quem já desistiu.'],
-    ],
     ficha: [
       ['Tempo de entrega', 'De 30 minutos a uma lembrança'],
       ['Área atendida', 'A esquina'],
@@ -73,11 +68,6 @@ export const ANUNCIANTES = [
     chamada: 'Multiplica o seu dinheiro. Por zero.',
     intro:
       'Acabou o salário no dia cinco e o mês ainda tem vinte e cinco? Entre com o décimo terceiro e saia devendo o décimo quarto. É matemática, só que contra você.',
-    passos: [
-      ['Aposte pouco', 'Dez reais, só para ver como é. Todo mundo começa vendo como é.'],
-      ['Recupere o prejuízo', 'Com um prejuízo maior, que dá mais vontade de recuperar.'],
-      ['Explique em casa', 'Essa etapa não tem tutorial.'],
-    ],
     ficha: [
       ['Aposta mínima', 'R$ 10'],
       ['Aposta máxima', 'A casa da sua mãe'],
@@ -135,11 +125,6 @@ export const ANUNCIANTES = [
     chamada: 'Aproveite que respirar ainda é de graça.',
     intro:
       'Está devendo para todo mundo? Com o Crédito Respira você passa a dever para um só. A diferença é que esse sabe onde você mora, a que horas sai e o nome do cachorro.',
-    passos: [
-      ['Peça agora', 'O dinheiro cai na hora.'],
-      ['Relaxe por um instante', 'O juro cai em cima.'],
-      ['Chegue ao fim do mês', 'Quem cai é você.'],
-    ],
     ficha: [
       ['Taxa de juros', 'Sim'],
       ['Documentos', 'RG, comprovante de residência e um exame de sangue'],
@@ -194,11 +179,6 @@ export const ANUNCIANTES = [
     chamada: 'Desapegue do seu dinheiro. Nós já nos apegamos.',
     intro:
       'Respire fundo e aproveite: é a última coisa grátis desta página. São sete dias em silêncio, dormindo no chão, longe de tudo o que faz mal, como comida.',
-    passos: [
-      ['Entregue o celular', 'Depois do Pix. Primeiro o Pix.'],
-      ['Silencie a mente', 'E a boca, principalmente se for para falar do almoço.'],
-      ['Volte transformado', 'Mais leve. Cerca de oito quilos.'],
-    ],
     ficha: [
       ['Duração', '7 dias, sensação térmica de 40'],
       ['Acomodação', 'Chão, com vista para o teto'],
@@ -254,11 +234,6 @@ export const ANUNCIANTES = [
     chamada: 'O universo conspira e eu mando o boleto.',
     intro:
       'Feche os olhos. Sinta paz. Agora digite a sua senha. O Método Abundância já deixou uma pessoa rica em trinta dias, e a professora agradece a sua energia.',
-    passos: [
-      ['Visualize a riqueza', 'De olhos fechados, para não ver o extrato.'],
-      ['Repita a frase do dia', '"Eu mereço", em voz alta, na fila do banco.'],
-      ['Indique três amigos', 'Eles também merecem. E a professora merece três vezes.'],
-    ],
     ficha: [
       ['Carga horária', '40 horas, sendo 39 de depoimento'],
       ['Certificado', 'Em papel perolado'],
@@ -314,11 +289,6 @@ export const ANUNCIANTES = [
     chamada: 'Viu uma luz no fim do túnel? É o nosso caixa.',
     intro:
       'Está sentindo dor? Agradeça. É o seu corpo pedindo um plano mais caro. No Luz Interior não tem médico, não tem exame e não tem hospital, o que acabou com as filas.',
-    passos: [
-      ['Ligue para a central', 'Uma gravação vai perguntar o que você sente. E por que insiste em sentir.'],
-      ['Receba o diagnóstico', 'É emocional. É sempre emocional.'],
-      ['Tome o chá', 'Camomila à vontade, inclusive para fraturas.'],
-    ],
     ficha: [
       ['Rede credenciada', 'Uma senhora com um cristal'],
       ['Carência', 'Afetiva'],
@@ -375,11 +345,6 @@ export const ANUNCIANTES = [
     chamada: 'O tapa que vem de dentro.',
     intro:
       'Está com sono? Está com preguiça? Toma um Coice. Com uma latinha, você reforma a casa. Com duas, a casa era do vizinho.',
-    passos: [
-      ['Abra a lata', 'Longe do rosto, de metais e de quem você ama.'],
-      ['Beba de uma vez', 'Se parar para pensar, não bebe.'],
-      ['Afaste os móveis', 'Eles não têm culpa.'],
-    ],
     ficha: [
       ['Sabor', 'Pilha com notas de arrependimento'],
       ['Cafeína', 'Medida em cavalos'],
@@ -435,11 +400,6 @@ export const ANUNCIANTES = [
     chamada: 'O corpo dos seus sonhos, na cama do hospital.',
     intro:
       'Está se sentindo fraco? Está se sentindo mole? Vem para a Ruptura, a única academia que te deixa rasgado por dentro. O aquecimento é a assinatura do contrato.',
-    passos: [
-      ['Primeiro mês', 'Você perde a vergonha.'],
-      ['Segundo mês', 'Você perde o joelho.'],
-      ['Terceiro mês', 'Você perde o prazo para cancelar.'],
-    ],
     ficha: [
       ['Aparelhos', 'Dois. Um está em manutenção, o outro está em alguém'],
       ['Professor', 'Formado em gritar'],
@@ -493,11 +453,6 @@ export const ANUNCIANTES = [
     chamada: 'Sorria enquanto ainda dá.',
     intro:
       'Está com dor de dente e sem dinheiro? Corre para o Doutor Alicate, o dentista que arranca primeiro e pergunta depois. Quase sempre pergunta "era esse?".',
-    passos: [
-      ['Sente na cadeira', 'É de praia, mas reclina.'],
-      ['Aponte o dente', 'É uma sugestão. O doutor é aberto a sugestões.'],
-      ['Leve o balde', 'Brinde na boca completa.'],
-    ],
     ficha: [
       ['Anestesia', 'Rádio alto'],
       ['Formação', 'Mecânica, com especialização em caminhão'],
@@ -552,11 +507,6 @@ export const ANUNCIANTES = [
     chamada: 'Impressione quem não gosta de você.',
     intro:
       'Chegou o Sedã Ego, o único carro que já sai da loja com o nome sujo. Acelera em quatro segundos e passa os próximos quatro anos na oficina, onde também chama muita atenção.',
-    passos: [
-      ['Escolha a cor', 'Preto. As outras são para quem é feliz.'],
-      ['Assine o contrato', 'Sessenta vezes a mesma assinatura e um suspiro.'],
-      ['Passe devagar', 'Na frente da casa da pessoa. Ela mudou, mas passe.'],
-    ],
     ficha: [
       ['0 a 100', '4 segundos'],
       ['100 a oficina', '9 segundos'],
@@ -569,7 +519,6 @@ export const ANUNCIANTES = [
       ['Alter Ego', '84x em outro nome', 'Tem teto solar, para gritar melhor.'],
     ],
     simula: {
-      tipo: 'carro',
       pergunta: 'De que tamanho está o seu ego hoje?',
       min: 0,
       max: 100,
@@ -611,11 +560,6 @@ export const ANUNCIANTES = [
     chamada: 'Se precisar, ligue. A gente adora ouvir tocar.',
     intro:
       'Bateu o carro? A Seguradora Talvez está com você. Talvez. São quarenta anos ao lado do cliente, do outro lado da linha, em silêncio.',
-    passos: [
-      ['Sofra o sinistro', 'Escolha um que não esteja na lista. A lista é secreta.'],
-      ['Ligue para a central', 'A música de espera é ótima e tem três atos.'],
-      ['Aguarde o perito', 'Ele vai olhar o carro e dizer "nossa".'],
-    ],
     ficha: [
       ['Cobre', 'Roubo, incêndio e batida'],
       ['Exceto', 'Roubo, incêndio e batida'],
@@ -669,11 +613,6 @@ export const ANUNCIANTES = [
     chamada: '35 anos pagando para ter onde cair morto.',
     intro:
       'Quarenta anos na cara e ainda mora com a mãe? Da cama, você frita um ovo. Do vaso, você abre a porta. Da janela, você vê o vizinho chorando pela mesma parcela.',
-    passos: [
-      ['Visite o decorado', 'Um de cada vez. O corretor espera na escada.'],
-      ['Escolha a planta', 'Uma suculenta. Só cabe suculenta.'],
-      ['Receba as chaves', 'Deixe uma do lado de fora, para o ar entrar.'],
-    ],
     ficha: [
       ['Área total', '12 m², contando o pé-direito'],
       ['Quarto do bebê', 'A gaveta, com vista para a pia'],
@@ -731,11 +670,6 @@ export const ANUNCIANTES = [
     chamada: 'O futuro do trabalho, sem o trabalho de ter futuro.',
     intro:
       'Cansou de ter patrão? Seja parceiro do Se Vira, o aplicativo em que o patrão não tem nem rosto. Você entra com a moto, com a gasolina e com a coluna. A gente entra com a taxa.',
-    passos: [
-      ['Cadastre a moto', 'E a coluna, em campo obrigatório.'],
-      ['Aceite a corrida', 'Você tem quatro segundos e nenhum contexto.'],
-      ['Avalie a experiência', 'A sua nota não aparece. A do cliente, sim.'],
-    ],
     ficha: [
       ['Vínculo', 'Emocional'],
       ['Horário', 'O que você quiser, desde que seja agora'],
@@ -789,11 +723,6 @@ export const ANUNCIANTES = [
     chamada: 'Você anda nas nuvens e dorme no chão.',
     intro:
       'Está sem grana, mas quer pisar bonito? Chegou o Penhora, o tênis de três mil reais em sessenta vezes. A sola dura três meses, a parcela dura cinco anos e o nome sujo já vem bordado.',
-    passos: [
-      ['Calce', 'Sinta o conforto de quem ainda não recebeu a fatura.'],
-      ['Desfile', 'Só em piso seco, coberto e emocional.'],
-      ['Corra', 'O cobrador usa o mesmo modelo.'],
-    ],
     ficha: [
       ['Preço', 'R$ 3.000 em 60x'],
       ['Duração da sola', '3 meses'],
@@ -847,11 +776,6 @@ export const ANUNCIANTES = [
     chamada: 'A sua primeira folga sem ninguém te ligar.',
     intro:
       'Você acorda às quatro, trabalha doze horas e chama isso de foco. O Plano Enfim é o único descanso que o seu chefe aprova, e o velório é no horário de almoço para ninguém perder a meta.',
-    passos: [
-      ['Contrate cedo', 'O corretor olhou as suas olheiras e já trouxe o contrato.'],
-      ['Avise a equipe', 'Deixe a resposta automática ligada. Ela vai durar.'],
-      ['Descanse', 'Finalmente, sem "só uma coisinha rápida".'],
-    ],
     ficha: [
       ['Horário do velório', 'Das 12h às 13h'],
       ['Coroa de flores', 'Com a logo da empresa'],
@@ -906,11 +830,6 @@ export const ANUNCIANTES = [
     chamada: 'Levante os braços. Ninguém precisa cair.',
     intro:
       'Você levantou o braço e a pista abriu. Não foi o seu passinho. Trégua age em segundos, protege por dois dias e devolve o olfato de quem dançou do seu lado.',
-    passos: [
-      ['Levante o braço', 'Num ambiente aberto, por favor.'],
-      ['Aplique', 'Duas passadas. Você sabe se precisa de três.'],
-      ['Peça desculpas', 'Ao casal da sexta passada.'],
-    ],
     ficha: [
       ['Age em', 'Segundos'],
       ['Protege por', 'Dois dias'],
@@ -961,11 +880,6 @@ export const ANUNCIANTES = [
     chamada: 'Entra casal, sai testemunho.',
     intro:
       'Vinte anos de casado e o fogo apagou? O Faísca tem cama redonda e espelho no teto. O espelho mostra tudo: a barriga, o arrependimento e o ventilador que vai cair.',
-    passos: [
-      ['Entre pela garagem', 'Abaixado. O porteiro é o seu tio.'],
-      ['Acenda a luz ambiente', 'São nove interruptores. Um deles liga o rádio do vizinho.'],
-      ['Aproveite o período', 'A média da casa inclui o cochilo.'],
-    ],
     ficha: [
       ['Cama', 'Redonda, ninguém sabe onde é o pé'],
       ['Espelho', 'No teto, sem filtro'],
@@ -1019,11 +933,6 @@ export const ANUNCIANTES = [
     chamada: 'O rosto é novo. A foto da identidade que lute.',
     intro:
       'Passou dos cinquenta, mas o quadril ainda acha que tem vinte? A gente tira da barriga, põe no bumbum e o que sobrar vai para o cunhado.',
-    passos: [
-      ['Traga uma foto', 'De você jovem. Ou de outra pessoa, é indiferente.'],
-      ['A gente puxa', 'E prende com um grampinho atrás da orelha.'],
-      ['Reconheça-se', 'Leve um documento, por garantia.'],
-    ],
     ficha: [
       ['Procedimento mais pedido', 'Surpresa permanente'],
       ['Recuperação', '15 dias sem piscar'],
@@ -1078,11 +987,6 @@ export const ANUNCIANTES = [
     chamada: 'Alta gastronomia para quem já jantou.',
     intro:
       'Você não entende o cardápio, mas faz cara de quem entende? Venha jantar no Pretexto. O prato é enorme, a comida é uma ervilha e a conta vem dentro de um livro, porque é uma tragédia.',
-    passos: [
-      ['Leia o menu', 'Concorde com a cabeça. Ninguém ali sabe também.'],
-      ['Aprecie o prato', 'Procure do lado esquerdo, embaixo da folha.'],
-      ['Passe na esquina', 'O cachorro-quente fecha à uma.'],
-    ],
     ficha: [
       ['Prato', '38 centímetros'],
       ['Comida', '1 ervilha'],
@@ -1135,11 +1039,6 @@ export const ANUNCIANTES = [
     chamada: 'Desce macio e volta em forma de processo.',
     intro:
       'Ele te trocou por uma de vinte e cinco? Abra um Rancor, o vinho que também envelheceu guardando mágoa. Tem notas de madeira, de frutas vermelhas e de mensagem enviada às três da manhã.',
-    passos: [
-      ['Abra a garrafa', 'Com calma. Ela já está respirando fundo sozinha.'],
-      ['Sirva uma taça', 'E deixe o celular em outro cômodo.'],
-      ['Busque o celular', 'A gente sabia.'],
-    ],
     ficha: [
       ['Safra', '1998, ainda dói'],
       ['Notas', 'Madeira, frutas vermelhas e "vi que você visualizou"'],
@@ -1194,11 +1093,6 @@ export const ANUNCIANTES = [
     chamada: 'Quem ama de verdade não deixa nada.',
     intro:
       'Seus filhos já estão de olho no apartamento? Embarque no Cruzeiro Herança e gaste tudo antes. São trinta noites de bossa nova, comida à vontade e um salva-vidas a menos do que o necessário.',
-    passos: [
-      ['Venda o apartamento', 'O corretor embarca junto.'],
-      ['Embarque sem avisar', 'Deixe um bilhete. Sem endereço.'],
-      ['Mande um postal', '"Queria que vocês estivessem aqui. Mentira."'],
-    ],
     ficha: [
       ['Duração', '30 noites'],
       ['Trilha', 'Bossa nova, inclusive no alarme'],
@@ -1253,11 +1147,6 @@ export const ANUNCIANTES = [
     chamada: 'Aprovado por três viúvas.',
     intro:
       'Está pálido, tossindo e com conta na farmácia? Chegou o xarope Levanta Defunto. Cura gripe, preguiça e paixão por mulher casada. Só não cura quem leu o rótulo.',
-    passos: [
-      ['Agite o frasco', 'Se ele agitar de volta, ponha na mesa e se afaste.'],
-      ['Uma colher antes da missa', 'E o padre passa a achar você animado.'],
-      ['Fique perto da porta', 'O efeito é súbito.'],
-    ],
     ficha: [
       ['Princípio ativo', 'Fé e 40% de álcool'],
       ['Indicado para', 'Gripe, preguiça e paixão'],
@@ -1311,11 +1200,6 @@ export const ANUNCIANTES = [
     chamada: 'O amor passa de geração em geração. O anel também.',
     intro:
       'A herança não saiu porque a vovó não colabora? Traga as joias dela para a Boa Neta. A gente avalia o anel, o relógio e o dente de ouro, de preferência sem a vovó junto.',
-    passos: [
-      ['Visite a vovó', 'Leve um bolo. Ela vai desconfiar, mas come.'],
-      ['Ajude a arrumar a cômoda', 'Principalmente a segunda gaveta.'],
-      ['Culpe a memória', 'Nessa idade a senhora sempre perde a discussão.'],
-    ],
     ficha: [
       ['Avaliamos', 'Anel, relógio e dente de ouro'],
       ['Não avaliamos', 'Consciência'],
@@ -1369,11 +1253,6 @@ export const ANUNCIANTES = [
     chamada: 'Certas mágoas não se lavam. Guardam-se para usar no Natal.',
     intro:
       'O seu casamento está com cheiro de coisa guardada? Use as bolinhas Naftalina Eterna. Conservam o terno, o vestido e o rancor por mais de cinquenta anos, sem perder o vinco.',
-    passos: [
-      ['Abra o armário', 'Prenda a respiração e as lembranças.'],
-      ['Espalhe as bolinhas', 'Nos bolsos, nas gavetas e nos assuntos encerrados.'],
-      ['Feche bem', 'Reabra na ceia, entre o peru e o cunhado.'],
-    ],
     ficha: [
       ['Conserva', 'Terno, vestido e rancor'],
       ['Duração', 'Mais de 50 anos'],

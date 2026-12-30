@@ -2,12 +2,15 @@
    Refaz os index.html das pastas geradas; as imagens capa.jpg (ferramentas/gera-capas.mjs) são mantidas. */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { CONFIG } from '../paginas/config.mjs';
-import { ESTACOES, FAIXAS, coresDaCapa, zeraIds } from '../paginas/arte.mjs';
+import { ESTACOES, FAIXAS, zeraIds } from '../paginas/arte.mjs';
 import { RADIOS } from '../paginas/radios.mjs';
 import { ANUNCIANTES } from '../js/dados/anunciantes.js';
 import { POSTS } from '../paginas/blog/index.mjs';
 import { RESULTADOS } from '../paginas/teste.mjs';
 import { RANKING } from '../paginas/ranking.mjs';
+import { zeraDesenhos } from '../paginas/blog/desenhos.mjs';
+import { TEMA_MARCA } from '../paginas/temas.mjs';
+import { CENAS } from '../js/paginas/cenas-anuncio.js';
 import * as M from '../paginas/modelos.mjs';
 
 const raiz = new URL('../', import.meta.url),
@@ -26,12 +29,8 @@ for (const e of ESTACOES) {
       ANUNCIANTES.some((a) => `comerciais/${a.arquivo}.mp3` === c[0]),
       `${c[0]}: comercial sem página de anunciante`,
     );
-  for (const b of t.blog)
-    exige(
-      POSTS.some((p) => p.slug === b),
-      `${e.id}: post ${b} não existe`,
-    );
 }
+for (const a of ANUNCIANTES) exige(CENAS[a.slug] && TEMA_MARCA[a.slug], `${a.slug}: falta a cena ou o tema`);
 for (const [id, t] of [
   ...RANKING.geral,
   ...Object.entries(RANKING.radios).flatMap(([r, ts]) => ts.map((x) => [r, x])),
@@ -49,6 +48,7 @@ if (erros.length) {
 
 const grava = (caminho, opcoes) => {
   zeraIds();
+  zeraDesenhos();
   const r = '../'.repeat(caminho.split('/').filter(Boolean).length);
   const miolo = opcoes.miolo();
   mkdirSync(new URL(caminho, raiz), { recursive: true });
@@ -80,7 +80,7 @@ indice(
   'Rádios online de humor: conheça as 8 estações | Spin Deck',
   'Lo-fi, MPB, rock, eletrônica, rap, soul, jazz e anos 60 em oito rádios online de humor. Conheça os locutores, a grade e os anunciantes de cada uma.',
   M.radiosIndice,
-  { nome: 'Rádios' },
+  { nome: 'Rádios', tema: M.fontesDasRadios() },
 );
 for (const e of ESTACOES) {
   const t = RADIOS[e.id],
@@ -88,8 +88,9 @@ for (const e of ESTACOES) {
   grava(c, {
     titulo: t.titulo,
     descricao: t.descricao,
-    cor: e.cor,
-    classe: 'p-radio',
+    tema: M.temaRadio(e, true),
+    estilo: 'paginas-radio',
+    classe: `p-radio r-${e.id}`,
     miolo: () => M.radio(e),
     ld: [
       web(c, t.titulo, t.descricao),
@@ -105,7 +106,7 @@ indice(
   'Anunciantes fictícios e comerciais de humor | Spin Deck',
   'Do Sedã Ego ao Xarope Levanta Defunto: ouça os 24 comerciais de humor das rádios Spin Deck e conheça empresas que, por sorte, não existem.',
   M.anunciantesIndice,
-  { nome: 'Anunciantes', js: 'filtro' },
+  { nome: 'Anunciantes', js: 'filtro', tema: M.fontesDasMarcas() },
 );
 for (const a of ANUNCIANTES) {
   const c = `anunciantes/${a.slug}/`,
@@ -114,7 +115,8 @@ for (const a of ANUNCIANTES) {
   grava(c, {
     titulo: curto,
     descricao: a.descricao,
-    cor: coresDaCapa(a.arquivo)[0],
+    tema: M.temaMarca(a),
+    estilo: 'paginas-anuncio',
     classe: 'p-anuncio',
     js: 'anuncio',
     miolo: () => M.anunciante(a),
@@ -152,7 +154,6 @@ for (const p of POSTS) {
   grava(c, {
     titulo: p.titulo.length > 62 ? `${p.tituloCurto} | Spin Deck` : p.titulo,
     descricao: p.descricao,
-    cor: e.cor,
     classe: 'p-post',
     tipo: 'article',
     miolo: () => M.post(p),
@@ -191,7 +192,8 @@ for (const e of ESTACOES) {
   grava(c, {
     titulo: `Eu sou ${M.nome(e.id)}. Qual rádio é você?`,
     descricao: `${RESULTADOS[e.id].frase} Faça o teste da Spin Deck e descubra qual das oito rádios combina com você.`,
-    cor: e.cor,
+    tema: M.temaRadio(e),
+    estilo: 'paginas-radio',
     classe: 'p-resultado',
     js: 'resultado',
     indexar: false,
@@ -203,7 +205,7 @@ indice(
   'Ranking de músicas das rádios Spin Deck',
   'As dez músicas escolhidas pela redação da Spin Deck e as cinco de cada rádio, do jazz ao rap, com comentários dos locutores.',
   M.ranking,
-  { nome: 'Ranking', js: 'filtro' },
+  { nome: 'Ranking', js: 'filtro', tema: M.fontesDasRadios() },
 );
 
 writeFileSync(

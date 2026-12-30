@@ -1,14 +1,20 @@
 /* Quiz: uma pergunta por vez; no fim, vai para a página do resultado. As respostas não saem do navegador. */
 const $ = (s) => document.querySelector(s);
-const { perguntas, slugs } = JSON.parse($('#perguntas').textContent);
+const { perguntas, slugs, cores } = JSON.parse($('#perguntas').textContent);
 const caixa = $('#quiz'),
   respostas = [];
 let i = 0;
+/* cada pergunta acontece nas cores de uma rádio */
+const veste = (c) => {
+  document.body.classList.toggle('tema', !!c);
+  document.body.style.cssText = c || '';
+};
 
 const mostra = (foco) => {
   const [q, opcoes] = perguntas[i];
   $('#passo').textContent = `Pergunta ${i + 1} de ${perguntas.length}`;
-  $('#progresso').style.width = `${((i + 1) / perguntas.length) * 100}%`;
+  document.querySelectorAll('.casas i').forEach((c, k) => c.classList.toggle('foi', k <= i));
+  veste(cores[i % cores.length]);
   $('#pergunta').textContent = q;
   $('#opcoes').replaceChildren(
     ...opcoes.map(([t], k) => {
@@ -60,6 +66,7 @@ addEventListener('pageshow', (e) => {
     i = 0;
     respostas.length = 0;
     caixa.hidden = true;
+    veste();
     $('#abertura').hidden = false;
   }
 });

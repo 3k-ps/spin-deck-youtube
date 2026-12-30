@@ -10,8 +10,12 @@ As pastas `radios/`, `anunciantes/`, `blog/`, `teste/` e `ranking/` são **gerad
 | Perguntas e resultados do teste | `paginas/teste.mjs` |
 | Ranking | `paginas/ranking.mjs` |
 | Endereço do site e liberação para o Google | `paginas/config.mjs` |
+| Cores, letra e objeto de cada rádio e marca | `paginas/temas.mjs` |
+| Desenho do estúdio de cada rádio | `paginas/cenarios.mjs` |
+| Cena de cada anunciante, que reage ao controle | `js/paginas/cenas-anuncio.js` |
+| Desenho de cada post | `paginas/blog/desenhos.mjs` |
 | Estrutura das páginas | `paginas/modelos.mjs` |
-| Visual | `css/paginas.css` |
+| Visual | `css/paginas.css` (base), `css/paginas-radio.css`, `css/paginas-anuncio.css` |
 
 ```
 node ferramentas/gera-paginas.mjs      # monta as páginas e o sitemap.xml

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { ESTACOES } from '../js/dados/estacoes.js';
 import { COMUNIDADE } from '../js/dados/comunidade.js';
+import { CENAS } from '../js/paginas/cenas-anuncio.js';
 import { capaCD } from '../js/arte/anunciantes.js';
 import { cena as cenaBase } from '../js/arte/cenas.js';
 import { retrato as retratoBase } from '../js/arte/locutores.js';
@@ -37,6 +38,14 @@ export const retrato = (e) =>
   );
 export const capa = (arquivo) =>
   isola(`<svg viewBox="0 0 100 100" aria-hidden="true">${capaCD(arquivo)}</svg>`);
+/* a cena do anunciante com o controle na posição t (0 a 1) */
+export const cenaMarca = (a, t) => {
+  const { min, max, passo } = a.simula,
+    v = min + Math.round(((max - min) * t) / passo) * passo;
+  return isola(
+    `<svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CENAS[a.slug]((v - min) / (max - min), v)}</svg>`,
+  );
+};
 /* cor de fundo e do título da capa do comercial, lidas do próprio desenho */
 export const coresDaCapa = (arquivo) => {
   const s = capaCD(arquivo);

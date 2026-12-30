@@ -1,0 +1,940 @@
+/* Página de rádio e resultado do teste: o cenário inteiro na abertura e um objeto diferente para cada estação.
+   Cores e letra vêm de paginas/temas.mjs; as classes o-* são os objetos. */
+.cenario {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: min(640px, 78vh);
+}
+.pg .cenario {
+  margin-top: 0;
+}
+.letreiro {
+  position: relative;
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px 44px 0;
+}
+.letreiro .migalhas {
+  margin-bottom: auto;
+}
+.pg .letreiro h1.nome {
+  font-size: calc(clamp(56px, 8.4vw, 116px) * var(--k));
+  line-height: 0.96;
+}
+.janela {
+  position: relative;
+  grid-area: 1/2;
+  /* sangra até a borda direita da tela */
+  margin-right: calc((100vw - min(100vw, 1180px)) / -2 - 28px);
+  border-radius: 40px 0 0 40px;
+  overflow: hidden;
+}
+.janela > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.p-radio,
+.p-resultado {
+  overflow-x: clip;
+}
+.cenario .slogan {
+  margin: 18px 0 14px;
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.cenario .linha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+}
+.linha .dot {
+  font-size: 40px;
+  line-height: 1;
+}
+.cenario .acoes {
+  margin-top: 26px;
+}
+.final .linha {
+  margin: auto 0 10px;
+}
+.final .slogan {
+  margin-bottom: 0;
+}
+.pg .rosto svg {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.fala {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.fala .rosto {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.fala blockquote {
+  font-size: calc(clamp(30px, 4.2vw, 54px) * (var(--k) * 0.6 + 0.4));
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.pg .fala h2 {
+  margin: 22px 0 6px;
+  font-size: 21px;
+}
+.fala p {
+  max-width: 62ch;
+  font-size: 17px;
+  color: var(--texto);
+}
+.objeto > h2 {
+  overflow-wrap: anywhere;
+  margin-bottom: 28px;
+}
+.objeto :is(h3, h4, h5) {
+  text-align: left;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.origem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+.origem h2 {
+  margin-bottom: 14px;
+}
+.origem p {
+  font-size: 17px;
+  color: var(--texto);
+}
+.artistas {
+  margin-top: 18px;
+  color: var(--ink) !important;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.artistas span:not(:last-child):after {
+  content: ', ';
+}
+.artistas span {
+  margin-right: 0;
+}
+#anunciantes h2,
+.outras h2 {
+  margin-bottom: 26px;
+}
+.coluna a {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 32px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--papel);
+  color: var(--pt);
+  text-decoration: none;
+}
+.coluna .tela {
+  flex: 0 0 240px;
+  aspect-ratio: 3/2;
+}
+.coluna a > span:nth-child(2) {
+  flex: 1;
+}
+.coluna small,
+.coluna b {
+  display: block;
+  font-size: 15px;
+}
+.coluna .nome {
+  margin-top: 6px;
+  font-size: calc(30px * (var(--k) * 0.6 + 0.4));
+}
+.laudo .lead {
+  max-width: 34em;
+}
+.laudo dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 34px;
+  padding: 28px 30px;
+  border-radius: 26px;
+  background: var(--papel);
+  color: var(--pt);
+}
+.laudo dt,
+.objeto dt {
+  font-size: 14px;
+}
+.laudo dd {
+  margin-top: 4px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Boleto Beats: um boleto de verdade, menos a dívida */
+.boleto {
+  padding: 26px 30px 34px;
+  background: var(--papel);
+  color: var(--pt);
+  border-top: 3px dashed #24232166;
+}
+.b-topo {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.b-topo b + b {
+  padding: 0 18px;
+  border-inline: 3px solid;
+}
+.b-num {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.b-campos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+}
+.b-campos div {
+  padding: 8px 14px 12px 0;
+  border-bottom: 1.5px solid;
+}
+.b-campos div:nth-child(even) {
+  padding-left: 14px;
+  border-left: 1.5px solid;
+}
+.b-campos dd {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.b-campos .forte {
+  font-size: 22px;
+}
+.pg .b-inst {
+  margin: 20px 0 6px;
+  font-size: 16px;
+}
+.b-grade li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  padding: 12px 0;
+  border-bottom: 1px dotted;
+}
+.b-grade li > b {
+  font: 700 27px/1.1 var(--nf);
+}
+.b-grade p,
+.b-aviso {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.b-aviso {
+  padding: 16px 0 20px;
+  font-weight: 700;
+}
+.barras {
+  height: 78px;
+  max-width: 660px;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 4px, #0000 4px 7px, currentColor 7px 8px, #0000 8px 14px),
+    repeating-linear-gradient(90deg, currentColor 0 2px, #0000 2px 23px);
+}
+
+/* Gratiluz: quatro cartas tiradas */
+.cartas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 14px;
+}
+.cartas li {
+  position: relative;
+  padding: 16px 16px 26px;
+  border-radius: 18px;
+  background: var(--papel);
+  box-shadow:
+    inset 0 0 0 7px var(--papel),
+    inset 0 0 0 9px var(--a);
+  text-align: center;
+}
+.cartas li:nth-child(odd) {
+  rotate: -1.5deg;
+}
+.cartas li:nth-child(even) {
+  rotate: 1.2deg;
+  translate: 0 -12px;
+}
+.cartas svg {
+  width: 100%;
+  border-radius: 100px 100px 8px 8px;
+}
+.c-num {
+  display: block;
+  padding: 6px 0;
+  font: 400 20px/1 var(--nf);
+}
+.cartas b {
+  display: block;
+  margin-top: 14px;
+  font: 400 24px/1 var(--nf);
+}
+.pg .cartas h3 {
+  margin: 8px 6px 6px;
+  text-align: center;
+}
+.cartas p {
+  padding: 0 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+:is(.leitura, .pedagio, .convite) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin-top: 34px;
+}
+:is(.leitura, .pedagio, .convite) dd {
+  margin-top: 3px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Tétano: lambe-lambe colado torto, com fita isolante */
+.o-tetano > h2 {
+  margin-bottom: 44px;
+}
+.mural {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 40px;
+  align-items: center;
+}
+.lambe {
+  position: relative;
+  padding: 34px 38px;
+  background: var(--papel);
+  rotate: -1.2deg;
+}
+.lambe:before,
+.lambe:after {
+  content: '';
+  position: absolute;
+  width: 128px;
+  height: 34px;
+  background: #111216;
+}
+.lambe:before {
+  left: -44px;
+  top: 2px;
+  rotate: -42deg;
+}
+.lambe:after {
+  right: -40px;
+  bottom: 6px;
+  rotate: -38deg;
+}
+.lambe li + li {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 5px solid;
+}
+.lambe b {
+  float: left;
+  margin-right: 16px;
+  font: 400 clamp(28px, 3.7vw, 46px)/1 var(--nf);
+  color: #b32a1b;
+}
+.pg .lambe h3 {
+  font: 400 clamp(23px, 3vw, 37px)/1.08 var(--nf);
+  letter-spacing: 0;
+}
+.lambe p {
+  clear: both;
+  padding-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fitas {
+  display: grid;
+  gap: 18px;
+}
+.fitas div {
+  padding: 14px 20px 16px;
+  background: #ffd21f;
+  color: #111216;
+}
+.fitas div:nth-child(odd) {
+  rotate: 1.4deg;
+}
+.fitas div:nth-child(even) {
+  rotate: -1deg;
+  background: #111216;
+  color: #fff;
+}
+.fitas dd {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Marginal: placas de saída sobre a pista */
+.pista {
+  margin-inline: calc((100vw - min(100vw, 1180px)) / -2 - 28px);
+  padding: 44px calc((100vw - min(100vw, 1180px)) / 2 + 28px) 84px;
+  background:
+    repeating-linear-gradient(90deg, #ffd79a 0 60px, #0000 60px 110px) 0 calc(100% - 30px) / 100% 6px
+      no-repeat,
+    linear-gradient(#0000 calc(100% - 66px), #0d1428 0);
+}
+.pista ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.pista li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 60px;
+}
+.pista li:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 28px;
+  bottom: -18px;
+  width: 12px;
+  height: 78px;
+  background: #8fa6d8;
+}
+.placa {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #1f7a6b;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 5px #1f7a6b,
+    inset 0 0 0 8px #fff;
+}
+.placa b {
+  font: 400 26px/1 var(--nf);
+}
+.pg .placa h3 {
+  margin: 14px 0 auto;
+  font-size: 21px;
+}
+.pg .placa .ico {
+  width: 38px;
+  height: 38px;
+  margin-top: 10px;
+  align-self: flex-end;
+  rotate: -45deg;
+}
+.pista p {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.pedagio {
+  padding: 26px 30px;
+  border-radius: 14px;
+  background: #fff6dc;
+  color: #16213b;
+}
+
+/* Corre: a planilha que nunca fecha */
+.planilha {
+  background: #fff;
+  color: #161616;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 14px 14px 0 #161616;
+}
+.p-barra {
+  display: flex;
+  gap: 14px;
+  padding: 10px 18px;
+  background: #f1f1ee;
+  border-bottom: 1px solid #cfcfc8;
+  font-size: 15px;
+}
+.p-barra span {
+  font-weight: 800;
+  font-style: italic;
+}
+.planilha table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.planilha :is(td, th) {
+  padding: 11px 14px;
+  border: 1px solid #cfcfc8;
+  text-align: left;
+  vertical-align: top;
+}
+.planilha th {
+  width: 44px;
+  background: #f1f1ee;
+  color: #55554f;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.planilha thead th {
+  padding: 4px;
+}
+.p-cab td {
+  background: #2f62d9;
+  color: #fff;
+  font-weight: 700;
+}
+.planilha td b {
+  font: 400 24px/1.1 var(--nf);
+}
+.pg .planilha h3 {
+  font-size: 17px;
+}
+.planilha .p-erro {
+  color: #b3261e;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.p-ficha td:nth-child(2) {
+  font-weight: 700;
+}
+.planilha tbody tr:nth-child(3) td:nth-child(3) {
+  box-shadow: inset 0 0 0 3px #2f62d9;
+}
+.p-abas {
+  display: flex;
+  gap: 4px;
+  padding: 0 14px 10px;
+  background: #f1f1ee;
+  font-size: 14px;
+}
+.p-abas span {
+  padding: 8px 16px;
+}
+.p-abas span:first-child {
+  background: #fff;
+  font-weight: 700;
+}
+
+/* Suvaco: arcos de salão, um por turno do baile */
+.arcos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.arcos li {
+  --f: #f7bf45;
+  min-height: calc(330px + var(--n) * 26px);
+  padding: 84px 26px 30px;
+  border-radius: 999px 999px 0 0;
+  background: var(--f);
+  color: #3a0f30;
+  text-align: center;
+}
+.arcos li:nth-child(2) {
+  --f: #f4935a;
+}
+.arcos li:nth-child(3) {
+  --f: #ef6f8e;
+}
+.arcos li:nth-child(4) {
+  --f: #ffe9c9;
+}
+.arcos b {
+  font: 400 54px/1 var(--nf);
+}
+.pg .arcos h3 {
+  margin: 14px 0 8px;
+  text-align: center;
+  font-size: 21px;
+}
+.arcos p {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Couvert: o cardápio com o couvert já somado */
+.carta {
+  max-width: 800px;
+  margin: auto;
+  padding: 58px 68px;
+  background: var(--papel);
+  color: var(--pt);
+  outline: 2px solid var(--pt);
+  outline-offset: -18px;
+}
+.ca-topo {
+  text-align: center;
+  font-size: 15px;
+}
+.pg .ca-tit {
+  margin: 14px 0 18px;
+  text-align: center;
+  font: 400 32px/1.1 var(--nf);
+  letter-spacing: 0;
+}
+.carta li {
+  margin-bottom: 20px;
+}
+.carta h4,
+.ca-fim {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.carta i {
+  flex: 1;
+  border-bottom: 2px dotted;
+}
+.carta li p {
+  font-size: 16.5px;
+  font-style: italic;
+}
+.carta > p + p {
+  margin-top: 8px;
+}
+.carta > h3 ~ h3 {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 2px solid;
+}
+.carta > h3 ~ p {
+  text-align: center;
+}
+.carta .ca-fim {
+  margin-top: 26px;
+}
+
+/* Naftalina: primeira página */
+.jornal {
+  padding: 30px 40px 40px;
+  background: var(--papel);
+  color: var(--pt);
+  box-shadow:
+    5px 5px 0 #cdb98c,
+    10px 10px 0 #b9a273;
+}
+.jornal header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: none;
+  padding: 0 0 14px;
+  margin: 0;
+  border-bottom: 6px double;
+  font-size: 14px;
+}
+.pg .jornal header h3 {
+  flex: 1;
+  text-align: center;
+  font: 400 clamp(32px, 5.6vw, 72px)/1 var(--nf);
+  letter-spacing: 0;
+}
+.j-corpo {
+  display: grid;
+  grid-template-columns: 4fr 6fr 4fr;
+  padding-top: 24px;
+}
+.j-corpo > div + div {
+  padding-left: 26px;
+  margin-left: 26px;
+  border-left: 1px solid;
+}
+.j-foto span {
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  border: 5px double;
+  filter: sepia(0.55);
+}
+.pg .j-foto svg {
+  height: 100%;
+  width: 100%;
+}
+.j-foto p {
+  margin-top: 12px;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+}
+.pg .jornal h4 {
+  margin-bottom: 12px;
+  font: 400 26px/1.1 var(--nf);
+}
+.j-lista li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  padding: 12px 0;
+  border-top: 1px solid;
+}
+.j-lista b {
+  font: 400 24px/1.1 var(--nf);
+}
+.j-lista h5 {
+  font-size: 17px;
+}
+.jornal p {
+  line-height: 1.45;
+}
+.j-lista p,
+.j-class p {
+  font-size: 15.5px;
+}
+.j-class p {
+  padding: 10px 0;
+  border-top: 1px solid;
+}
+
+@media (max-width: 1000px) {
+  .cartas,
+  .pista ol,
+  .arcos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arcos {
+    row-gap: 16px;
+  }
+  .arcos li {
+    min-height: 330px;
+  }
+  .laudo dl,
+  :is(.leitura, .pedagio, .convite) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .j-corpo {
+    grid-template-columns: 1fr 2fr;
+  }
+  .j-corpo > .j-class {
+    grid-column: 1/-1;
+    margin: 20px 0 0;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 6px double;
+  }
+  .fala {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+@media (max-width: 768px) {
+  .pg main {
+    overflow-x: clip;
+  }
+  .pista {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .planilha tr > :nth-child(2) {
+    width: 52px;
+  }
+  .planilha .p-ficha > :nth-child(2) {
+    font-size: 14px;
+  }
+  .planilha tr > :nth-child(3) {
+    width: 32%;
+  }
+  .cenario {
+    display: block;
+    min-height: 0;
+  }
+  .janela {
+    margin-inline: -16px;
+    height: 74vw;
+    max-height: 420px;
+    border-radius: 0;
+  }
+  .letreiro {
+    padding: 20px 0 0;
+  }
+  .letreiro .migalhas {
+    display: none;
+  }
+  .pg .letreiro h1.nome {
+    font-size: calc(clamp(46px, 15.5vw, 92px) * var(--k));
+  }
+  .cenario .slogan {
+    margin: 12px 0;
+  }
+  .cenario .bt {
+    flex: 1 1 auto;
+  }
+  .fala {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .fala .rosto {
+    width: 58%;
+  }
+  .origem,
+  .mural {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .coluna a {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+  }
+  .coluna .tela {
+    flex: 0 0 100%;
+  }
+  .coluna a > span:nth-child(2) {
+    padding: 18px 22px 22px;
+  }
+  .coluna .ico {
+    margin-right: 22px;
+  }
+  .boleto {
+    margin-inline: -16px;
+    padding: 22px 16px 28px;
+  }
+  .b-topo {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 19px;
+  }
+  .b-topo b + b {
+    padding: 0 12px;
+  }
+  .b-num {
+    margin: 0;
+    width: 100%;
+    font-size: 13.5px;
+  }
+  .b-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .b-campos div:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .b-grade li {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+  .lambe {
+    padding: 26px 22px;
+  }
+  .planilha {
+    margin-inline: -16px;
+    border-radius: 0;
+    box-shadow: 0 12px 0 #161616;
+  }
+  .planilha table {
+    font-size: 15px;
+  }
+  .planilha :is(td, th) {
+    padding: 9px 8px;
+  }
+  .planilha th {
+    width: 26px;
+  }
+  .planilha tr > :nth-child(5) {
+    display: none;
+  }
+  .planilha td b {
+    font-size: 20px;
+  }
+  .pg .planilha h3 {
+    font-size: 15px;
+  }
+  .carta {
+    padding: 44px 32px;
+    outline-offset: -12px;
+  }
+  .carta h4,
+  .ca-fim {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .jornal {
+    margin-inline: -8px;
+    padding: 22px 20px 28px;
+  }
+  .jornal header p {
+    display: none;
+  }
+  .j-corpo {
+    display: block;
+  }
+  .j-foto {
+    max-width: 210px;
+    margin: auto;
+  }
+  .j-corpo > div + div {
+    margin: 22px 0 0;
+    padding: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .cartas {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 310px;
+    margin: auto;
+    gap: 24px;
+  }
+  .pista ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pista li {
+    padding-bottom: 40px;
+  }
+  .pista li:after {
+    height: 52px;
+    bottom: -8px;
+    display: none;
+  }
+  .placa {
+    min-height: 138px;
+  }
+  .arcos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .arcos li {
+    min-height: 0;
+    padding: 62px 40px 60px;
+    margin-bottom: -30px;
+  }
+  .arcos li:last-child {
+    margin: 0;
+    padding-bottom: 32px;
+  }
+  .laudo dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

@@ -1,0 +1,1000 @@
+/* Página de anunciante: a cena que reage ao controle e o objeto de cada marca.
+   --bg, --ink, --t e --nf vêm da marca (paginas/temas.mjs). As classes m-* são os objetos. */
+.reclame {
+  display: grid;
+  gap: 32px 48px;
+  align-items: center;
+}
+.pg .reclame {
+  margin-top: 6px;
+}
+.reclame h1 {
+  color: var(--t);
+  overflow-wrap: break-word;
+}
+.ramo {
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.reclame .slogan {
+  margin: 20px 0 28px;
+  font-size: clamp(20px, 2.3vw, 28px);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  max-width: 24ch;
+}
+.trilho {
+  display: block;
+  flex: 1;
+  min-width: 90px;
+  max-width: 260px;
+  height: 6px;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 24%, #0000);
+  overflow: hidden;
+}
+.trilho i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 9px;
+  background: currentColor;
+}
+.palco {
+  border-radius: 32px;
+  overflow: hidden;
+  background: #fffdf8;
+  color: #17181c;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, #0000);
+}
+.palco .tela {
+  aspect-ratio: 60/44;
+}
+.mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 20px;
+  align-items: center;
+  padding: 20px 26px 24px;
+}
+.mesa label {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mesa output {
+  font-size: 30px;
+  text-align: right;
+  white-space: nowrap;
+}
+.mesa :is(input, p) {
+  grid-column: 1/-1;
+}
+.mesa p {
+  min-height: 2.8em;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mesa input {
+  --p: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 46px;
+  background: none;
+  cursor: pointer;
+}
+.mesa input::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #17181c var(--p), #dcdad2 var(--p));
+}
+.mesa input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  margin-top: -12px;
+  border: 6px solid #17181c;
+  border-radius: 50%;
+  background: #fff;
+}
+.mesa input::-moz-range-track {
+  height: 10px;
+  border-radius: 9px;
+  background: #dcdad2;
+}
+.mesa input::-moz-range-progress {
+  height: 10px;
+  border-radius: 9px;
+  background: #17181c;
+}
+.mesa input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 6px solid #17181c;
+  border-radius: 50%;
+  background: #fff;
+}
+@media (min-width: 900px) {
+  .t-lado,
+  .t-inv {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .t-inv .palco {
+    order: -1;
+  }
+  .t-largo .diz {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    column-gap: 48px;
+    align-items: end;
+  }
+  .t-largo :is(.ramo, h1) {
+    grid-column: 1;
+  }
+  .t-largo h1 {
+    grid-row: 2/4;
+  }
+  .t-largo .slogan {
+    grid-area: 2/2;
+    margin: 0 0 20px;
+  }
+  .t-largo .acoes {
+    grid-area: 3/2;
+  }
+  .t-largo .palco {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .t-largo .mesa {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 10px;
+    padding: 36px;
+  }
+  .t-largo .mesa label {
+    font-size: 20px;
+  }
+  .t-largo .mesa output {
+    font-size: 56px;
+    text-align: left;
+  }
+  .t-largo .mesa p {
+    font-size: 20px;
+    min-height: 4.2em;
+  }
+}
+@media (min-width: 900px) {
+  .pg :is(.t-lado, .t-inv) h1 {
+    font-size: calc(clamp(48px, 6.2vw, 78px) * var(--k));
+  }
+}
+
+/* ---------- o objeto da marca ---------- */
+.papel {
+  --p-tinta: #17181c;
+  --p-fio: #17181c33;
+  position: relative;
+  padding: 40px 44px;
+  background: #fffdf6;
+  color: var(--p-tinta);
+}
+.papel header {
+  display: block;
+  max-width: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.papel header p {
+  margin-top: 6px;
+  font-size: 16px;
+}
+.papel h3 {
+  font-size: 20px;
+}
+.papel .preco {
+  font-weight: 800;
+}
+.papel .det {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.contratar {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--p-tinta);
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.contratar.nao {
+  background: none;
+  color: inherit !important;
+  box-shadow: inset 0 0 0 2px currentColor;
+  animation: treme 0.35s;
+}
+@keyframes treme {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.miudezas dt {
+  font-size: 14px;
+  opacity: 0.85;
+}
+.miudezas dd {
+  font-weight: 700;
+  line-height: 1.35;
+}
+/* linhas: nome e preço na mesma linha, descrição e botão embaixo */
+:is(.m-recibo, .m-fatura, .m-contrato, .m-receita, .m-cardapio, .m-tabela, .m-rotulo) .planos li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 20px;
+  align-items: baseline;
+  padding: 16px 0;
+}
+:is(.m-recibo, .m-fatura, .m-contrato, .m-receita, .m-cardapio, .m-tabela, .m-rotulo) .contratar {
+  align-self: center;
+}
+:is(.m-recibo, .m-fatura, .m-contrato, .m-receita, .m-cardapio, .m-tabela, .m-rotulo) .preco {
+  text-align: right;
+}
+/* colunas: três peças lado a lado */
+:is(.m-bilhete, .m-cartaz, .m-ficha, .m-planta, .m-etiqueta, .m-neon, .m-vazio) .planos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+:is(.m-bilhete, .m-cartaz, .m-ficha, .m-planta, .m-etiqueta, .m-neon, .m-vazio) .planos li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+:is(.m-bilhete, .m-cartaz, .m-ficha, .m-planta, .m-etiqueta, .m-neon, .m-vazio) .contratar {
+  margin-top: auto;
+}
+:is(.m-bilhete, .m-cartaz, .m-ficha, .m-planta, .m-etiqueta, .m-neon, .m-vazio) .miudezas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 26px;
+  margin-top: 30px;
+}
+
+/* cupom de papel térmico */
+.m-recibo .papel {
+  max-width: 620px;
+  margin: auto;
+  padding: 48px 44px 56px;
+  font-family: 'Courier Prime', ui-monospace, 'Courier New', monospace;
+  --dente: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg);
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/18px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/18px 51% repeat-x;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/18px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/18px 51% repeat-x;
+}
+.m-recibo header,
+.m-recibo header h2 {
+  text-align: center;
+}
+.m-recibo .planos {
+  border-block: 2px dashed var(--p-fio);
+}
+.m-recibo .planos li + li {
+  border-top: 2px dashed var(--p-fio);
+}
+.m-recibo .contratar {
+  border-radius: 0;
+  background: none;
+  color: inherit !important;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.m-recibo .contratar.nao {
+  box-shadow: none;
+  text-decoration: none;
+}
+.m-recibo .miudezas {
+  padding: 18px 0;
+}
+.m-recibo .miudezas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 5px 0;
+}
+.m-recibo .miudezas dt {
+  flex: none;
+  max-width: 45%;
+}
+.m-recibo .miudezas dd {
+  text-align: right;
+}
+:is(.m-recibo, .m-fatura) .papel:after {
+  content: '';
+  display: block;
+  height: 64px;
+  margin-top: 14px;
+  background:
+    repeating-linear-gradient(90deg, #17181c 0 3px, #0000 3px 5px, #17181c 5px 6px, #0000 6px 11px),
+    repeating-linear-gradient(90deg, #17181c 0 2px, #0000 2px 17px);
+}
+
+/* fatura de banco */
+.m-fatura .papel {
+  border-top: 16px solid var(--ink);
+}
+.m-fatura .planos {
+  border: 2px solid var(--p-tinta);
+}
+.m-fatura .planos li {
+  padding: 16px 20px;
+}
+.m-fatura .planos li + li {
+  border-top: 2px solid var(--p-tinta);
+}
+.m-fatura .miudezas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 2px solid var(--p-tinta);
+  border-top: 0;
+}
+.m-fatura .miudezas div {
+  padding: 12px 18px 16px;
+}
+.m-fatura .miudezas div + div {
+  border-left: 2px solid var(--p-tinta);
+}
+
+/* bilhetes destacáveis */
+.m-bilhete .papel {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+.m-bilhete .planos li {
+  position: relative;
+  padding: 26px 26px 26px 30px;
+  background: #fffdf6;
+  color: #17181c;
+  --furo: radial-gradient(circle 13px at 50% 50%, #0000 98%, #000);
+  -webkit-mask:
+    radial-gradient(circle 14px at 0 62%, #0000 98%, #000) 0/51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 62%, #0000 98%, #000) 100%/51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 14px at 0 62%, #0000 98%, #000) 0/51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 62%, #0000 98%, #000) 100%/51% 100% no-repeat;
+  min-height: 270px;
+}
+.m-bilhete .planos li:before {
+  content: '';
+  position: absolute;
+  inset: 62% 22px auto;
+  border-top: 3px dotted #17181c55;
+}
+.m-bilhete .preco {
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.m-bilhete .det {
+  max-height: 4.4em;
+}
+
+/* receita e orçamento de consultório */
+.m-receita .papel {
+  max-width: 860px;
+  margin: auto;
+  border-radius: 6px;
+  box-shadow: 12px 12px 0 color-mix(in srgb, var(--ink) 30%, var(--bg));
+}
+.m-receita .papel:before {
+  content: 'Rx';
+  position: absolute;
+  right: 40px;
+  top: 22px;
+  font:
+    italic 700 72px/1 Georgia,
+    serif;
+  color: color-mix(in srgb, #17181c 18%, #fffdf6);
+}
+.m-receita header {
+  padding-right: 110px;
+}
+.m-receita .planos li {
+  border-top: 1px solid var(--p-fio);
+}
+.m-receita .det {
+  font-size: 17px;
+  font-style: italic;
+}
+.m-receita .miudezas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 40px;
+  padding-top: 22px;
+  border-top: 3px solid var(--p-tinta);
+}
+
+/* contrato: cláusulas e carimbo */
+.m-contrato .papel {
+  max-width: 920px;
+  margin: auto;
+  padding: 52px 60px 60px;
+  background: linear-gradient(90deg, #0000 30px, #d9432f66 30px 32px, #0000 32px) #fffef9;
+  counter-reset: cl;
+}
+.m-contrato .planos li {
+  counter-increment: cl;
+  padding-left: 54px;
+  position: relative;
+}
+.m-contrato .planos li:before {
+  content: counter(cl) 'ª';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  font:
+    400 32px/1.1 Georgia,
+    serif;
+}
+.m-contrato .miudezas {
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--p-fio);
+  columns: 2;
+  column-gap: 40px;
+}
+.m-contrato .miudezas div {
+  break-inside: avoid;
+  padding-bottom: 12px;
+}
+.m-contrato .papel:after {
+  content: attr(data-carimbo);
+  position: absolute;
+  right: 36px;
+  top: 34px;
+  padding: 6px 16px;
+  border: 5px solid #d9432f;
+  border-radius: 10px;
+  color: #d9432f;
+  font:
+    800 26px/1.1 'Plus Jakarta Sans',
+    sans-serif;
+  transform: rotate(9deg);
+}
+
+/* cardápio */
+.m-cardapio .papel {
+  max-width: 760px;
+  margin: auto;
+  padding: 64px 72px;
+  background: #f7ead0;
+  outline: 2px solid #123f3c;
+  outline-offset: -16px;
+}
+.m-cardapio .papel header,
+.m-cardapio .papel header h2 {
+  text-align: center;
+}
+.m-cardapio .papel h2 {
+  font-size: 60px;
+}
+.m-cardapio .planos li {
+  padding: 22px 0;
+}
+.m-cardapio h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--nf), serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+.m-cardapio h3:after {
+  content: '';
+  flex: 1;
+  border-bottom: 2px dotted currentColor;
+}
+.m-cardapio .det {
+  font-style: italic;
+}
+.m-cardapio .miudezas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 30px;
+  padding-top: 24px;
+  border-top: 2px solid #123f3c;
+}
+.m-cardapio .miudezas div {
+  display: flex;
+  gap: 8px;
+}
+
+/* tabela de informação nutricional */
+.m-tabela .papel {
+  max-width: 640px;
+  margin: auto;
+  padding: 26px 28px 30px;
+  background: #fff;
+  border: 5px solid #17181c;
+  outline: 14px solid #fff;
+}
+.m-tabela header {
+  padding-bottom: 14px;
+  margin-bottom: 0;
+  border-bottom: 16px solid #17181c;
+}
+.m-tabela .planos li {
+  border-bottom: 2px solid #17181c;
+  padding: 14px 0;
+}
+.m-tabela .planos {
+  border-bottom: 8px solid #17181c;
+}
+.m-tabela .miudezas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 9px 0;
+  border-bottom: 1px solid #17181c;
+}
+.m-tabela .miudezas dt {
+  flex: none;
+  max-width: 45%;
+  opacity: 1;
+}
+.m-tabela .miudezas dd {
+  text-align: right;
+}
+
+/* rótulo de garrafa */
+.m-rotulo .papel {
+  max-width: 720px;
+  margin: auto;
+  padding: 64px 64px 56px;
+  background: #f6ead0;
+  border-radius: 280px 280px 12px 12px;
+  box-shadow:
+    inset 0 0 0 10px #f6ead0,
+    inset 0 0 0 13px var(--bg),
+    inset 0 0 0 19px #f6ead0,
+    inset 0 0 0 20px var(--bg);
+}
+.m-rotulo header,
+.m-rotulo header h2 {
+  text-align: center;
+}
+.m-rotulo header {
+  padding: 46px 40px 0;
+}
+.m-rotulo .planos li {
+  border-top: 1px solid var(--p-fio);
+}
+.m-rotulo .miudezas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 30px;
+  padding-top: 22px;
+  border-top: 3px double var(--p-tinta);
+  text-align: center;
+}
+
+/* cartaz de blocos */
+.m-cartaz .papel {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+.m-cartaz .planos {
+  gap: 0;
+  align-items: end;
+}
+.m-cartaz .planos li {
+  padding: 26px 28px 28px;
+  background: color-mix(in srgb, var(--t) 72%, #fff);
+  color: #17181c;
+  min-height: 260px;
+}
+.m-cartaz .planos li:nth-child(2) {
+  min-height: 320px;
+  background: color-mix(in srgb, var(--t) 88%, #fff);
+}
+.m-cartaz .planos li:nth-child(3) {
+  min-height: 380px;
+  background: #17181c;
+  color: #fff;
+}
+.m-cartaz .planos li:nth-child(3) .contratar {
+  background: #fff;
+  color: #17181c !important;
+}
+.m-cartaz h3 {
+  font-family: var(--nf);
+  font-weight: var(--np);
+  font-size: 30px;
+  letter-spacing: 0;
+}
+
+/* ficha de concessionária */
+.m-ficha .papel {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+.m-ficha .planos {
+  gap: 0;
+}
+.m-ficha .planos li {
+  padding: 4px 28px 8px;
+  border-left: 2px solid var(--ink);
+}
+.m-ficha h3 {
+  font-size: 24px;
+}
+.m-ficha .preco {
+  font-size: 19px;
+}
+:is(.m-ficha, .m-neon, .m-vazio) .contratar {
+  background: var(--ink);
+  color: var(--bg) !important;
+}
+:is(.m-ficha, .m-neon, .m-vazio) .contratar.nao {
+  background: none;
+  color: inherit !important;
+}
+.m-ficha .miudezas {
+  padding: 26px 28px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 20px;
+}
+.m-ficha .miudezas dd {
+  font-size: 19px;
+}
+
+/* planta do apartamento */
+.m-planta .papel {
+  background: #24335a;
+  color: #fff;
+  background-image:
+    linear-gradient(#ffffff14 1px, #0000 1px), linear-gradient(90deg, #ffffff14 1px, #0000 1px);
+  background-size: 24px 24px;
+}
+.m-planta .planos {
+  grid-template-columns: 12fr 9fr 7fr;
+  align-items: end;
+}
+.m-planta .planos li {
+  padding: 22px;
+  border: 8px solid #fff;
+}
+.m-planta .planos li:first-child {
+  min-height: 340px;
+}
+.m-planta .planos li:nth-child(2) {
+  min-height: 290px;
+}
+.m-planta .preco {
+  font-size: 34px;
+  line-height: 1;
+}
+.m-planta .contratar {
+  background: #fff;
+  color: #24335a !important;
+}
+.m-planta .contratar.nao {
+  background: none;
+  color: #fff !important;
+}
+
+/* etiquetas penduradas */
+.m-etiqueta .papel {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+.m-etiqueta .planos {
+  gap: 26px;
+  padding-top: 46px;
+  background: linear-gradient(var(--ink) 0 0) 0 10px/100% 4px no-repeat;
+}
+.m-etiqueta .planos li {
+  position: relative;
+  padding: 62px 26px 26px;
+  background: #fff6dc;
+  color: #17181c;
+  clip-path: polygon(50% 0, 100% 44px, 100% 100%, 0 100%, 0 44px);
+  transform-origin: 50% 0;
+}
+.m-etiqueta .planos li:nth-child(odd) {
+  rotate: -1.6deg;
+}
+.m-etiqueta .planos li:nth-child(2) {
+  rotate: 1.4deg;
+  translate: 0 12px;
+}
+.m-etiqueta .planos li:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.m-etiqueta .preco {
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.m-etiqueta .miudezas {
+  margin-top: 46px;
+}
+
+/* placa de neon da portaria */
+.m-neon .papel {
+  padding: 40px;
+  border-radius: 34px;
+  background: #1b0922;
+  color: #ffd9e6;
+  box-shadow:
+    inset 0 0 0 4px #ff6fa3,
+    inset 0 0 34px #ff6fa355,
+    0 0 44px #ff6fa344;
+}
+.m-neon h2 {
+  color: #ff6fa3;
+  text-shadow: 0 0 18px #ff6fa399;
+}
+.m-neon .planos li {
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 2px #7fb6d8;
+}
+.m-neon .preco {
+  color: #ffd257;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+/* o retiro cobra pelo espaço em branco */
+.m-vazio .papel {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+.m-vazio .planos {
+  gap: 60px;
+  padding: 50px 0;
+}
+.m-vazio .planos li {
+  align-items: center;
+  text-align: center;
+}
+.m-vazio .planos h3 {
+  text-align: center;
+  font-family: var(--nf);
+  font-weight: 400;
+  font-size: 28px;
+}
+.m-vazio .planos li:before {
+  content: '';
+  width: 150px;
+  height: 150px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.m-vazio .planos li:nth-child(2):before {
+  box-shadow: inset 0 0 0 14px var(--ink);
+}
+.m-vazio .planos li:nth-child(3):before {
+  background: var(--ink);
+}
+
+/* ---------- depois do objeto ---------- */
+.serio {
+  margin-top: 40px;
+  padding: 20px 26px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+.notas {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.notas i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.notas .v {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px 56px;
+  align-items: start;
+}
+.sobre summary {
+  padding: 14px 0;
+  border-block: 1px solid var(--fio);
+  font-weight: 700;
+  cursor: pointer;
+}
+.roteiro {
+  display: grid;
+  gap: 14px;
+  padding-top: 18px;
+}
+.roteiro b {
+  display: block;
+  font-size: 14px;
+}
+.onde .cartazes {
+  margin-top: 24px;
+}
+@media (min-width: 769px) {
+  .onde .cartazes a {
+    flex-direction: row;
+    align-items: center;
+  }
+  .onde .cartazes .tela {
+    flex: 0 0 48%;
+  }
+}
+@media (max-width: 768px) {
+  .reclame .slogan {
+    margin: 12px 0 18px;
+  }
+  .palco {
+    margin-inline: -16px;
+    border-radius: 0;
+  }
+  .mesa {
+    padding: 18px 20px 22px;
+  }
+  .papel {
+    padding: 28px 22px;
+  }
+  :is(.m-bilhete, .m-cartaz, .m-ficha, .m-planta, .m-etiqueta, .m-neon, .m-vazio) .planos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.m-bilhete, .m-cartaz, .m-ficha, .m-planta, .m-etiqueta, .m-neon, .m-vazio) .miudezas,
+  .m-fatura .miudezas {
+    grid-template-columns: 1fr 1fr;
+  }
+  .m-fatura .miudezas div:nth-child(3) {
+    border-left: 0;
+  }
+  .m-fatura .miudezas div:nth-child(n + 3) {
+    border-top: 2px solid var(--p-tinta);
+  }
+  .m-recibo .papel {
+    padding: 40px 22px 44px;
+  }
+  :is(.m-recibo, .m-fatura, .m-contrato, .m-receita, .m-cardapio, .m-tabela, .m-rotulo) .planos li {
+    gap: 4px 14px;
+  }
+  :is(.m-recibo, .m-fatura, .m-contrato, .m-receita, .m-cardapio, .m-tabela, .m-rotulo) .det {
+    grid-column: 1/-1;
+  }
+  :is(.m-recibo, .m-fatura, .m-contrato, .m-receita, .m-cardapio, .m-tabela, .m-rotulo) .contratar {
+    grid-column: 1/-1;
+    justify-self: start;
+    margin-top: 6px;
+  }
+  .m-bilhete .planos li {
+    min-height: 236px;
+  }
+  .m-cartaz .planos li:nth-child(n) {
+    min-height: 0;
+  }
+  .m-cartaz .planos li:nth-child(2) {
+    margin-left: 7%;
+  }
+  .m-cartaz .planos li:nth-child(3) {
+    margin-left: 14%;
+  }
+  .m-cartaz .contratar,
+  .m-planta .contratar {
+    margin-top: 8px;
+  }
+  .m-planta .planos li:nth-child(n) {
+    min-height: 0;
+  }
+  .m-planta .planos li:nth-child(2) {
+    margin-right: 14%;
+  }
+  .m-planta .planos li:nth-child(3) {
+    margin-right: 28%;
+  }
+  .m-ficha .planos {
+    gap: 26px;
+  }
+  .m-contrato .papel {
+    padding: 78px 22px 34px 46px;
+    background: linear-gradient(90deg, #0000 26px, #d9432f66 26px 28px, #0000 28px) #fffef9;
+  }
+  .m-contrato .papel:after {
+    top: 22px;
+    right: 22px;
+    font-size: 20px;
+  }
+  .m-contrato .planos li {
+    padding-left: 44px;
+  }
+  .m-contrato .planos li:before {
+    font-size: 26px;
+  }
+  .m-contrato .miudezas {
+    columns: 1;
+  }
+  .m-cardapio .papel {
+    padding: 46px 34px;
+  }
+  .m-rotulo .papel {
+    padding: 60px 34px 40px;
+    border-radius: 190px 190px 10px 10px;
+  }
+  .m-rotulo header {
+    padding: 40px 20px 0;
+  }
+  .m-receita .papel:before {
+    right: 20px;
+    font-size: 50px;
+  }
+  .m-receita header {
+    padding-right: 60px;
+  }
+  .m-receita .papel {
+    box-shadow: 7px 7px 0 color-mix(in srgb, var(--ink) 30%, var(--bg));
+  }
+  .m-tabela .papel {
+    margin-inline: 14px;
+    padding: 20px;
+  }
+  .m-neon .papel {
+    padding: 28px 22px;
+  }
+  .m-vazio .planos {
+    gap: 44px;
+  }
+  .sobre {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 350px) {
+  .oferta .planos li,
+  .m-cardapio .planos h3 {
+    display: block;
+  }
+  .oferta .planos .preco {
+    text-align: left;
+  }
+  .oferta .contratar {
+    margin-top: 10px;
+  }
+}
