@@ -55,6 +55,18 @@ function poePlay(on) {
   $('play').setAttribute('aria-label', on ? 'Pausar' : 'Tocar');
 }
 
+/* no intervalo, o link leva à página do anunciante. A lista só é baixada no primeiro comercial */
+async function poeAnunciante(item) {
+  const a = $('verAnunciante');
+  a.hidden = true;
+  if (!item.ad) return;
+  const { paginaDoComercial } = await import('../dados/anunciantes.js').catch(() => ({}));
+  const pagina = paginaDoComercial?.(item.audio);
+  if (!pagina || Radio.tela.item !== item) return;
+  a.href = pagina;
+  a.hidden = false;
+}
+
 function textoDoComercial(item) {
   if (item.vazio) return '';
   if (item.ad) return 'No ar: intervalo comercial';
@@ -70,6 +82,7 @@ export function pinta(recado = '') {
   /* comercial em áudio: o player do YouTube sai de cena. Em vídeo, ele continua */
   corpo.classList.toggle('intervalo', !!item.ad && !item.clipe);
   corpo.style.setProperty('--forma', t.forma || '16/9');
+  corpo.classList.toggle('amplo', !t.forma || t.forma === '16/9');
   document.querySelector('.deck').classList.toggle('on', tocando);
   if (tocando) $('ligar').hidden = true;
   poePlay(tocando);
@@ -80,6 +93,7 @@ export function pinta(recado = '') {
   if (chave !== itemVisto) {
     itemVisto = chave;
     poeItem(item);
+    poeAnunciante(item);
   } else marca(item);
   pedeRitmo(item);
   pedeRitmo(Radio.proximas[0]);

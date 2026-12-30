@@ -3,7 +3,8 @@
 export const RADIOS = {
   boleto: {
     titulo: 'Boleto Beats: rádio online de lo-fi, R&B e neo soul',
-    descricao: 'Lo-fi, R&B e neo soul para estudar, trabalhar ou ignorar o vencimento. Conheça a Boleto Beats, a Dona Lurdes e os anunciantes que cobram por fora.',
+    descricao:
+      'Lo-fi, R&B e neo soul para estudar, trabalhar ou ignorar o vencimento. Conheça a Boleto Beats, a Dona Lurdes e os anunciantes que cobram por fora.',
     chamada: 'A rádio de lo-fi, R&B e neo soul para quem precisa se concentrar e escolheu relaxar.',
     historia: [
       'A Boleto Beats nasceu numa lotérica que fechou por excesso de sorte alheia. Sobrou um quartinho nos fundos, uma tomada boa e uma pilha de contas que ninguém veio buscar. Dona Lurdes ligou o toca-discos para abafar o telefone e descobriu que cobrança com contrabaixo dói menos.',
@@ -17,17 +18,25 @@ export const RADIOS = {
       'Almoço na frente do computador, com neo soul por cima do barulho do micro-ondas do andar.',
       'O programa mais tenso da casa. A música é calma porque alguém precisava ser.',
     ],
-    locutor: 'Dona Lurdes começou emprestando discos e acabou emprestando dinheiro. Conhece o ouvinte pelo nome, pelo CPF e pela respiração. Fala baixo, chama todo mundo de "meu bem" e anota. Entre uma música e outra ela lê os recados, dá conselho e lembra, sem citar nomes, que hoje é dia dez.',
+    locutor:
+      'Dona Lurdes começou emprestando discos e acabou emprestando dinheiro. Conhece o ouvinte pelo nome, pelo CPF e pela respiração. Fala baixo, chama todo mundo de "meu bem" e anota. Entre uma música e outra ela lê os recados, dá conselho e lembra, sem citar nomes, que hoje é dia dez.',
     frase: 'Pode dormir, meu bem. O juro fica acordado por você.',
     perguntas: [
-      ['Que músicas tocam na Boleto Beats?', 'Lo-fi, R&B e neo soul, de clássicos dos anos 90 a lançamentos recentes, com artistas brasileiros no meio. A lista completa fica no player, em "Todas as músicas".'],
-      ['Serve para estudar?', 'Serve para tentar. O clima é calmo, mas boa parte das músicas tem voz. Para leitura difícil, o silêncio ou uma faixa instrumental costuma atrapalhar menos.'],
+      [
+        'Que músicas tocam na Boleto Beats?',
+        'Lo-fi, R&B e neo soul, de clássicos dos anos 90 a lançamentos recentes, com artistas brasileiros no meio. A lista completa fica no player, em "Todas as músicas".',
+      ],
+      [
+        'Serve para estudar?',
+        'Serve para tentar. O clima é calmo, mas boa parte das músicas tem voz. Para leitura difícil, o silêncio ou uma faixa instrumental costuma atrapalhar menos.',
+      ],
     ],
     blog: ['musica-para-estudar'],
   },
   gratiluz: {
     titulo: 'Gratiluz FM: rádio online de MPB e folk pop',
-    descricao: 'MPB, folk pop e violão de varanda para parecer em paz numa reunião com a câmera fechada. Conheça a Gratiluz FM e a Mestra Clara.',
+    descricao:
+      'MPB, folk pop e violão de varanda para parecer em paz numa reunião com a câmera fechada. Conheça a Gratiluz FM e a Mestra Clara.',
     chamada: 'A rádio de MPB e folk pop que respira fundo antes de cobrar.',
     historia: [
       'A Gratiluz FM foi fundada durante um retiro de silêncio, por duas pessoas que não aguentaram ficar quietas. Uma delas tinha um violão. A outra tinha uma maquininha de cartão. O resto foi alinhamento dos astros.',
@@ -41,17 +50,25 @@ export const RADIOS = {
       'Músicas de pôr do sol para quem ainda deve 214 parcelas da varanda.',
       'Canções quase dormindo. A versão gratuita do sono tem interrupções.',
     ],
-    locutor: 'Mestra Clara fez um curso de fim de semana e voltou com outro nome, outra roupa e o mesmo cartão. Fala devagar porque ouviu dizer que isso transmite confiança. Atende o ouvinte ao vivo e, qualquer que seja o problema, encontra um jeito de a culpa ser do ouvinte.',
+    locutor:
+      'Mestra Clara fez um curso de fim de semana e voltou com outro nome, outra roupa e o mesmo cartão. Fala devagar porque ouviu dizer que isso transmite confiança. Atende o ouvinte ao vivo e, qualquer que seja o problema, encontra um jeito de a culpa ser do ouvinte.',
     frase: 'Não é dívida, meu amor. É uma energia que ainda não foi.',
     perguntas: [
-      ['Que músicas tocam na Gratiluz FM?', 'MPB atual, folk pop nacional e internacional e bastante violão. Nada de som alto: o susto mais forte da casa é uma palma no contratempo.'],
-      ['É uma rádio de meditação?', 'Não. É uma rádio de canções calmas, com letra e refrão. Dá para relaxar, mas ninguém vai pedir para você visualizar uma cachoeira. A Mestra Clara talvez peça.'],
+      [
+        'Que músicas tocam na Gratiluz FM?',
+        'MPB atual, folk pop nacional e internacional e bastante violão. Nada de som alto: o susto mais forte da casa é uma palma no contratempo.',
+      ],
+      [
+        'É uma rádio de meditação?',
+        'Não. É uma rádio de canções calmas, com letra e refrão. Dá para relaxar, mas ninguém vai pedir para você visualizar uma cachoeira. A Mestra Clara talvez peça.',
+      ],
     ],
     blog: ['letra-errada'],
   },
   tetano: {
     titulo: 'Rádio Tétano: rádio online de rock nacional e internacional',
-    descricao: 'Rock nacional, grunge e indie com refrão que todo mundo sabe e instalação elétrica que ninguém fiscalizou. Conheça a Rádio Tétano e o Kid Ferrugem.',
+    descricao:
+      'Rock nacional, grunge e indie com refrão que todo mundo sabe e instalação elétrica que ninguém fiscalizou. Conheça a Rádio Tétano e o Kid Ferrugem.',
     chamada: 'A rádio de rock nacional e internacional transmitida de uma garagem com uma tomada só.',
     historia: [
       'A Rádio Tétano era para ser uma banda. Faltou baterista, faltou ensaio e sobrou amplificador. Kid Ferrugem ligou tudo na mesma extensão, o bairro ficou no escuro e o único aparelho que continuou funcionando foi o transmissor.',
@@ -65,17 +82,22 @@ export const RADIOS = {
       'Rock para o trânsito. O programa cai quando alguém liga o chuveiro no andar de cima.',
       'Kid Ferrugem apresenta a banda do primo. O primo nunca mandou a fita, então toca outra coisa.',
     ],
-    locutor: 'Kid Ferrugem já esteve em três bandas e em dois prontos-socorros, às vezes na mesma noite. Apresenta tudo gritando, porque o fone direito parou em 2011. Tem opinião sobre a formação original de qualquer grupo e uma cicatriz para cada década do rock.',
+    locutor:
+      'Kid Ferrugem já esteve em três bandas e em dois prontos-socorros, às vezes na mesma noite. Apresenta tudo gritando, porque o fone direito parou em 2011. Tem opinião sobre a formação original de qualquer grupo e uma cicatriz para cada década do rock.',
     frase: 'Se está fazendo fumaça, é porque está ligado.',
     perguntas: [
-      ['Que músicas tocam na Rádio Tétano?', 'Rock nacional e internacional: grunge, indie, alternativo e hard rock, principalmente dos anos 90 para cá. Rock dos anos 50 e 60 mora na Rádio Naftalina.'],
+      [
+        'Que músicas tocam na Rádio Tétano?',
+        'Rock nacional e internacional: grunge, indie, alternativo e hard rock, principalmente dos anos 90 para cá. Rock dos anos 50 e 60 mora na Rádio Naftalina.',
+      ],
       ['A banda vai voltar?', 'Vai. O baixista só está resolvendo umas coisas. É o que se diz desde 2009.'],
     ],
     blog: ['letra-errada', 'bpm-da-faxina'],
   },
   marginal: {
     titulo: 'Marginal FM: rádio online de eletrônica, house e synthpop',
-    descricao: 'House, synthpop e eletrônica para dirigir à noite sem destino e sem vaga. Conheça a Marginal FM, o Otávio Neblina e o famoso Sedã Ego.',
+    descricao:
+      'House, synthpop e eletrônica para dirigir à noite sem destino e sem vaga. Conheça a Marginal FM, o Otávio Neblina e o famoso Sedã Ego.',
     chamada: 'A rádio de eletrônica e synthpop para quem dirige à noite porque estacionar custa caro.',
     historia: [
       'A Marginal FM ocupa uma cabine de pedágio que foi desativada e esqueceram de avisar. Os carros continuaram parando. Otávio Neblina, que passava por ali, começou a devolver o troco em sintetizador.',
@@ -89,17 +111,25 @@ export const RADIOS = {
       'Synthpop triste. Aceita dinheiro trocado e confissões curtas.',
       'As últimas da noite, com luz branca, coxinha de anteontem e o mar a cinco horas dali.',
     ],
-    locutor: 'Otávio Neblina foi manobrista de um restaurante onde nunca comeu. Dirigiu os melhores carros da cidade, sempre por quarenta metros. Fala como quem está encostado num poste e deixa pausas longas, em parte por estilo e em parte porque está olhando a placa.',
+    locutor:
+      'Otávio Neblina foi manobrista de um restaurante onde nunca comeu. Dirigiu os melhores carros da cidade, sempre por quarenta metros. Fala como quem está encostado num poste e deixa pausas longas, em parte por estilo e em parte porque está olhando a placa.',
     frase: 'A cidade é linda, vista de um carro que não é seu.',
     perguntas: [
-      ['Que músicas tocam na Marginal FM?', 'Eletrônica, house e synthpop, dos anos 80 até hoje. Se tem sintetizador e vontade de olhar pela janela, passa por aqui.'],
-      ['É boa para dirigir?', 'É a proposta. Escolha a rádio antes de sair e deixe o celular quieto no caminho. O Otávio agradece e o para-choque também.'],
+      [
+        'Que músicas tocam na Marginal FM?',
+        'Eletrônica, house e synthpop, dos anos 80 até hoje. Se tem sintetizador e vontade de olhar pela janela, passa por aqui.',
+      ],
+      [
+        'É boa para dirigir?',
+        'É a proposta. Escolha a rádio antes de sair e deixe o celular quieto no caminho. O Otávio agradece e o para-choque também.',
+      ],
     ],
     blog: ['musica-para-dirigir-a-noite'],
   },
   corre: {
     titulo: 'Corre FM: rádio online de rap nacional e hip-hop',
-    descricao: 'Rap nacional e hip-hop para quem tem três empregos e nenhum décimo terceiro. Conheça a Corre FM, o MC Planilha e os anunciantes do corre.',
+    descricao:
+      'Rap nacional e hip-hop para quem tem três empregos e nenhum décimo terceiro. Conheça a Corre FM, o MC Planilha e os anunciantes do corre.',
     chamada: 'A rádio de rap nacional e hip-hop que acorda antes do despertador e recebe depois do prazo.',
     historia: [
       'A Corre FM foi ao ar pela primeira vez no último banco de um ônibus, do lado que bate sol. MC Planilha tinha uma caixa de som, quarenta minutos de trajeto e uma apresentação para terminar. Rimou os slides. Foi promovido e continuou ganhando a mesma coisa.',
@@ -113,17 +143,25 @@ export const RADIOS = {
       'Do ônibus para o trem e do trem para outro ônibus. Um clássico por conexão.',
       'O expediente acabou às seis. Este programa é para quem ficou "só para terminar uma coisinha".',
     ],
-    locutor: 'MC Planilha rima prazo com cansaço e fecha a conta com fórmula. É cantor, produtor, entregador e o próprio departamento financeiro, que está em greve. Termina cada bloco com uma meta e começa o seguinte explicando por que ela mudou.',
+    locutor:
+      'MC Planilha rima prazo com cansaço e fecha a conta com fórmula. É cantor, produtor, entregador e o próprio departamento financeiro, que está em greve. Termina cada bloco com uma meta e começa o seguinte explicando por que ela mudou.',
     frase: 'Trabalhe com o que ama e nunca mais ame nada.',
     perguntas: [
-      ['Que músicas tocam na Corre FM?', 'Rap nacional e hip-hop internacional, dos fundadores à geração atual. Tem clássico de festa e tem letra para ouvir quieto.'],
-      ['Tem palavrão?', 'Algumas letras têm linguagem forte, como é comum no gênero. Se tiver criança por perto, a Gratiluz FM resolve.'],
+      [
+        'Que músicas tocam na Corre FM?',
+        'Rap nacional e hip-hop internacional, dos fundadores à geração atual. Tem clássico de festa e tem letra para ouvir quieto.',
+      ],
+      [
+        'Tem palavrão?',
+        'Algumas letras têm linguagem forte, como é comum no gênero. Se tiver criança por perto, a Gratiluz FM resolve.',
+      ],
     ],
     blog: ['bpm-da-faxina'],
   },
   suvaco: {
     titulo: 'Suvaco Soul: rádio online de soul, funk e disco music',
-    descricao: 'Soul, funk clássico e disco para suar com dignidade na pista ou na faxina. Conheça a Suvaco Soul e o Toninho Poliéster.',
+    descricao:
+      'Soul, funk clássico e disco para suar com dignidade na pista ou na faxina. Conheça a Suvaco Soul e o Toninho Poliéster.',
     chamada: 'A rádio de soul, funk e disco para quem levanta os dois braços sem pensar nas consequências.',
     historia: [
       'A Suvaco Soul funciona no salão de festas de um condomínio, reservado no nome de um morador que faleceu em 1998. Como ele nunca cancelou, o síndico não pode fazer nada. É a festa mais longa registrada em ata.',
@@ -137,17 +175,25 @@ export const RADIOS = {
       'O auge da noite. Não levante os dois braços perto do ventilador que não existe.',
       'As lentas do fim, para dançar abraçado com quem sobrou.',
     ],
-    locutor: 'Toninho Poliéster tem uma camisa, um bigode e uma certeza. Dança enquanto fala, então a voz vai e volta do microfone. Já ganhou um concurso em 1979 e conta a história com um passo novo a cada vez. O joelho nega a versão oficial.',
+    locutor:
+      'Toninho Poliéster tem uma camisa, um bigode e uma certeza. Dança enquanto fala, então a voz vai e volta do microfone. Já ganhou um concurso em 1979 e conta a história com um passo novo a cada vez. O joelho nega a versão oficial.',
     frase: 'Suor não é problema, é figurino.',
     perguntas: [
-      ['Que músicas tocam na Suvaco Soul?', 'Soul, funk clássico e disco, com samba-rock e suingue brasileiro. Funk carioca é outra festa, igualmente respeitada.'],
-      ['Serve para festa?', 'Serve. A programação é contínua e quase tudo ali foi gravado para alguém dançar. A rádio não cobre danos ao rodapé.'],
+      [
+        'Que músicas tocam na Suvaco Soul?',
+        'Soul, funk clássico e disco, com samba-rock e suingue brasileiro. Funk carioca é outra festa, igualmente respeitada.',
+      ],
+      [
+        'Serve para festa?',
+        'Serve. A programação é contínua e quase tudo ali foi gravado para alguém dançar. A rádio não cobre danos ao rodapé.',
+      ],
     ],
     blog: ['bpm-da-faxina'],
   },
   couvert: {
     titulo: 'Couvert FM: rádio online de jazz e bossa nova',
-    descricao: 'Jazz e bossa nova para jantar, ler ou fingir que entende de vinho. Conheça a Couvert FM, o Maître Anselmo e o Restaurante Pretexto.',
+    descricao:
+      'Jazz e bossa nova para jantar, ler ou fingir que entende de vinho. Conheça a Couvert FM, o Maître Anselmo e o Restaurante Pretexto.',
     chamada: 'A rádio de jazz e bossa nova que ninguém pediu e já veio na conta.',
     historia: [
       'A Couvert FM transmite da mesa do canto de um restaurante, aquela ao lado da porta do banheiro. O dono contratou um trio para tocar de graça em troca de divulgação. O trio foi embora. Ficou o microfone, ficou o Anselmo e ficou a taxa.',
@@ -161,17 +207,22 @@ export const RADIOS = {
       'Jantar sozinho com boa companhia. A segunda cadeira guarda o casaco.',
       'O último solo da noite, sem hora para acabar. O garçom já virou as outras cadeiras.',
     ],
-    locutor: 'Maître Anselmo serve mesas para sustentar as próprias opiniões. Sabe o ano de cada gravação, o nome do contrabaixista e o que o senhor deveria ter pedido. Corrige a pronúncia do ouvinte pelo rádio, sem ouvi-lo, e quase sempre acerta.',
+    locutor:
+      'Maître Anselmo serve mesas para sustentar as próprias opiniões. Sabe o ano de cada gravação, o nome do contrabaixista e o que o senhor deveria ter pedido. Corrige a pronúncia do ouvinte pelo rádio, sem ouvi-lo, e quase sempre acerta.',
     frase: 'O solo não é longo. O senhor é que está com fome.',
     perguntas: [
-      ['Que músicas tocam na Couvert FM?', 'Jazz, standards e bossa nova, com vozes e instrumentais. Tem Brasil e Estados Unidos em proporções que o Anselmo defende com o dedo levantado.'],
+      [
+        'Que músicas tocam na Couvert FM?',
+        'Jazz, standards e bossa nova, com vozes e instrumentais. Tem Brasil e Estados Unidos em proporções que o Anselmo defende com o dedo levantado.',
+      ],
       ['Preciso entender de jazz?', 'Não. Metade da audiência só acha bonito e a outra metade finge melhor.'],
     ],
     blog: ['bossa-nova-ou-jazz'],
   },
   naftalina: {
     titulo: 'Rádio Naftalina: rock dos anos 50 e 60 online',
-    descricao: 'Rock and roll, surf rock e jovem guarda dos anos 50 e 60, guardados com bolinha de naftalina. Conheça a rádio e o Comendador Astolfo.',
+    descricao:
+      'Rock and roll, surf rock e jovem guarda dos anos 50 e 60, guardados com bolinha de naftalina. Conheça a rádio e o Comendador Astolfo.',
     chamada: 'A rádio de rock dos anos 50 e 60, conservada no escuro e em perfeito estado de topete.',
     historia: [
       'A Rádio Naftalina fica no sótão de um casarão tombado. Tombou mesmo, em 1994, mas o sótão ficou no lugar por teimosia. Lá dentro havia um transmissor, um baú de discos e o Comendador Astolfo, que ninguém lembra de ter contratado.',
@@ -185,10 +236,14 @@ export const RADIOS = {
       'Sessão da tarde com refrão fácil, sem consoantes difíceis.',
       'O grande baile, até as nove e meia, que ninguém aqui é irresponsável.',
     ],
-    locutor: 'O Comendador Astolfo é locutor desde o rádio de galena e faleceu em 1938, detalhe que a direção prefere não comentar. Usa colarinho engomado, chama guitarra de "bandolim nervoso" e anuncia cada sucesso como se fosse uma notícia de guerra.',
+    locutor:
+      'O Comendador Astolfo é locutor desde o rádio de galena e faleceu em 1938, detalhe que a direção prefere não comentar. Usa colarinho engomado, chama guitarra de "bandolim nervoso" e anuncia cada sucesso como se fosse uma notícia de guerra.',
     frase: 'No meu tempo, meu jovem, o escândalo tinha hora para acabar.',
     perguntas: [
-      ['Que músicas tocam na Rádio Naftalina?', 'Rock dos anos 50 e 60: rock and roll, surf rock, invasão britânica, soul daquela época e jovem guarda.'],
+      [
+        'Que músicas tocam na Rádio Naftalina?',
+        'Rock dos anos 50 e 60: rock and roll, surf rock, invasão britânica, soul daquela época e jovem guarda.',
+      ],
       ['O locutor está morto?', 'Tecnicamente. Mas é pontual, não pede aumento e nunca faltou.'],
     ],
     blog: ['quadril-proibido-de-elvis'],

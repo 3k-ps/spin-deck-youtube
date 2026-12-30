@@ -13,6 +13,8 @@ document
 
 export function poeEstacao(e) {
   $('iname').textContent = e.name;
+  /* em outra aba: sair daqui pararia a música */
+  $('verPagina').href = `radios/${e.slug}/`;
   $('ifreq').textContent = e.f;
   $('islogan').textContent = e.slogan;
   $('idesc').textContent = e.desc;

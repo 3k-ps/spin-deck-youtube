@@ -1,5 +1,6 @@
 /* As músicas de cada rádio ficam em dados/musicas/<id>.json e são baixadas só quando fazem falta: primeiro a da rádio
    que vai tocar; as outras, com o aparelho livre, para a troca de estação ser imediata. */
+import { CONFIG } from '../config.js';
 import { ESTACOES } from '../dados/estacoes.js';
 import { Programacao } from './programacao.js';
 
@@ -20,7 +21,7 @@ const comercial = ([audio, artista, duracao, video]) => ({
 const musica = (m, n, radio) => ({ ...m, n, radio, chave: m.clipe.id });
 
 async function baixa(estacao) {
-  const r = await fetch(`dados/musicas/${estacao.id}.json`);
+  const r = await fetch(`dados/musicas/${estacao.id}.json?v=${CONFIG.versao}`);
   if (!r.ok) throw new Error(`músicas de ${estacao.id}: ${r.status}`);
   const { musicas } = await r.json();
   const p = new Programacao(

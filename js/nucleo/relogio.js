@@ -7,14 +7,15 @@ const AMOSTRAS = 5;
 const VALIDADE = 10 * 60 * 1000;
 let desvio = 0;
 let medido = 0;
+let adiantado = 0;
 
-export const hora = () => Date.now() + desvio;
+export const hora = () => Date.now() + desvio + adiantado;
 export const desvioDoRelogio = () => desvio;
 export const relogioVencido = () => Date.now() - medido > VALIDADE;
 
 /* só para o Lab: adianta o ao vivo inteiro */
 export const adiantaRelogio = (ms) => {
-  desvio += ms;
+  adiantado += ms;
 };
 
 /* devolve quantos ms o relógio da rádio mudou */

@@ -1,1 +1,1 @@
-{ "name": "spin-deck-youtube", "private": true, "type": "module", "scripts": { "acervo": "node ferramentas/acervo.mjs", "versao": "node ferramentas/versao.mjs", "test": "node --test testes/" } }
+{ "name": "spin-deck-youtube", "private": true, "type": "module", "scripts": { "acervo": "node ferramentas/acervo.mjs", "versao": "node ferramentas/versao.mjs", "test": "node --test testes/dados.test.mjs" } }

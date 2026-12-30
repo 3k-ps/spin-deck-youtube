@@ -1,11 +1,11 @@
 /* Gerado por ferramentas/acervo.mjs a partir de dados/musicas. Não edite à mão. */
 export const ACERVO = {
-  boleto: { musicas: 125, segundos: 29391 },
-  gratiluz: { musicas: 127, segundos: 29262 },
-  tetano: { musicas: 122, segundos: 29263 },
-  marginal: { musicas: 118, segundos: 29348 },
-  corre: { musicas: 118, segundos: 29153 },
-  suvaco: { musicas: 114, segundos: 29263 },
-  couvert: { musicas: 114, segundos: 29110 },
-  naftalina: { musicas: 168, segundos: 29187 },
+  boleto: { musicas: 192, segundos: 43463 },
+  gratiluz: { musicas: 193, segundos: 43376 },
+  tetano: { musicas: 187, segundos: 43600 },
+  marginal: { musicas: 180, segundos: 43716 },
+  corre: { musicas: 187, segundos: 43529 },
+  suvaco: { musicas: 187, segundos: 43545 },
+  couvert: { musicas: 194, segundos: 43489 },
+  naftalina: { musicas: 250, segundos: 43507 },
 };

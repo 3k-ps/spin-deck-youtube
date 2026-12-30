@@ -318,7 +318,7 @@ function trocaVersao() {
 }
 
 function confereVersao(agora) {
-  if (!item || !ehVideo(item) || escondida() || flutua) return;
+  if (!Video.pronto || !item || !ehVideo(item) || escondida() || flutua) return;
   if (codigo(item) === Video.codigo) return;
   if (trocando && agora - trocando < 14000) return;
   /* com um anúncio na tela, trocar de vídeo traria outro: espera a música começar */
