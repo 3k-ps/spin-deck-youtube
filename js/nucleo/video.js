@@ -3,6 +3,8 @@
    Regras do YouTube: player oficial, pelo menos 200 × 200 px, à vista, sem nada por cima e com os anúncios dele intocados.
    No computador há um segundo player, de reserva: ele fica guardado e parado enquanto carrega a música seguinte, e os dois trocam
    de lugar quando ela entra. Só o que está à vista toca. No celular é um só, porque o aparelho pode exigir um toque em cada player. */
+import { CONFIG } from '../config.js';
+
 export const Video = (() => {
   const DUPLO = matchMedia('(pointer:fine)').matches;
   let caixa = null,
@@ -51,6 +53,9 @@ export const Video = (() => {
               passos: 0,
               anuncio: false,
               viu: false,
+              avisou: 0,
+              pediu: 0,
+              salto: null,
             },
             alvo = document.createElement('div'),
             t = setTimeout(() => {
@@ -66,11 +71,10 @@ export const Video = (() => {
           };
           const x = new YT.Player(alvo, {
             width: '100%',
-            height:
-              '100%' /* no celular os controles do YouTube ficam à mostra: é pela tela cheia que o aparelho abre a janelinha flutuante */,
+            height: '100%',
             playerVars: {
               playsinline: 1,
-              controls: DUPLO ? 0 : 1,
+              controls: !DUPLO && CONFIG.player.controlesNoCelular ? 1 : 0,
               disablekb: 1,
               rel: 0,
               origin: location.origin,
@@ -91,7 +95,7 @@ export const Video = (() => {
       Se um dia ele sumir, a rádio ainda percebe o travamento pelo relógio do vídeo */
               onAdStateChange(e) {
                 const x = e.data;
-                v.mexeu = Date.now();
+                v.mexeu = v.avisou = Date.now();
                 v.anuncio = x === 1 || x === 2 || x === 3;
                 if (v.anuncio) v.viu = true;
                 diz('anuncio', x);
@@ -116,11 +120,18 @@ export const Video = (() => {
     v.p.setVolume(Math.round(vol * 100 * (v === a ? baixa : 1)));
     mudo ? v.p.mute() : v.p.unMute();
   };
+  function pula(v, s) {
+    v.pediu = Date.now();
+    v.salto = null;
+    v.p.seekTo(s, true);
+  }
   const perto = (v, novo, s, d) => !!v && v.pronta === novo && Math.abs(v.inicio - s) < d;
   const zera = (v) => {
     v.cru = -1;
     v.mexeu = v.passos = 0;
     v.anuncio = v.viu = false;
+    v.pediu = Date.now();
+    v.salto = null;
     if (baixa < 1) {
       baixa = 1;
       poeVolume(v);
@@ -190,7 +201,7 @@ export const Video = (() => {
       }
       /* a mesma música só muda de ponto: abrir de novo traria outro anúncio do YouTube */
       if (novo === a.id && a.comecou && a.estado !== 0) {
-        if (Math.abs(a.p.getCurrentTime() - s) > 2) a.p.seekTo(s, true);
+        if (Math.abs(a.p.getCurrentTime() - s) > 2) pula(a, s);
         a.p.playVideo();
         return;
       }
@@ -282,7 +293,7 @@ export const Video = (() => {
       v.p.pauseVideo();
       setTimeout(() => {
         if (n !== vez || v !== a || v.id !== id) return;
-        if (v.comecou || v.viu) v.p.seekTo(s, true);
+        if (v.comecou || v.viu) pula(v, s);
         v.p.playVideo();
       }, 250);
     },
@@ -294,7 +305,7 @@ export const Video = (() => {
     vai(s) {
       if (a) {
         a.inicio = Math.min(a.inicio, s);
-        a.p.seekTo(s, true);
+        pula(a, s);
       }
     },
     volume(v, m) {
@@ -319,6 +330,10 @@ export const Video = (() => {
         ja = Date.now();
       if (t !== a.cru) {
         const d = a.cru < 0 ? -1 : t - a.cru;
+        const passou = (ja - a.mexeu) / 1000;
+        /* o tempo pulou sem a rádio pedir: alguém mexeu no player. Guarda onde a música deveria estar */
+        if (a.comecou && a.cru >= 0 && a.mexeu && ja - a.pediu > 3000 && (d < -2 || d > passou + 3))
+          a.salto ||= { em: ja, de: a.cru + Math.min(passou, 2) };
         a.cru = t;
         if (d > 0 && d < 2) {
           a.mexeu = ja;
@@ -331,6 +346,19 @@ export const Video = (() => {
         return false;
       }
       return t - a.base > 0.2 && ja - a.mexeu < 1300 && t >= a.inicio - 2;
+    },
+    /* O ponto em que a música deveria estar, se alguém mexeu no tempo pelo player; senão, -1. Espera um instante para não
+       confundir com o relógio de um anúncio, que também faz o tempo pular */
+    saltou() {
+      const ja = Date.now();
+      if (!a?.salto) return -1;
+      if (a.anuncio || ja - a.avisou < 3000) a.salto = null;
+      if (!a.salto) return -1;
+      /* perto do fim não dá para esperar: a música acabaria */
+      if (ja - a.salto.em < 600 && a.p.getDuration() - a.cru > 3) return -1;
+      const s = a.salto.de + (ja - a.salto.em) / 1000;
+      a.salto = null;
+      return s;
     },
     /* última vez que qualquer coisa andou no player, anúncio incluído */
     get mexeu() {

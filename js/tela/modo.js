@@ -1,33 +1,26 @@
-/* Vitrola, vídeo e karaokê.
-   O player do YouTube é um só. Na vitrola ele fica pequeno, no lugar da capa do disco; no vídeo, toma o palco.
-   O karaokê ainda é só um convite: abre um recado abaixo do player e não mexe na música. */
+/* Vitrola, vídeo e karaokê: três cenas para a mesma música.
+   O player do YouTube é um só. Na vitrola ele fica no lugar da capa do disco; no vídeo, toma o palco. O karaokê ainda é
+   só um convite: uma TV com o recado, com o player ao lado. Entrar nele não mexe na música. */
 import { Radio } from '../nucleo/radio.js';
-import { $, surge } from './dom.js';
+import { $ } from './dom.js';
 
-let video = false;
+const CENAS = ['vitrola', 'video', 'karaoke'];
+const BOTOES = { vitrola: 'mAudio', video: 'mVideo', karaoke: 'mKaraoke' };
+let cena = 'vitrola';
 
-function modo(sim) {
-  convite(false);
-  if (sim === video) return;
-  video = sim;
-  document.body.classList.toggle('video', sim);
-  $('mVideo').setAttribute('aria-pressed', sim);
-  $('mAudio').setAttribute('aria-pressed', !sim);
-  Radio.modo(!sim);
+function mostra(nova) {
+  if (nova === cena) return;
+  cena = nova;
+  for (const c of CENAS) $(BOTOES[c]).setAttribute('aria-pressed', c === cena);
+  document.body.classList.toggle('video', cena === 'video');
+  document.body.classList.toggle('karaoke', cena === 'karaoke');
+  $('karaoke').hidden = cena !== 'karaoke';
+  if (cena !== 'karaoke') Radio.modo(cena === 'vitrola');
 }
 
-function convite(abre) {
-  if ($('karaoke').hidden === !abre) return;
-  $('karaoke').hidden = !abre;
-  $('mKaraoke').setAttribute('aria-expanded', abre);
-  if (abre) surge($('karaoke'), 12);
-}
+for (const c of CENAS) $(BOTOES[c]).onclick = () => mostra(c);
 
-$('mVideo').onclick = () => modo(true);
-$('mAudio').onclick = () => modo(false);
-$('mKaraoke').onclick = () => convite($('karaoke').hidden);
-
-/* com o dedo: arrastar para a esquerda traz o vídeo, e para a direita traz a vitrola de volta, na ordem dos botões */
+/* com o dedo: arrastar para a esquerda traz a próxima cena, e para a direita a anterior, na ordem dos botões */
 const palco = document.querySelector('.palco');
 let toque = null;
 palco.onpointerdown = (e) => {
@@ -38,7 +31,9 @@ palco.onpointerup = (e) => {
   const x = e.clientX - toque.x;
   const y = e.clientY - toque.y;
   toque = null;
-  if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) modo(x < 0);
+  if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+  const vizinha = CENAS[CENAS.indexOf(cena) + (x < 0 ? 1 : -1)];
+  if (vizinha) mostra(vizinha);
 };
 palco.onpointercancel = () => {
   toque = null;

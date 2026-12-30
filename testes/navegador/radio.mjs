@@ -101,7 +101,10 @@ const comDuasVersoes = (p) =>
     const { Radio } = spinDeck;
     for (let i = 0; i < 60; i++) {
       const t = Radio.tela;
-      if (t.item.capa && t.item.duracao - t.tempo > 60 && Radio.lab.resumo.atraso > -5) return true;
+      if (t.item.capa && t.item.duracao - t.tempo > 60) {
+        Radio.lab.noPonto();
+        return true;
+      }
       Radio.lab.fim();
       Radio.proxima();
       await new Promise((ok) => setTimeout(ok, 60));
@@ -168,10 +171,33 @@ const TESTES = {
     await p.click('#mKaraoke');
     await p.waitForTimeout(1200);
     const ok = await p.evaluate(
-      (n) => !document.querySelector('#karaoke').hidden && LOG.length === n && spinDeck.Radio.tela.tocando,
+      (n) =>
+        document.querySelector('.tv').offsetHeight > 0 && LOG.length === n && spinDeck.Radio.tela.tocando,
       antes,
     );
     return [ok, p];
+  },
+  async 'mexer no tempo volta ao ao vivo'(t) {
+    const p = await abre(t);
+    await comDuasVersoes(p);
+    await ate(p, noArComVersao('capa'), 8000);
+    await p.waitForTimeout(3500);
+    const abertos = await p.evaluate(() => LOG.filter((x) => x.startsWith('abre')).length);
+    const ruins = [];
+    /* o fim do vídeo por último: ali a volta não pode esperar */
+    for (const quanto of ['10', '-10', '-10', 'DURACAO[P.id] - P.t - 2']) {
+      await p.evaluate((q) => {
+        P.t += eval(q);
+        P.info(P.t);
+      }, quanto);
+      await p.waitForTimeout(2200);
+      const atraso = await p.evaluate(() => spinDeck.Radio.lab.resumo.atraso);
+      if (Math.abs(atraso) > 2) ruins.push(`${quanto}: ${atraso.toFixed(1)}s`);
+      await p.waitForTimeout(2200);
+    }
+    const reabriu = (await p.evaluate(() => LOG.filter((x) => x.startsWith('abre')).length)) - abertos;
+    const voltas = await p.evaluate(() => spinDeck.Radio.lab.diario.split('mexeram no tempo').length - 1);
+    return [!ruins.length && !reabriu && voltas >= 3, p, [ruins, reabriu, voltas]];
   },
   async 'página escondida no fim da música'(t) {
     const p = await abre(t);
@@ -240,6 +266,9 @@ const TESTES = {
     await confere('vitrola');
     await p.click('#mVideo');
     await confere('vídeo');
+    await p.click('#mKaraoke');
+    await confere('karaokê');
+    await p.click('#mVideo');
     await p.evaluate(() => scrollTo(0, 1500));
     await confere('rolado');
     await p.evaluate(() => scrollTo(0, 0));

@@ -350,6 +350,27 @@ function comecou(agora) {
   anota('começou', d.toFixed(1) + 's depois,', atraso().toFixed(1) + 's atrás do ao vivo');
 }
 
+/* leva a música a outro ponto com o som em zero; ele sobe quando ela volta a andar */
+function acertaEm(s, agora) {
+  acertou = agora;
+  calado = true;
+  Video.suaviza(0);
+  Video.vai(s);
+}
+
+/* mexeram no tempo da música pelo player, como nos botões de 10 segundos do YouTube: a rádio é ao vivo, então volta */
+function desfazPulo(agora) {
+  const s = Video.saltou();
+  if (s < 0) return false;
+  const vivo = noAoVivo();
+  /* na tela cheia a música pode estar adiantada de propósito: ali volta para onde estava */
+  const alvo = semAudio() || vivo < 0 ? s : vivo;
+  if (Math.abs(alvo - Video.tempo) < 2) return false;
+  anota('mexeram no tempo, volta para', alvo.toFixed(0) + 's');
+  acertaEm(Math.min(alvo + 0.3, item.duracao - 3), agora);
+  return true;
+}
+
 /* chamada várias vezes por segundo enquanto há um vídeo no ar */
 function acompanha() {
   if (!tocando() || !item || !ehVideo(item)) return;
@@ -374,6 +395,7 @@ function acompanha() {
     anuncio = false;
     avisaTela();
   }
+  if (naGrade() && !escondida() && desfazPulo(agora)) return;
   const falta = Video.duracao - Video.tempo;
   /* sai antes do último segundo, para a tela de recomendações do YouTube não aparecer */
   if (Video.duracao > 30 && falta < CONFIG.player.segundosAntesDoFim) {
@@ -397,11 +419,8 @@ function acompanha() {
       aoPonto();
       return;
     }
-    acertou = agora;
-    calado = true;
     anota('acerta o ao vivo, estava', d.toFixed(1) + 's atrás');
-    Video.suaviza(0);
-    Video.vai(noAoVivo() + 0.3);
+    acertaEm(noAoVivo() + 0.3, agora);
     return;
   }
   if (calado) {
@@ -713,6 +732,9 @@ export const Radio = {
     return true;
   },
 
+  /* a tela cheia aberta pela página; a do próprio player avisa sozinha */
+  cheia: (sim) => OUVE.cheia(sim),
+
   volume(v, m) {
     vol = v;
     mudo = m;
@@ -792,6 +814,10 @@ export const Radio = {
       if (!avulsa) adiantaRelogio(Math.max(0, f - t.tempo) * 1000);
       if (ehVideo(item)) Video.vai(f);
       else som.currentTime = f;
+    },
+    /* se a música está na frente do ao vivo, adianta o relógio até ela */
+    noPonto() {
+      adiantaRelogio(Math.max(0, -atraso()) * 1000);
     },
     falha: falhou,
     get resumo() {

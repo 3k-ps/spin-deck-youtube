@@ -614,6 +614,7 @@ footer {
 .rmenu li a {
   display: inline-flex;
   align-items: center;
+  text-decoration: none;
 }
 .rmenu li a,
 .rmenu li button,

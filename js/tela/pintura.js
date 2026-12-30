@@ -14,7 +14,7 @@ import { desenhaOnda } from './onda.js';
 import { leRitmo, media, pedeRitmo } from './ritmo.js';
 import { poeRecados } from './recados.js';
 import { poeRodape } from './rodape.js';
-import { poeTelao } from './telao.js';
+import { mostraTelaCheia, poeTelao } from './telao.js';
 import { atualizaDisco } from './vitrola.js';
 import { poeVoto } from './voto.js';
 
@@ -26,7 +26,8 @@ function poeRadio(k) {
   const e = estacao();
   radioVista = k;
   miraNa(k);
-  e.espectro.forEach((c, i) => $('wave').style.setProperty('--e' + (i + 1), c));
+  for (const id of ['wave', 'karaoke'])
+    e.espectro.forEach((c, i) => $(id).style.setProperty('--e' + (i + 1), c));
   $('cdisc').innerHTML = logo(e);
   $('console').style.setProperty('--cor', e.cor);
   $('tracks').style.setProperty('--cor', e.cor);
@@ -83,7 +84,6 @@ export function pinta(recado = '') {
   corpo.classList.toggle('intervalo', !!item.ad && !item.clipe);
   corpo.style.setProperty('--forma', t.forma || '16/9');
   corpo.classList.toggle('amplo', !t.forma || t.forma === '16/9');
-  document.querySelector('.deck').classList.toggle('on', tocando);
   if (tocando) $('ligar').hidden = true;
   poePlay(tocando);
 
@@ -102,6 +102,7 @@ export function pinta(recado = '') {
   $('note').textContent = recado;
   $('espera').hidden = !t.anuncio;
   $('verYT').hidden = !t.link;
+  mostraTelaCheia(tocando && !!item.clipe);
   if (t.link) $('verYT').href = t.link;
   $('inext').textContent = textoDoComercial(item);
 }

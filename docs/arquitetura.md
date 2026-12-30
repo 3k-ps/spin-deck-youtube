@@ -18,7 +18,8 @@
 - **Quando o player para sozinho,** a rádio dá pause e play, depois abre o vídeo de novo e, em último caso, passa para a próxima música. Enquanto um anúncio anda, nada é mexido.
 - **Com a aba escondida no computador,** quem mantém a conferência em dia é um worker (`nucleo/pulso.js`), porque os temporizadores da página ficam lentos.
 - **A música sai 1,2 s antes do fim do vídeo,** para a tela de recomendações do YouTube não aparecer.
-- **Medidas do YouTube no celular:** abaixo de 240 px de largura some o botão de tela cheia (de onde sai a janelinha flutuante); abaixo de 320 px some o de configurações. Por isso a Vitrola tem 244 px e o Vídeo, 318 px.
+- **O player não mostra os controles do YouTube,** porque a barra de tempo tira a música do ao vivo. No celular restam os botões de voltar e avançar 10 segundos, que o YouTube não deixa esconder: quando alguém usa, `desfazPulo` leva a música de volta ao ponto. `controlesNoCelular`, em `js/config.js`, traz os controles de volta.
+- **Medidas do YouTube no celular, com os controles à mostra:** abaixo de 240 px de largura some o botão de tela cheia (de onde sai a janelinha flutuante); abaixo de 320 px some o de configurações.
 
 ## Quando algo der errado
 

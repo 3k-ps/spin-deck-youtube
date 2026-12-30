@@ -1,7 +1,7 @@
 /* Ajustes gerais da rádio. O que muda o comportamento do site fica aqui, e não espalhado pelo código. */
 export const CONFIG = {
   /* aparece no registro do player (#lab) */
-  versao: '19',
+  versao: '20',
 
   programacao: {
     /* quantas músicas tocam entre um comercial e outro */
@@ -15,6 +15,9 @@ export const CONFIG = {
 
   player: {
     volumeInicial: 0.3,
+    /* Os controles do próprio YouTube. Ficam escondidos porque a barra de tempo tira a música do ponto ao vivo.
+       Com `true` eles voltam no celular, e com eles o botão de tela cheia de onde sai a janelinha flutuante. */
+    controlesNoCelular: false,
     /* a música seguinte entra um pouco antes de o vídeo acabar: a tela de recomendações do YouTube não chega a aparecer */
     segundosAntesDoFim: 1.2,
     /* No computador a rádio continua com a aba em segundo plano, como uma lista de reprodução do próprio YouTube.

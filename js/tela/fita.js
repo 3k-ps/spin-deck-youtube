@@ -1,5 +1,6 @@
 /* "Nesta fita": a música no ar, as próximas e, em página própria, a lista inteira da estação. */
 import { esc, horas, minutos } from '../util.js';
+import { icone } from '../arte/icones.js';
 import { programacao } from '../nucleo/catalogo.js';
 import { Radio } from '../nucleo/radio.js';
 import { $, estacao } from './dom.js';
@@ -13,7 +14,7 @@ const resumo = (l) => `${l.length} músicas · ${horas(l.reduce((t, f) => t + f.
 
 /* uma linha da lista; sem música, é a linha dos comerciais */
 const linha = (f, numero) => `<li><button>
-  <span class="num" aria-hidden="true">${f ? String(numero).padStart(2, '0') : '♪'}</span>${ondinha}
+  <span class="num" aria-hidden="true">${f ? String(numero).padStart(2, '0') : icone('comercial')}</span>${ondinha}
   <span class="nome"><b>${f ? esc(f.titulo) : 'Intervalo'}</b><small>${f ? esc(f.artista) : 'Comerciais da rádio'}</small></span>
   ${f ? `<time>${minutos(f.duracao)}</time>` : ''}</button></li>`;
 

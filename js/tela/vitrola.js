@@ -36,7 +36,7 @@ async function trocaDisco() {
   const n = ++trocaN,
     corpo = document.body.classList,
     fim = () => corpo.remove('troca');
-  if (semMovimento.matches || document.hidden || document.body.classList.contains('video')) {
+  if (semMovimento.matches || document.hidden || corpo.contains('video') || corpo.contains('karaoke')) {
     fim();
     return poeDisco();
   }

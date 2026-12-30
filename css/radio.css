@@ -11,23 +11,6 @@ textarea {
   gap: 12px;
   flex-wrap: wrap;
 }
-.led {
-  width: 7px;
-  height: 7px;
-  border-radius: 9px;
-  background: var(--silver);
-  display: inline-block;
-}
-.on .led {
-  background: #f0523d;
-  box-shadow: 0 0 8px #f0523d;
-  animation: p 1.4s infinite;
-}
-@keyframes p {
-  50% {
-    opacity: 0.35;
-  }
-}
 .status {
   font-weight: 700;
   color: var(--mute);
@@ -281,7 +264,7 @@ textarea {
   box-shadow: 0 3px 9px #2c2f4a59;
 }
 #vnum {
-  width: 28px;
+  width: 34px;
   font-size: 14px;
   text-align: right;
 }
@@ -447,10 +430,21 @@ textarea {
 .playing .giro {
   rotate: 32deg;
 }
-.deck > .led {
-  position: absolute;
-  right: 11.5cqw;
-  bottom: 2.6cqw;
+/* o segundo botão, menor, gira para o outro lado */
+.controles .menor {
+  width: 3.8cqw;
+  height: 3.8cqw;
+  background:
+    radial-gradient(circle at 50% 20%, #7e859b 0 0.34cqw, #0000 0.4cqw),
+    linear-gradient(150deg, #fff, #cfd3e0);
+  box-shadow:
+    0 0.5cqw 1.1cqw #2c2f4a40,
+    inset 0 0 0 1px #fff,
+    0 0 0 0.5cqw #e3e6ef;
+  rotate: 40deg;
+}
+.playing .controles .menor {
+  rotate: -20deg;
 }
 #cover {
   position: absolute;
@@ -685,15 +679,31 @@ textarea {
   display: none;
 }
 #credits summary {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 10px;
   cursor: pointer;
   font-weight: 800;
   font-size: 17px;
   padding: 14px 0;
-  border-top: 1px solid #e2e5ef;
+  border-top: 1px solid #cdd0e0;
+}
+#credits summary::-webkit-details-marker {
+  display: none;
 }
 #credits summary small {
   font-weight: 500;
-  margin-left: 8px;
+}
+#credits summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  transition: rotate 0.3s var(--ease);
+}
+#credits [open] > summary::after {
+  rotate: 45deg;
 }
 
 /* ---------- topo e spin ---------- */
@@ -2337,11 +2347,17 @@ textarea {
   margin-top: 4px;
   min-height: 30px;
 }
-#noYT a {
+#noYT a,
+#noYT button {
   display: inline-block;
   padding: 5px 12px;
 }
-#noYT a[hidden] {
+#noYT button {
+  color: #3549a8;
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+#noYT [hidden] {
   display: none;
 }
 /* a capa do disco é a vaga do vídeo: reta e com pelo menos 200 px */
@@ -2452,8 +2468,8 @@ textarea {
 }
 
 /* ---------- a vaga do player ----------
-   --capa é o lado da capa na vitrola. No toque são 244 px: é a partir de 240 que o YouTube mostra o botão de tela cheia,
-   de onde sai a janelinha flutuante. */
+   --capa é o lado da capa na vitrola. No toque são 244 px, para o vídeo ficar legível. Se os controles do YouTube voltarem
+   (js/config.js), é a partir de 240 que aparece o botão de tela cheia. */
 @media not all and (pointer: fine) {
   .stage {
     --capa: 244px;
@@ -2473,28 +2489,38 @@ textarea {
     transform: scale(1.5);
     transform-origin: 100% 0;
   }
+  /* os dois botões cabem ao lado da capa */
+  .controles {
+    right: 2.7cqw;
+    bottom: 4.6cqw;
+    gap: 1.5cqw;
+  }
+  .controles .giro {
+    width: 5.2cqw;
+    height: 5.2cqw;
+  }
+  .controles .menor {
+    width: 3.1cqw;
+    height: 3.1cqw;
+  }
   #cover,
   .playing #cover {
     left: 0;
     bottom: 0;
   }
 }
-/* celular, modo vídeo: com menos de 320 px de largura o YouTube esconde o botão de configurações. O player ganha uma
-   moldura preta, do tamanho das bordas que sobram em cima e embaixo do vídeo */
+/* celular, modo vídeo: o player ocupa a largura do conteúdo do card, com a altura mínima que o YouTube pede */
 @container palco (max-width: 470px) {
   .video .stage {
-    --alto: 236px;
-    --moldura: 10px;
     display: grid;
     place-items: center;
     aspect-ratio: auto;
-    height: calc(var(--alto) + 2 * var(--moldura));
+    height: 236px;
     min-height: 0;
-    margin-inline: calc(8px - var(--lado));
-    isolation: isolate;
+    margin-inline: calc(16px - var(--lado));
   }
   .video.amplo .stage {
-    --alto: 200px;
+    height: 200px;
   }
   .video #cover,
   .video.playing #cover {
@@ -2502,29 +2528,11 @@ textarea {
     left: auto;
     bottom: auto;
     translate: none;
-    overflow: visible;
-    height: var(--alto);
-    max-width: calc(100% - 2 * var(--moldura));
   }
   .video.amplo #cover,
   .video.amplo.playing #cover {
-    width: 318px;
+    width: 100%;
     aspect-ratio: auto;
-  }
-  .video #cover::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: calc(-1 * var(--moldura));
-    width: auto;
-    height: auto;
-    border-radius: 18px;
-    background: #101114;
-    box-shadow: 0 16px 28px -14px #1c1f3a99;
-  }
-  /* em 16:9 a borda de cima e de baixo já vem do próprio player */
-  .video.amplo #cover::before {
-    inset-block: 0;
   }
 }
 
@@ -2543,6 +2551,10 @@ textarea {
   border-radius: 18px;
   text-align: left;
   transition: background 0.2s;
+}
+.faixas .num .ico {
+  width: 20px;
+  height: 20px;
 }
 .faixas .num,
 .faixas em {
@@ -2652,84 +2664,245 @@ textarea {
   }
 }
 
-/* ---------- karaokê, em breve ---------- */
-.palco .modo {
-  left: 50%;
-  translate: -50% 0;
-  margin: 0;
-}
-#mKaraoke {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding-right: 8px;
-}
-#mKaraoke small {
-  padding: 5px 9px;
-  border-radius: 99px;
-  background: #e983252b;
-  color: #8a4708;
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-#mKaraoke[aria-expanded='true'] {
-  background: #fff;
-  color: var(--ink);
-}
-#karaoke {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 16px;
-  padding: 14px 18px 14px 14px;
-  border-radius: 22px;
-  background: #eef0f6;
-}
-#karaoke[hidden] {
+/* ---------- karaokê, em breve ----------
+   Uma TV no lugar do toca-discos e um microfone de pé. O player do YouTube continua à vista, ao lado, e nada cobre ele */
+.karaoke .deck {
   display: none;
 }
-#karaoke svg {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  padding: 10px;
-  border-radius: 50%;
-  background: var(--ink);
+.karaoke .stage {
+  margin-inline: -26px;
+}
+#karaoke {
+  isolation: isolate;
+}
+.karaoke #cover,
+.karaoke.playing #cover {
+  --capa: 200px;
+  left: 0;
+  bottom: 3%;
+  width: var(--capa);
+  height: var(--capa);
+}
+.tv {
+  position: absolute;
+  right: 0;
+  bottom: calc(3% + 14px);
+  display: flex;
+  gap: 12px;
+  width: calc(100% - 218px);
+  height: 236px;
+  padding: 12px;
+  border-radius: 34px 34px 28px 28px;
+  background: linear-gradient(150deg, #fff, #e8eaf1);
+  box-shadow:
+    0 22px 30px -16px #262a4766,
+    inset 0 2px #fff,
+    inset 0 -5px 9px #6b70941f;
+  animation: in 0.7s var(--ease) backwards;
+}
+.tv:before,
+.tv:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: -14px;
+  width: 38px;
+  height: 24px;
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(#b4b9ca, #cfd3e0);
+}
+.tv:before {
+  left: 15%;
+}
+.tv:after {
+  right: 15%;
+}
+.tela {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px 16px;
+  text-align: center;
   color: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(90% 80% at 50% 30%, #34374a, #15161c);
+  box-shadow: 0 0 0 1px #0d0e12;
+}
+.tela:before,
+.tela:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tela:before {
+  background: repeating-linear-gradient(#ffffff0d 0 1px, #0000 1px 4px);
+}
+.tela:after {
+  border-radius: inherit;
+  background: linear-gradient(115deg, #ffffff24, #0000 38%);
+  box-shadow:
+    inset 0 0 0 4px #0d0e12,
+    inset 0 0 28px #000;
+}
+.cantor {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--e2), var(--e3), var(--e4));
+  box-shadow: 0 0 0 3px #fff;
+}
+.cantor svg {
+  width: 36px;
+  height: 36px;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
+  stroke: #fff;
+  stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#karaoke b {
-  font-size: 16px;
-  letter-spacing: -0.02em;
+/* a frase se pinta da esquerda para a direita, como a letra de um karaokê */
+.tela b {
+  margin-top: 14px;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #0000;
+  background: linear-gradient(90deg, var(--e3) 50%, #fff 50%) 100% 0/200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
 }
-#karaoke p {
-  margin-top: 2px;
+.playing .tela b {
+  animation: canta 5s linear infinite;
+}
+@keyframes canta {
+  0%,
+  12% {
+    background-position: 100% 0;
+  }
+  62%,
+  88% {
+    background-position: 0 0;
+    opacity: 1;
+  }
+  94% {
+    background-position: 0 0;
+    opacity: 0;
+  }
+  94.01% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+}
+.tela p {
+  margin-top: 3px;
   font-size: 14px;
-  line-height: 1.45;
-  color: var(--mute);
+  line-height: 1.35;
+  color: #d5d8e4;
 }
-@media (max-width: 430px) {
+.tela u {
+  position: absolute;
+  inset: auto 0 0;
+  height: 16px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--e1) 75%, #fff) 25%,
+    var(--e2) 25% 50%,
+    var(--e3) 50% 75%,
+    var(--e4) 75%
+  );
+}
+.botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 38px;
+  padding: 8px 2px 10px;
+}
+.botoes .giro {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  box-shadow:
+    0 4px 8px #2c2f4a40,
+    inset 0 0 0 1px #fff;
+}
+.botoes .giro + .giro {
+  rotate: 64deg;
+}
+.botoes s {
+  flex: 1;
+  width: 100%;
+  background: repeating-linear-gradient(#a9afc3 0 2px, #0000 2px 7px);
+}
+.pedestal {
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  width: 108px;
+  height: 234px;
+  filter: drop-shadow(0 10px 8px #14162740);
+  animation: in 0.8s 0.12s var(--ease) backwards;
+}
+/* palco estreito: a TV em cima, e o microfone de pé ao lado do player */
+@container palco (max-width: 440px) {
+  .karaoke .stage {
+    aspect-ratio: auto;
+    height: 416px;
+    margin-inline: -8px;
+  }
+  .karaoke #cover,
+  .karaoke.playing #cover {
+    bottom: 0;
+  }
+  .tv {
+    inset: 0 0 auto;
+    width: auto;
+    max-width: 420px;
+    height: 190px;
+    margin-inline: auto;
+  }
+  .cantor {
+    width: 54px;
+    height: 54px;
+  }
+  .cantor svg {
+    width: 30px;
+    height: 30px;
+  }
+  .tela b {
+    margin-top: 11px;
+  }
+  .pedestal {
+    --largo: min(95px, 100% - 206px);
+    right: calc((100% - 200px - var(--largo)) / 2 - 4px);
+    bottom: -4px;
+    width: var(--largo);
+    height: 206px;
+  }
+}
+@container palco (max-width: 290px) {
+  .tela {
+    padding-inline: 8px;
+  }
+  .tela b {
+    font-size: 18px;
+  }
+  .tela p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
   .palco .modo button {
     padding-inline: 15px;
-  }
-  .palco #mKaraoke {
-    padding-right: 7px;
-  }
-}
-@media (max-width: 385px) {
-  .palco .modo button {
-    padding-inline: 12px;
-    font-size: 13.5px;
-  }
-  #mKaraoke small {
-    padding-inline: 7px;
-    font-size: 11px;
   }
 }
 #lTexto {

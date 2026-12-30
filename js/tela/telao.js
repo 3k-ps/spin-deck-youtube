@@ -1,10 +1,11 @@
 /* Onde o player do YouTube fica: na vaga da capa, enquanto ela estiver à vista; senão, no canto da tela, acima de
    qualquer janela. Assim ele nunca toca escondido nem coberto, como o YouTube exige. */
+import { Radio } from '../nucleo/radio.js';
 import { Video } from '../nucleo/video.js';
 import { $, computador, semMovimento } from './dom.js';
 
 const telao = $('telao');
-/* a menor largura em que o celular ainda mostra o botão de tela cheia */
+/* no canto da tela */
 const PEQUENO = Video.duplo ? 200 : 244;
 const ALTO = 200;
 let visto = '';
@@ -20,7 +21,7 @@ function noTopo() {
 
 function noCanto(aberta) {
   const L = document.documentElement.clientWidth;
-  const w = aberta && !computador.matches ? Math.min(318, L - 24) : PEQUENO;
+  const w = aberta && !computador.matches ? Math.min(356, L - 24) : PEQUENO;
   const x = aberta && !computador.matches ? (L - w) / 2 : L - w - (computador.matches ? 20 : 12);
   const pe = ALTO + (computador.matches ? 20 : 12);
   return ['fixed', px(x), `calc(100dvh - ${pe}px - env(safe-area-inset-bottom,0px))`, px(w), ALTO + 'px'];
@@ -65,3 +66,12 @@ export function poeTelao() {
   ['position', 'left', 'top', 'width', 'height'].forEach((p, i) => (telao.style[p] = css[i]));
   if (antes) desliza(antes);
 }
+
+/* Tela cheia pedida pela página, já que o player não mostra os controles. Vale para os dois players, que ficam no mesmo
+   elemento. O iPhone não deixa uma página fazer isso: lá o botão não aparece */
+const podeCheia = !!document.fullscreenEnabled && !!telao.requestFullscreen;
+export const mostraTelaCheia = (tem) => {
+  $('telaCheia').hidden = !podeCheia || !tem;
+};
+$('telaCheia').onclick = () => telao.requestFullscreen().catch(() => {});
+document.addEventListener('fullscreenchange', () => Radio.cheia(document.fullscreenElement === telao));
