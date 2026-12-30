@@ -1,7 +1,7 @@
 /* Ajustes gerais da rádio. O que muda o comportamento do site fica aqui, e não espalhado pelo código. */
 export const CONFIG = {
   /* aparece no registro do player (#lab) */
-  versao: '21',
+  versao: '22',
 
   programacao: {
     /* quantas músicas tocam entre um comercial e outro */

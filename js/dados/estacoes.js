@@ -1,4 +1,5 @@
 /* As oito rádios: identidade, textos, grade, ficha, comerciais e arte do disco.
+   `ouvindo`: a audiência em tom de piada, sem número que passe por real. Até 17 letras, para caber no celular.
    `comerciais`: [arquivo, anunciante, segundos, código do vídeo no YouTube (opcional)]. */
 export const ESTACOES = [
   {
@@ -11,6 +12,7 @@ export const ESTACOES = [
     slogan: 'Batida mansa, fatura brava.',
     desc: 'R&B macio e lo-fi empoeirado para estudar, trabalhar ou encarar o boleto sem abrir.',
     mood: 'Sono competitivo',
+    ouvindo: ['você e um boleto', 'você e o gerente', 'você e o sono'],
     host: 'Dona Lurdes',
     bio: 'Agiota do sample. Cobra em compasso quatro por quatro e só dá desconto para quem dorme na primeira faixa.',
     grid: ['00h Sereno em Loop', '05h Fila do Banco', '12h Marmita Chill', '19h Vencimento Hoje'],
@@ -41,6 +43,7 @@ export const ESTACOES = [
     slogan: 'Respire. O débito é automático.',
     desc: 'Violão, voz e madeira rangendo, para parecer em paz numa reunião com a câmera fechada.',
     mood: 'Serenidade em 12 vezes',
+    ouvindo: ['você e sua aura', 'você e o incenso', 'você e o débito'],
     host: 'Mestra Clara',
     bio: 'Formada em paz interior num fim de semana, com certificado de quatro horas e almoço não incluso.',
     grid: ['06h Gratidão Compulsória', '10h Roda sem Fogueira', '16h Varanda Parcelada', '23h Sono Premium'],
@@ -71,6 +74,7 @@ export const ESTACOES = [
     slogan: 'Refrão bom, instalação elétrica nem tanto.',
     desc: 'Rock que todo mundo sabe cantar e ninguém devia tocar na garagem do cunhado.',
     mood: 'Euforia com fita isolante',
+    ouvindo: ['você e um prego', 'você e o síndico', 'você e a ferrugem'],
     host: 'Kid Ferrugem',
     bio: 'Passou por três bandas, nenhum disco e uma tomada sem aterramento. Continua ligado.',
     grid: ['09h Refrão com Ferrugem', '14h Antitetânica', '17h Curto-Circuito', '21h Demo do Primo'],
@@ -101,6 +105,7 @@ export const ESTACOES = [
     slogan: 'A cidade dorme. O seu financiamento, não.',
     desc: 'House, eletrônica e sintetizadores para quem dirige sem destino porque estacionar custa caro.',
     mood: 'Melancolia com vidro elétrico',
+    ouvindo: ['você e um radar', 'você e o guincho', 'você e a neblina'],
     host: 'Otávio Neblina',
     bio: 'Ex-manobrista. Devolve o carro, mas nunca com o banco no lugar.',
     grid: [
@@ -136,6 +141,7 @@ export const ESTACOES = [
     slogan: 'Acorde cedo. Continue sem dinheiro.',
     desc: 'Rima, grave e batida seca para quem tem três empregos e nenhum décimo terceiro.',
     mood: 'Foco com gastrite',
+    ouvindo: ['você e a gastrite', 'você e a planilha', 'você e o cansaço'],
     host: 'MC Planilha',
     bio: 'Rima prazo com cansaço. Lançou dois discos, três aplicativos e um boleto no nome da mãe.',
     grid: ['04h Clube dos Exaustos', '11h Marmita com Grave', '18h Baldeação', '22h Hora Extra Grátis'],
@@ -166,6 +172,7 @@ export const ESTACOES = [
     slogan: 'Groove quente, desodorante vencido.',
     desc: 'Baixo gordo, metal brilhando e gente suando com dignidade na pista.',
     mood: 'Sensualidade com câimbra',
+    ouvindo: ['você e a câimbra', 'você e o espelho', 'você e o suor'],
     host: 'Toninho Poliéster',
     bio: 'Dança desde 1977 com a mesma camisa. Ela já sabe os passos e às vezes vai sem ele.',
     grid: ['10h Faxina Dançante', '17h Aquece, Quadril', '21h Pista Molhada', '02h Última Lenta'],
@@ -196,6 +203,7 @@ export const ESTACOES = [
     slogan: 'Ninguém pediu. Todo mundo paga.',
     desc: 'Contrabaixo, piano e bossa ao fundo, enquanto você finge que entende de vinho.',
     mood: 'Elegância no débito',
+    ouvindo: ['você e o garçom', 'você e a conta', 'você e o maître'],
     host: 'Maître Anselmo',
     bio: 'Crítico de jazz por vaidade, garçom por necessidade. Explica o solo enquanto a sua comida esfria.',
     grid: [
@@ -231,6 +239,7 @@ export const ESTACOES = [
     slogan: 'O baile é antigo. O joelho também.',
     desc: 'Os sucessos do tempo em que rebolar na TV dava polícia. Traga o sapato engraxado e o joelho em dia.',
     mood: 'Assanhado, mas com hora para dormir',
+    ouvindo: ['você e um finado', 'você e o joelho', 'você e o talco'],
     host: 'Comendador Astolfo',
     bio: 'Locutor desde o rádio de galena. Faleceu em 1938, mas ninguém teve coragem de avisar.',
     grid: [

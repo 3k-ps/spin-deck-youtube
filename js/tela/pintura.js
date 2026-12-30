@@ -21,6 +21,7 @@ import { poeVoto } from './voto.js';
 const corpo = document.body;
 let itemVisto = '';
 let radioVista = -1;
+let vez = 0;
 
 function poeRadio(k) {
   const e = estacao();
@@ -38,10 +39,13 @@ function poeRadio(k) {
   poeRodape();
   surge($('cname'), 20, 60);
   surge($('cmeta'), 14, 120);
+  surge($('ouvindo'), 14, 160);
 }
 
 function poeItem(item) {
   atualizaDisco();
+  const { ouvindo } = estacao();
+  $('quem').textContent = ouvindo[vez++ % ouvindo.length];
   $('title').textContent = item.titulo;
   $('sub').textContent = item.artista;
   poeVoto(item);

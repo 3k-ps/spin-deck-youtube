@@ -174,6 +174,30 @@ textarea {
 #cmeta {
   color: var(--mute);
 }
+#ouvindo {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#ouvindo svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  color: var(--cor);
+}
+#ouvindo .rotulo {
+  white-space: pre;
+  font-weight: 500;
+  color: var(--mute);
+}
+#quem {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #play {
   flex: none;
   width: 56px;
@@ -652,6 +676,28 @@ textarea {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
+  }
+  #ouvindo {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  #ouvindo svg {
+    width: 13px;
+    height: 13px;
+    margin-right: 4px;
+  }
+  #ouvindo .rotulo {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  #quem::first-letter {
+    text-transform: uppercase;
+  }
+}
+/* o gênero ocupa uma ou duas linhas: a altura fixa evita que o player pule ao trocar de rádio */
+@media (min-width: 376px) and (max-width: 480px) {
+  .head {
+    min-height: 70px;
   }
 }
 @media (max-width: 400px) {
@@ -1491,6 +1537,9 @@ textarea {
   #cmeta {
     -webkit-line-clamp: 1;
   }
+  #ouvindo {
+    font-size: 11px;
+  }
 }
 @media (max-width: 345px) {
   #console .head {
@@ -1503,7 +1552,8 @@ textarea {
   #cname {
     font-size: 12.5px;
   }
-  #cmeta {
+  #cmeta,
+  #ouvindo svg {
     display: none;
   }
   #estilo,
