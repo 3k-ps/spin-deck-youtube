@@ -1,0 +1,26 @@
+/* Ajustes gerais da rádio. O que muda o comportamento do site fica aqui, e não espalhado pelo código. */
+export const CONFIG = {
+  /* aparece no registro do player (#lab) */
+  versao: '18',
+
+  programacao: {
+    /* quantas músicas tocam entre um comercial e outro */
+    musicasPorComercial: 2,
+    /* segundos somados a cada item: cobrem o tempo de o vídeo abrir */
+    folgaMusica: 1.5,
+    folgaComercial: 0.8,
+    /* marco zero do ao vivo: todos os aparelhos contam o tempo a partir daqui */
+    inicio: Date.UTC(2026, 0, 1),
+  },
+
+  player: {
+    volumeInicial: 0.3,
+    /* a música seguinte entra um pouco antes de o vídeo acabar: a tela de recomendações do YouTube não chega a aparecer */
+    segundosAntesDoFim: 1.2,
+    /* No computador a rádio continua com a aba em segundo plano, como uma lista de reprodução do próprio YouTube.
+       Em celulares, nunca: ali o vídeo só começa com a página à vista. `false` faz o computador parar também. */
+    segundoPlanoNoComputador: true,
+  },
+
+  redes: { Instagram: '', TikTok: '', YouTube: '', GitHub: 'https://github.com/3k-ps/spin-deck-youtube' },
+};
