@@ -8,6 +8,9 @@ const telao = $('telao');
 /* no canto da tela */
 const PEQUENO = Video.duplo ? 200 : 244;
 const ALTO = 200;
+/* com 320 px ou mais, os controles do YouTube ganham o botão de configurações */
+const LARGO = Video.controles ? 318 : 356;
+document.body.classList.toggle('comBarra', Video.controles);
 let visto = '';
 let tipoVisto = '';
 
@@ -21,7 +24,7 @@ function noTopo() {
 
 function noCanto(aberta) {
   const L = document.documentElement.clientWidth;
-  const w = aberta && !computador.matches ? Math.min(356, L - 24) : PEQUENO;
+  const w = aberta && !computador.matches ? Math.min(LARGO, L - 24) : PEQUENO;
   const x = aberta && !computador.matches ? (L - w) / 2 : L - w - (computador.matches ? 20 : 12);
   const pe = ALTO + (computador.matches ? 20 : 12);
   return ['fixed', px(x), `calc(100dvh - ${pe}px - env(safe-area-inset-bottom,0px))`, px(w), ALTO + 'px'];
@@ -68,8 +71,8 @@ export function poeTelao() {
 }
 
 /* Tela cheia pedida pela página, já que o player não mostra os controles. Vale para os dois players, que ficam no mesmo
-   elemento. O iPhone não deixa uma página fazer isso: lá o botão não aparece */
-const podeCheia = !!document.fullscreenEnabled && !!telao.requestFullscreen;
+   elemento. O iPhone não deixa uma página fazer isso: lá vale o botão do próprio YouTube */
+const podeCheia = !Video.controles && !!document.fullscreenEnabled && !!telao.requestFullscreen;
 export const mostraTelaCheia = (tem) => {
   $('telaCheia').hidden = !podeCheia || !tem;
 };

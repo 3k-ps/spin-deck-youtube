@@ -2468,8 +2468,8 @@ textarea {
 }
 
 /* ---------- a vaga do player ----------
-   --capa é o lado da capa na vitrola. No toque são 244 px, para o vídeo ficar legível. Se os controles do YouTube voltarem
-   (js/config.js), é a partir de 240 que aparece o botão de tela cheia. */
+   --capa é o lado da capa na vitrola. No toque são 244 px: é a partir de 240 que o YouTube mostra, no iPhone, o botão de tela
+   cheia de onde sai a janelinha flutuante. */
 @media not all and (pointer: fine) {
   .stage {
     --capa: 244px;
@@ -2533,6 +2533,10 @@ textarea {
   .video.amplo.playing #cover {
     width: 100%;
     aspect-ratio: auto;
+  }
+  /* iPhone: com 320 px ou mais apareceria o botão de configurações do YouTube */
+  .video.comBarra #cover {
+    max-width: 318px;
   }
 }
 

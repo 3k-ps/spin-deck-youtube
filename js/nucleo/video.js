@@ -7,6 +7,7 @@ import { CONFIG } from '../config.js';
 
 export const Video = (() => {
   const DUPLO = matchMedia('(pointer:fine)').matches;
+  const CONTROLES = CONFIG.player.controlesNoIPhone && /iPhone|iPod/.test(navigator.userAgent);
   let caixa = null,
     a = null,
     b = null,
@@ -74,7 +75,7 @@ export const Video = (() => {
             height: '100%',
             playerVars: {
               playsinline: 1,
-              controls: !DUPLO && CONFIG.player.controlesNoCelular ? 1 : 0,
+              controls: CONTROLES ? 1 : 0,
               disablekb: 1,
               rel: 0,
               origin: location.origin,
@@ -200,7 +201,7 @@ export const Video = (() => {
         return;
       }
       /* a mesma música só muda de ponto: abrir de novo traria outro anúncio do YouTube */
-      if (novo === a.id && a.comecou && a.estado !== 0) {
+      if (novo === a.id && a.comecou && (a.estado !== 0 || s < a.p.getDuration() - 5)) {
         if (Math.abs(a.p.getCurrentTime() - s) > 2) pula(a, s);
         a.p.playVideo();
         return;
@@ -372,6 +373,7 @@ export const Video = (() => {
       return !!a && a.viu;
     },
     duplo: DUPLO,
+    controles: CONTROLES,
     get codigo() {
       return a ? a.id || a.pronta : '';
     },

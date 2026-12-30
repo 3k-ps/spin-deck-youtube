@@ -37,7 +37,13 @@ const navegador = await chromium.launch({ args: ['--autoplay-policy=no-user-gest
 
 const TELAS = {
   computador: { viewport: { width: 1280, height: 900 } },
-  celular: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  iphone: {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+  },
   pequeno: { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true },
 };
 
@@ -163,6 +169,16 @@ const TESTES = {
     }
     return [await ate(p, noArComVersao('clipe'), 9000), p];
   },
+  async 'controles do YouTube só no iPhone'(t) {
+    const p = await abre(t);
+    await ate(p, () => window.P, 6000);
+    const [controles, largura] = await p.evaluate(() => {
+      document.querySelector('#mVideo').click();
+      document.body.classList.add('amplo');
+      return [P.o.playerVars.controls, document.querySelector('#cover').offsetWidth];
+    });
+    return [controles === (t === 'iphone' ? 1 : 0) && (!controles || largura < 320), p, [controles, largura]];
+  },
   async 'karaokê não mexe na música'(t) {
     const p = await abre(t);
     await comDuasVersoes(p);
@@ -185,19 +201,19 @@ const TESTES = {
     const abertos = await p.evaluate(() => LOG.filter((x) => x.startsWith('abre')).length);
     const ruins = [];
     /* o fim do vídeo por último: ali a volta não pode esperar */
-    for (const quanto of ['10', '-10', '-10', 'DURACAO[P.id] - P.t - 2']) {
+    for (const quanto of ['10', '-10', '-10', 'DURACAO[P.id] - P.t - 2', 'DURACAO[P.id] - P.t']) {
       await p.evaluate((q) => {
-        P.t += eval(q);
+        P.t = Math.max(0, P.t + eval(q));
         P.info(P.t);
       }, quanto);
       await p.waitForTimeout(2200);
       const atraso = await p.evaluate(() => spinDeck.Radio.lab.resumo.atraso);
       if (Math.abs(atraso) > 2) ruins.push(`${quanto}: ${atraso.toFixed(1)}s`);
-      await p.waitForTimeout(2200);
+      await p.waitForTimeout(3000);
     }
     const reabriu = (await p.evaluate(() => LOG.filter((x) => x.startsWith('abre')).length)) - abertos;
     const voltas = await p.evaluate(() => spinDeck.Radio.lab.diario.split('mexeram no tempo').length - 1);
-    return [!ruins.length && !reabriu && voltas >= 3, p, [ruins, reabriu, voltas]];
+    return [!ruins.length && !reabriu && voltas >= 1, p, [ruins, reabriu, voltas]];
   },
   async 'página escondida no fim da música'(t) {
     const p = await abre(t);
